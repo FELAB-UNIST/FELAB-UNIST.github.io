@@ -1,6 +1,33 @@
 {
   "publications": [
     {
+      "id": "pub_2027_wsdm_track",
+      "year": 2027,
+      "event_date": "2027-02-15",
+      "authors": "Seonkyu Lim*, Inwoo Tae*, Gwangui Hong*, Jaehoon Lee, Jeongwhan Choi, Taehoon Kim†, Min-Soo Kim†, Yongjae Lee†",
+      "author_ids": [
+        "inwoo-tae",
+        "yongjae-lee"
+      ],
+      "venue": "The 20th ACM International Conference on Web Search and Data Mining (WSDM 2027)",
+      "title": "TRACK: Multiple Instance Learning for Anti-Money Laundering in Transaction Networks",
+      "keywords": [
+        "Anti-Money Laundering",
+        "Multiple Instance Learning",
+        "Weak Supervision",
+        "Transaction Networks"
+      ],
+      "notes": "",
+      "link": "https://arxiv.org/abs/2611.06035",
+      "type": "Conference",
+      "github": null,
+      "citation": {
+        "apa": "Lim, S., Tae, I., Hong, G., Lee, J., Choi, J., Kim, T., Kim, M.-S., & Lee, Y. (2027). TRACK: Multiple Instance Learning for Anti-Money Laundering in Transaction Networks. In Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM 2027). https://arxiv.org/abs/2611.06035",
+        "bibtex": "@inproceedings{lim2027track,\n  title={{TRACK}: Multiple Instance Learning for Anti-Money Laundering in Transaction Networks},\n  author={Lim, Seonkyu and Tae, Inwoo and Hong, Gwangui and Lee, Jaehoon and Choi, Jeongwhan and Kim, Taehoon and Kim, Min-Soo and Lee, Yongjae},\n  booktitle={Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining},\n  year={2027},\n  url={https://arxiv.org/abs/2611.06035}\n}",
+        "scholar_url": null
+      }
+    },
+    {
       "id": "pub_2026_icaif_hindsight_foresight",
       "year": 2026,
       "event_date": "2026-11-14",
@@ -19,13 +46,13 @@
         "Financial Events",
         "Reasoning Structures"
       ],
-      "notes": "Poster",
-      "link": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7475378",
+      "notes": "Best Poster Award",
+      "link": "https://dl.acm.org/doi/10.1145/3858063.3858846",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Jin, S., Lee, J., Han, D., Kim, K., Park, S., Jeong, S., Park, D., Szpruch, L., Wang, Z., Choi, C., Kwak, Y., & Lee, Y. (2026). From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events. The 7th ACM International Conference on AI in Finance (ICAIF'26). https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7475378",
-        "bibtex": "@inproceedings{jin2026hindsight,\n  title={From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events},\n  author={Jin, Sangjin and Lee, Junhyeong and Han, Daehee and Kim, Kangmin and Park, Suhwan and Jeong, Seonghun and Park, Daekyung and Szpruch, Lukasz and Wang, Zhangyang and Choi, Chanyeol and Kwak, Youngjun and Lee, Yongjae},\n  booktitle={Proceedings of the 7th ACM International Conference on AI in Finance},\n  year={2026},\n  url={https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7475378}\n}",
+        "apa": "Jin, S., Lee, J., Han, D., Kim, K., Park, S., Jeong, S., Park, D., Szpruch, L., Wang, Z., Choi, C., Kwak, Y., & Lee, Y. (2026). From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events. In Proceedings of the 7th ACM International Conference on AI in Finance (pp. 973-981). https://doi.org/10.1145/3858063.3858846",
+        "bibtex": "@inproceedings{jin2026hindsight,\n  title={From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events},\n  author={Jin, Sangjin and Lee, Junhyeong and Han, Daehee and Kim, Kangmin and Park, Suhwan and Jeong, Seonghun and Park, Daekyung and Szpruch, Lukasz and Wang, Zhangyang and Choi, Chanyeol and Kwak, Youngjun and Lee, Yongjae},\n  booktitle={Proceedings of the 7th ACM International Conference on AI in Finance},\n  pages={973--981},\n  year={2026},\n  doi={10.1145/3858063.3858846},\n  url={https://doi.org/10.1145/3858063.3858846}\n}",
         "scholar_url": null
       }
     },
@@ -49,12 +76,12 @@
         "Information Fidelity"
       ],
       "notes": "acceptance rate: 28.25%",
-      "link": "https://arxiv.org/abs/2606.29251",
+      "link": "https://doi.org/10.18653/2026.emnlp-industry.232",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Lee, H., Park, S., Lee, S., Seo, J., Lee, J., Yoo, S., Kim, M., Na, C., Wang, A., Golkhou, V. Z., Kim, M., Sabanis, S., Lopez-Lira, A., Mehta, D., Lee, S., Choi, C., Ahn, W., & Lee, Y. (2026). When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis. arXiv preprint arXiv:2606.29251.",
-        "bibtex": "@article{lee2026summaries,\n  title={When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis},\n  author={Lee, Hoyoung and Park, Suhwan and Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Yoo, Sungdong and Kim, Minjae and Na, Cheolwon and Wang, Atlas and Golkhou, V. Zach and Kim, Minkyu and Sabanis, Sotirios and Lopez-Lira, Alejandro and Mehta, Dhagash and Lee, Soonyoung and Choi, Chanyeol and Ahn, Wonbin and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2606.29251},\n  year={2026}\n}",
+        "apa": "Lee, H., Park, S., Lee, S., Seo, J., Lee, J., Yoo, S., Kim, M., Na, C., Wang, A., Golkhou, V. Z., Kim, M., Sabanis, S., Lopez-Lira, A., Mehta, D., Lee, S., Choi, C., Ahn, W., & Lee, Y. (2026). When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (pp. 3870-3887). https://doi.org/10.18653/2026.emnlp-industry.232",
+        "bibtex": "@inproceedings{lee2026summaries,\n  title={When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis},\n  author={Lee, Hoyoung and Park, Suhwan and Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Yoo, Sungdong and Kim, Minjae and Na, Cheolwon and Wang, Atlas and Golkhou, V. Zach and Kim, Minkyu and Sabanis, Sotirios and Lopez-Lira, Alejandro and Mehta, Dhagash and Lee, Soonyoung and Choi, Chanyeol and Ahn, Wonbin and Lee, Yongjae},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},\n  pages={3870--3887},\n  year={2026},\n  doi={10.18653/2026.emnlp-industry.232},\n  url={https://doi.org/10.18653/2026.emnlp-industry.232}\n}",
         "scholar_url": null
       }
     },
@@ -77,12 +104,12 @@
         "Financial Advisory"
       ],
       "notes": "acceptance rate: 28.25%",
-      "link": "https://arxiv.org/abs/2606.29793",
+      "link": "https://doi.org/10.18653/2026.emnlp-industry.249",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Park, S., Lee, H., Wang, A., Lopez-Lira, A., Cha, Y., Choi, C., Choi, J., & Lee, Y. (2026). Fund2Persona: A Framework for Building and Refining Financial Advisor Personas from Fund Disclosure Data. arXiv preprint arXiv:2606.29793.",
-        "bibtex": "@article{park2026fund2persona,\n  title={Fund2Persona: A Framework for Building and Refining Financial Advisor Personas from Fund Disclosure Data},\n  author={Park, Suhwan and Lee, Hoyoung and Wang, Atlas and Lopez-Lira, Alejandro and Cha, Young and Choi, Chanyeol and Choi, Jaewon and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2606.29793},\n  year={2026}\n}",
+        "apa": "Park, S., Lee, H., Wang, A., Lopez-Lira, A., Cha, Y., Choi, C., Choi, J., & Lee, Y. (2026). Fund2Persona: A Framework for Building and Refining Financial Advisor Personas from Fund Disclosure Data. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (pp. 4212-4229). https://doi.org/10.18653/2026.emnlp-industry.249",
+        "bibtex": "@inproceedings{park2026fund2persona,\n  title={Fund2Persona: A Framework for Building and Refining Financial Advisor Personas from Fund Disclosure Data},\n  author={Park, Suhwan and Lee, Hoyoung and Wang, Atlas and Lopez-Lira, Alejandro and Cha, Young and Choi, Chanyeol and Choi, Jaewon and Lee, Yongjae},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},\n  pages={4212--4229},\n  year={2026},\n  doi={10.18653/2026.emnlp-industry.249},\n  url={https://doi.org/10.18653/2026.emnlp-industry.249}\n}",
         "scholar_url": null
       }
     },
@@ -103,12 +130,12 @@
         "Textual Analysis"
       ],
       "notes": "acceptance rate: 28.25%",
-      "link": "https://arxiv.org/abs/2510.03195",
+      "link": "https://doi.org/10.18653/2026.emnlp-industry.174",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Choi, C., Kim, Y., Yu, Y., Cha, Y., Golkhou, V. Z., Halperin, I., Papaioannou, G., Kim, M., Wang, A., Kwon, J., Kim, M., Lopez-Lira, A., & Lee, Y. (2026). From Text to Alpha: Can LLMs Track Evolving Signals in Corporate Disclosures? arXiv preprint arXiv:2510.03195.",
-        "bibtex": "@article{choi2026text,\n  title={From Text to Alpha: Can LLMs Track Evolving Signals in Corporate Disclosures?},\n  author={Choi, Chanyeol and Kim, Yoon and Yu, Yu and Cha, Young and Golkhou, V. Zach and Halperin, Igor and Papaioannou, Georgios and Kim, Minkyu and Wang, Atlas and Kwon, Jihoon and Kim, Minjae and Lopez-Lira, Alejandro and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2510.03195},\n  year={2026}\n}",
+        "apa": "Choi, C., Kim, Y., Yu, Y., Cha, Y., Golkhou, V. Z., Halperin, I., Papaioannou, G., Kim, M., Wang, A., Kwon, J., Kim, M., Lopez-Lira, A., & Lee, Y. (2026). From Text to Alpha: Can LLMs Track Evolving Signals in Corporate Disclosures?. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (pp. 2952-2961). https://doi.org/10.18653/2026.emnlp-industry.174",
+        "bibtex": "@inproceedings{choi2026text,\n  title={From Text to Alpha: Can LLMs Track Evolving Signals in Corporate Disclosures?},\n  author={Choi, Chanyeol and Kim, Yoon and Yu, Yu and Cha, Young and Golkhou, V. Zach and Halperin, Igor and Papaioannou, Georgios and Kim, Minkyu and Wang, Atlas and Kwon, Jihoon and Kim, Minjae and Lopez-Lira, Alejandro and Lee, Yongjae},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},\n  pages={2952--2961},\n  year={2026},\n  doi={10.18653/2026.emnlp-industry.174},\n  url={https://doi.org/10.18653/2026.emnlp-industry.174}\n}",
         "scholar_url": null
       }
     },
@@ -131,12 +158,12 @@
         "Compliance"
       ],
       "notes": "acceptance rate: 15.4%",
-      "link": null,
+      "link": "https://doi.org/10.18653/2026.emnlp-main.802",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "He, R., Yang, J., Kera, T., Keyaki, A., Lhuissier, A., Kang, J., Day, M.-Y., Yang, G.-B., Chen, H.-H., Wanvarie, D., Lee, Y., Park, S., Nakao, Y., Chen, C.-C., & Seki, Y. (2026). MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026).",
-        "bibtex": "@inproceedings{he2026mmcompliance,\n  title={MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing},\n  author={He, Rui and Yang, Jianhua and Kera, Tomoki and Keyaki, Atsushi and Lhuissier, Ana{\\\"i}s and Kang, Juyeon and Day, Min-Yuh and Yang, Guan-Bo and Chen, Hsin-Hsi and Wanvarie, Dittaya and Lee, Yongjae and Park, Suhwan and Nakao, Yuriko and Chen, Chung-Chi and Seki, Yohei},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)},\n  year={2026}\n}",
+        "apa": "He, R., Yang, J., Kera, T., Keyaki, A., Lhuissier, A., Kang, J., Day, M.-Y., Yang, G.-B., Chen, H.-H., Wanvarie, D., Lee, Y., Park, S., Nakao, Y., Chen, C.-C., & Seki, Y. (2026). MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (pp. 18675-18690). https://doi.org/10.18653/2026.emnlp-main.802",
+        "bibtex": "@inproceedings{he2026mmcompliance,\n  title={MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing},\n  author={He, Rui and Yang, Jianhua and Kera, Tomoki and Keyaki, Atsushi and Lhuissier, Ana{\\\"i}s and Kang, Juyeon and Day, Min-Yuh and Yang, Guan-Bo and Chen, Hsin-Hsi and Wanvarie, Dittaya and Lee, Yongjae and Park, Suhwan and Nakao, Yuriko and Chen, Chung-Chi and Seki, Yohei},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},\n  pages={18675--18690},\n  year={2026},\n  doi={10.18653/2026.emnlp-main.802},\n  url={https://doi.org/10.18653/2026.emnlp-main.802}\n}",
         "scholar_url": null
       }
     },
@@ -159,12 +186,12 @@
         "Benchmark"
       ],
       "notes": "Full Research Track, acceptance rate: 26.9%",
-      "link": "https://arxiv.org/abs/2607.15606",
+      "link": "https://dl.acm.org/doi/10.1145/3799682.3841108",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Kwon, K., Kim, K., Lee, H., Jung, Y., Kong, H., Potluru, V. K., Park, S., & Lee, Y. (2026). Seq2Synth: Benchmarking Temporal Fidelity in Synthetic Sequential Tabular Data. arXiv preprint arXiv:2607.15606.",
-        "bibtex": "@article{kwon2026seq2synth,\n  title={Seq2Synth: Benchmarking Temporal Fidelity in Synthetic Sequential Tabular Data},\n  author={Kwon, Kiwan and Kim, Kangmin and Lee, Hojin and Jung, Yeseong and Kong, Hyeongwoo and Potluru, Vamsi Krishna and Park, Saerom and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2607.15606},\n  year={2026}\n}",
+        "apa": "Kwon, K., Kim, K., Lee, H., Jung, Y., Kong, H., Potluru, V. K., Park, S., & Lee, Y. (2026). Seq2Synth: Benchmarking Temporal Fidelity in Synthetic Sequential Tabular Data. In Proceedings of the 35th ACM International Conference on Information and Knowledge Management (pp. 2391-2401). https://doi.org/10.1145/3799682.3841108",
+        "bibtex": "@inproceedings{kwon2026seq2synth,\n  title={Seq2Synth: Benchmarking Temporal Fidelity in Synthetic Sequential Tabular Data},\n  author={Kwon, Kiwan and Kim, Kangmin and Lee, Hojin and Jung, Yeseong and Kong, Hyeongwoo and Potluru, Vamsi Krishna and Park, Saerom and Lee, Yongjae},\n  booktitle={Proceedings of the 35th ACM International Conference on Information and Knowledge Management},\n  pages={2391--2401},\n  year={2026},\n  doi={10.1145/3799682.3841108},\n  url={https://doi.org/10.1145/3799682.3841108}\n}",
         "scholar_url": null
       }
     },
@@ -188,12 +215,12 @@
         "Retrieval"
       ],
       "notes": "Full Research Track, acceptance rate: 26.9%",
-      "link": "https://arxiv.org/abs/2608.10553",
+      "link": "https://dl.acm.org/doi/10.1145/3799682.3840955",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Jin, S., Kim, K., Lee, J., & Lee, Y. (2026). Retrieval-Corrected Conformal Prediction for Time Series. arXiv preprint arXiv:2608.10553.",
-        "bibtex": "@article{jin2026retrieval,\n  title={Retrieval-Corrected Conformal Prediction for Time Series},\n  author={Jin, Sangjin and Kim, Kangmin and Lee, Junhyeong and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2608.10553},\n  year={2026}\n}",
+        "apa": "Jin, S., Kim, K., Lee, J., & Lee, Y. (2026). Retrieval-Corrected Conformal Prediction for Time Series. In Proceedings of the 35th ACM International Conference on Information and Knowledge Management (pp. 1929-1939). https://doi.org/10.1145/3799682.3840955",
+        "bibtex": "@inproceedings{jin2026retrieval,\n  title={Retrieval-Corrected Conformal Prediction for Time Series},\n  author={Jin, Sangjin and Kim, Kangmin and Lee, Junhyeong and Lee, Yongjae},\n  booktitle={Proceedings of the 35th ACM International Conference on Information and Knowledge Management},\n  pages={1929--1939},\n  year={2026},\n  doi={10.1145/3799682.3840955},\n  url={https://doi.org/10.1145/3799682.3840955}\n}",
         "scholar_url": null
       }
     },
@@ -215,12 +242,12 @@
         "Reliability"
       ],
       "notes": "Full Research Track, Oral, acceptance rate: 26.9%, oral presentation: 15.2%",
-      "link": "https://arxiv.org/abs/2608.10406",
+      "link": "https://dl.acm.org/doi/10.1145/3799682.3840940",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Tae, I., & Lee, Y. (2026). Post-Calibration Reliability Reranking of Relevance Decisions via Label-wise Monotone Projection. arXiv preprint arXiv:2608.10406.",
-        "bibtex": "@article{tae2026post,\n  title={Post-Calibration Reliability Reranking of Relevance Decisions via Label-wise Monotone Projection},\n  author={Tae, Inwoo and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2608.10406},\n  year={2026}\n}",
+        "apa": "Tae, I., & Lee, Y. (2026). Post-Calibration Reliability Reranking of Relevance Decisions via Label-wise Monotone Projection. In Proceedings of the 35th ACM International Conference on Information and Knowledge Management (pp. 4567-4577). https://doi.org/10.1145/3799682.3840940",
+        "bibtex": "@inproceedings{tae2026post,\n  title={Post-Calibration Reliability Reranking of Relevance Decisions via Label-wise Monotone Projection},\n  author={Tae, Inwoo and Lee, Yongjae},\n  booktitle={Proceedings of the 35th ACM International Conference on Information and Knowledge Management},\n  pages={4567--4577},\n  year={2026},\n  doi={10.1145/3799682.3840940},\n  url={https://doi.org/10.1145/3799682.3840940}\n}",
         "scholar_url": null
       }
     },
@@ -242,12 +269,12 @@
         "Dataset"
       ],
       "notes": "Poster",
-      "link": "https://arxiv.org/abs/2603.02702",
+      "link": "https://dl.acm.org/doi/10.1145/3770855.3817468",
       "type": "Conference",
       "github": "https://github.com/leejaehoon2016/FinTexTS",
       "citation": {
-        "apa": "Lee, J., Park, S., Lim, T. Y., Lee, S., Seo, J., Kang, D., Choi, H., Kim, M., Yoo, S., Lee, S., Lee, Y., & Ahn, W. (2026). FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing. arXiv preprint arXiv:2603.02702.",
-        "bibtex": "@article{lee2026fintexts,\n  title={FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing},\n  author={Lee, Jaehoon and Park, Suhwan and Lim, Tae Yoon and Lee, Seunghan and Seo, Jun and Kang, Dongwan and Choi, Hwanil and Kim, Minjae and Yoo, Sungdong and Lee, Soonyoung and Lee, Yongjae and Ahn, Wonbin},\n  journal={arXiv preprint arXiv:2603.02702},\n  year={2026}\n}",
+        "apa": "Lee, J., Park, S., Lim, T. Y., Lee, S., Seo, J., Kang, D., Choi, H., Kim, M., Yoo, S., Lee, S., Lee, Y., & Ahn, W. (2026). FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing. In Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (pp. 9266-9277). https://doi.org/10.1145/3770855.3817468",
+        "bibtex": "@inproceedings{lee2026fintexts,\n  title={FinTexTS: Financial Text-Paired Time-Series Dataset via Semantic-Based and Multi-Level Pairing},\n  author={Lee, Jaehoon and Park, Suhwan and Lim, Tae Yoon and Lee, Seunghan and Seo, Jun and Kang, Dongwan and Choi, Hwanil and Kim, Minjae and Yoo, Sungdong and Lee, Soonyoung and Lee, Yongjae and Ahn, Wonbin},\n  booktitle={Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},\n  pages={9266--9277},\n  year={2026},\n  doi={10.1145/3770855.3817468},\n  url={https://doi.org/10.1145/3770855.3817468}\n}",
         "scholar_url": null
       }
     },
@@ -352,12 +379,12 @@
         "Prediction Markets"
       ],
       "notes": "Oral",
-      "link": "https://arxiv.org/abs/2602.07048",
+      "link": "https://doi.org/10.18653/v1/2026.acl-industry.68",
       "type": "Conference",
       "github": null,
       "citation": {
-        "apa": "Kim, S., Kim, M., Kwon, J., Kim, Y., Kagan, N., Lee, J. W., Levy, O., Lopez-Lira, A., Lee, Y., & Choi, C. (2026). LLM as a Risk Manager: LLM Semantic Filtering for Lead-Lag Trading in Prediction Markets. arXiv preprint arXiv:2602.07048.",
-        "bibtex": "@article{kim2026llm,\n  title={LLM as a Risk Manager: LLM Semantic Filtering for Lead-Lag Trading in Prediction Markets},\n  author={Kim, Sumin and Kim, Minjae and Kwon, Jihoon and Kim, Yoon and Kagan, Nicole and Lee, Joo Won and Levy, Oscar and Lopez-Lira, Alejandro and Lee, Yongjae and Choi, Chanyeol},\n  journal={arXiv preprint arXiv:2602.07048},\n  year={2026}\n}",
+        "apa": "Kim, S., Kim, M., Kwon, J., Kim, Y., Kagan, N., Lee, J. W., Levy, O., Lopez-Lira, A., Lee, Y., & Choi, C. (2026). LLM as a Risk Manager: LLM Semantic Filtering for Lead-Lag Trading in Prediction Markets. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 6: Industry Track) (pp. 979-989). https://doi.org/10.18653/v1/2026.acl-industry.68",
+        "bibtex": "@inproceedings{kim2026llm,\n  title={LLM as a Risk Manager: LLM Semantic Filtering for Lead-Lag Trading in Prediction Markets},\n  author={Kim, Sumin and Kim, Minjae and Kwon, Jihoon and Kim, Yoon and Kagan, Nicole and Lee, Joo Won and Levy, Oscar and Lopez-Lira, Alejandro and Lee, Yongjae and Choi, Chanyeol},\n  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 6: Industry Track)},\n  pages={979--989},\n  year={2026},\n  doi={10.18653/v1/2026.acl-industry.68},\n  url={https://doi.org/10.18653/v1/2026.acl-industry.68}\n}",
         "scholar_url": null
       }
     },
@@ -854,8 +881,8 @@
       "type": "Conference",
       "github": "https://github.com/Yoontae6719/Geodesic-Flow-Kernels-for-Semi-Supervised-Learning-on-Mixed-Variable-Tabular-Dataset",
       "citation": {
-        "apa": "Hwang, Y., & Lee, Y. (2025, April). Geodesic Flow Kernels for Semi-Supervised Learning on Mixed-Variable Tabular Dataset. In Proceedings of the AAAI Conference on Artificial Intelligence (Vol. 39, No. 17, pp. 17537-17545).",
-        "bibtex": "@inproceedings{hwang2025geodesic,\n  title={Geodesic Flow Kernels for Semi-Supervised Learning on Mixed-Variable Tabular Dataset},\n  author={Hwang, Yoontae and Lee, Yongjae},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume={39},\n  number={17},\n  pages={17537--17545},\n  year={2025}\n}",
+        "apa": "Hwang, Y., & Lee, Y. (2025, April). Geodesic Flow Kernels for Semi-Supervised Learning on Mixed-Variable Tabular Dataset. In Proceedings of the AAAI Conference on Artificial Intelligence (Vol. 39, No. 17, pp. 17537-17545). https://doi.org/10.1609/aaai.v39i17.33928",
+        "bibtex": "@inproceedings{hwang2025geodesic,\n  title={Geodesic Flow Kernels for Semi-Supervised Learning on Mixed-Variable Tabular Dataset},\n  author={Hwang, Yoontae and Lee, Yongjae},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume={39},\n  number={17},\n  pages={17537--17545},\n  year={2025},\n  doi={10.1609/aaai.v39i17.33928}\n}",
         "scholar_url": "https://scholar.google.com/scholar?cluster=11829840352862731472&hl=ko&as_sdt=0,5"
       }
     },
@@ -1496,8 +1523,8 @@
       "type": "Journal",
       "github": null,
       "citation": {
-        "apa": "Lee, Y., Kim, W. C., & Kim, J. H. (2020). Achieving portfolio diversification for individuals with low financial sustainability. Sustainability, 12(17), 7073.",
-        "bibtex": "@article{lee2020achieving,\n  title={Achieving portfolio diversification for individuals with low financial sustainability},\n  author={Lee, Yongjae and Kim, Woo Chang and Kim, Jang Ho},\n  journal={Sustainability},\n  volume={12},\n  number={17},\n  pages={7073},\n  year={2020},\n  publisher={MDPI}\n}",
+        "apa": "Lee, Y., Kim, W. C., & Kim, J. H. (2020). Achieving portfolio diversification for individuals with low financial sustainability. Sustainability, 12(17), 7073. https://doi.org/10.3390/su12177073",
+        "bibtex": "@article{lee2020achieving,\n  title={Achieving portfolio diversification for individuals with low financial sustainability},\n  author={Lee, Yongjae and Kim, Woo Chang and Kim, Jang Ho},\n  journal={Sustainability},\n  volume={12},\n  number={17},\n  pages={7073},\n  year={2020},\n  publisher={MDPI},\n  doi={10.3390/su12177073}\n}",
         "scholar_url": "https://scholar.google.com/scholar?cluster=4980502958732408314&hl=ko&as_sdt=0,5"
       }
     },
