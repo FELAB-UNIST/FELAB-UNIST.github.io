@@ -7,8 +7,9 @@
         "title_kr": "2026 ICAIF (밀라노 🇮🇹)",
         "location": "Bocconi University, Milan, Italy",
         "type": "conference",
-        "featured": false,
+        "featured": true,
         "thumbnail": "./public/images/activities/icaif-2026-group.jpg",
+        "imageFit": "contain",
         "summary": "2026년 11월 14일부터 17일까지 이탈리아 밀라노 보코니 대학교에서 열린 ICAIF 2026에 다녀왔습니다. 연구실 인턴 학생들이 워크숍에서 포스터를 발표했고, 본학회에서는 카카오뱅크와 공동으로 작성한 논문이 Best Poster Award를 받았습니다.",
         "content": {
             "overview": "2026년 11월 14일부터 17일까지 UNIST 금융공학연구실은 이탈리아 밀라노 보코니 대학교에서 열린 제7회 ACM International Conference on AI in Finance(ICAIF 2026)에 다녀왔습니다. 올해는 인턴 학생들이 워크숍에서 연구를 발표했고, 본학회에서는 우리 연구실과 카카오뱅크가 공동으로 작성한 논문이 <strong>Best Poster Award</strong>를 받았습니다.",
@@ -26,7 +27,7 @@
                 {
                     "type": "text",
                     "title": "11/14 - 워크숍 1일차 및 포스터 발표",
-                    "content": "첫날에는 이용재 교수님이 공동으로 기획하신 <em>The 3rd Workshop on LLMs and Generative AI for Finance</em>가 열렸습니다. 연구실 인턴 학생들은 개인 투자자들이 거래하는 상황을 시뮬레이션해, 각자에게 맞춘 투자 조언이 거래 행동에 어떤 영향을 주는지 살펴본 연구를 포스터로 발표했습니다.\n\n<strong>Can Personalized Advice Improve Investor Behavior? Evidence from a Multi-Agent Simulation of Retail Investors</strong>\n\n저자 · Yu Jeong Lee, Sujin Jung, Jaeho Jo, Junyoung Kwon, Sangjin Jin, Yongjae Lee"
+                    "content": "첫날에는 이용재 교수님이 공동으로 기획하신 <em>The 3rd Workshop on LLMs and Generative AI for Finance</em>가 열렸습니다. 연구실 인턴 학생들은 개인 투자자들이 거래하는 상황을 시뮬레이션해, 각자에게 맞춘 투자 조언이 거래 행동에 어떤 영향을 주는지 살펴본 연구를 포스터로 발표했습니다.\n\n📘: <strong>Can Personalized Advice Improve Investor Behavior? Evidence from a Multi-Agent Simulation of Retail Investors</strong>\n\n👥: Yu Jeong Lee, Sujin Jung, Jaeho Jo, Junyoung Kwon, Sangjin Jin, Yongjae Lee"
                 },
                 {
                     "type": "gallery",
@@ -41,7 +42,7 @@
                 {
                     "type": "text",
                     "title": "11/15 - 워크숍 2일차 및 리셉션",
-                    "content": "둘째 날에는 연구실 구성원들이 각자 관심 있는 워크숍과 튜토리얼에 참여했습니다. 특히 많은 참가자가 모인 블룸버그의 <em>Financial Agents in the Wild</em> 튜토리얼에서는 이용재 교수님이 패널로 참여하셨습니다.\n\n패널 토론에서는 금융 AI 에이전트를 실제 투자에 활용할 때 그 성능과 신뢰성을 어떻게 평가할지 논의했습니다. 에이전트의 분석 결과를 재현할 수 있는지, 투자 판단을 어디까지 맡길 수 있는지를 두고 의견을 나눴습니다. 이용재 교수님은 에이전트를 평가할 때 투자자마다 다른 목표와 투자 철학도 고려해야 한다고 말씀하셨습니다.\n\n패널 토론에 앞선 튜토리얼에서는 금융 리서치 에이전트가 가설을 코드로 구현하고, 실험 결과를 바탕으로 다음 가설을 고르는 과정을 살펴봤습니다. 이전 실험에서 얻은 경험을 다음 실험에 활용한다는 점은 마지막 날 저희 연구실이 발표한 논문과도 이어졌습니다. <a href=\"https://icaif2026.org/tutorials/#financial-agents-in-the-wild\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">튜토리얼 소개</a>"
+                    "content": "둘째 날에는 연구실 구성원들이 각자 관심 있는 워크숍과 튜토리얼에 참여했습니다. 특히 많은 참가자가 모인 블룸버그의 <em>Financial Agents in the Wild</em> 튜토리얼에서는 이용재 교수님이 패널로 참여하셨습니다.\n\n패널 토론에서는 금융 AI 에이전트를 실제 투자에 활용할 때 그 성능과 신뢰성을 어떻게 평가할지 논의했습니다. 에이전트의 분석 결과를 재현할 수 있는지, 투자 판단을 어디까지 맡길 수 있는지를 두고 의견을 나눴습니다. 이용재 교수님은 에이전트를 평가할 때 투자자마다 다른 목표와 투자 철학도 고려해야 한다고 말씀하셨습니다.\n\n패널 토론에 앞선 튜토리얼에서는 금융 리서치 에이전트가 가설을 코드로 구현하고, 실험 결과를 바탕으로 다음 가설을 고르는 과정을 살펴봤습니다. 이전 실험에서 얻은 경험을 다음 실험에 활용한다는 점은 마지막 날 저희 연구실이 발표한 논문과도 이어졌습니다."
                 },
                 {
                     "type": "gallery",
@@ -106,7 +107,7 @@
                 {
                     "type": "text",
                     "title": "11/16 - 본학회 개막과 뱅킷",
-                    "content": "월요일에는 본학회가 시작됐습니다. 연구실 구성원들은 각자 관심 있는 세션을 골라 들었습니다. 저녁에는 학회 참가자들과 함께 뱅킷(Banquet)에 참석했습니다. <a href=\"https://icaif2026.org/programme/?day=2026-11-16\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">셋째 날 프로그램</a>"
+                    "content": "월요일에는 본학회가 시작됐습니다. 연구실 구성원들은 각자 관심 있는 세션을 골라 들었습니다. 저녁에는 학회 참가자들과 함께 뱅킷(Banquet)에 참석했습니다."
                 },
                 {
                     "type": "gallery",
@@ -121,7 +122,7 @@
                 {
                     "type": "text",
                     "title": "11/17 - From Hindsight to Foresight 포스터 발표와 수상",
-                    "content": "마지막 날 오후에는 카카오뱅크와 함께 연구한 <em>From Hindsight to Foresight</em>를 포스터로 발표했습니다. 이 논문에서 제안한 ReFoRM은 금리 결정이나 물가 발표처럼 반복되는 금융 사건을 예측할 때, 과거 사건을 설명하는 데 중요했던 요인을 바탕으로 현재 예측에 필요한 근거를 찾는 방법입니다. <a href=\"https://minkang1015.github.io/ICAIF_2026_ReFoRM/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">연구 소개</a>\n\n<strong>From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events</strong>\n\n저자 · Sangjin Jin, Junhyeong Lee, Daehee Han, Kangmin Kim, Suhwan Park, Seonghun Jeong, Daekyung Park, Lukasz Szpruch, Zhangyang Wang, Chanyeol Choi, Youngjun Kwak, Yongjae Lee\n\n<a href=\"https://dl.acm.org/doi/abs/10.1145/3858063.3858846\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">논문 원문</a>"
+                    "content": "마지막 날 오후에는 카카오뱅크와 함께 연구한 <em>From Hindsight to Foresight</em>를 포스터로 발표했습니다. 이 논문에서 제안한 ReFoRM은 금리 결정이나 물가 발표처럼 반복되는 금융 사건을 예측할 때, 과거 사건을 설명하는 데 중요했던 요인을 바탕으로 현재 예측에 필요한 근거를 찾는 방법입니다.\n\n📘: <strong>From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events</strong> <a href=\"https://dl.acm.org/doi/abs/10.1145/3858063.3858846\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">(논문 링크)</a>\n\n👥: Sangjin Jin, Junhyeong Lee, Daehee Han, Kangmin Kim, Suhwan Park, Seonghun Jeong, Daekyung Park, Lukasz Szpruch, Zhangyang Wang, Chanyeol Choi, Youngjun Kwak, Yongjae Lee"
                 },
                 {
                     "type": "gallery",
@@ -163,6 +164,18 @@
             {
                 "text": "ICAIF 2026 공식 프로그램",
                 "url": "https://icaif2026.org/programme/"
+            },
+            {
+                "text": "튜토리얼 소개",
+                "url": "https://icaif2026.org/tutorials/#financial-agents-in-the-wild"
+            },
+            {
+                "text": "셋째 날 프로그램",
+                "url": "https://icaif2026.org/programme/?day=2026-11-16"
+            },
+            {
+                "text": "연구 소개",
+                "url": "https://minkang1015.github.io/ICAIF_2026_ReFoRM/"
             },
             {
                 "text": "ICAIF 2026 공식 수상 발표",
