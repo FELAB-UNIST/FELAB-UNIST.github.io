@@ -1,6 +1,176 @@
 {
   "activities": [
     {
+        "id": "icaif-2026-milan",
+        "date": "2026-11-17",
+        "title": "2026 ICAIF (Milan)",
+        "title_kr": "2026 ICAIF (밀라노 🇮🇹)",
+        "location": "Bocconi University, Milan, Italy",
+        "type": "conference",
+        "featured": false,
+        "thumbnail": "./public/images/activities/icaif-2026-group.jpg",
+        "summary": "2026년 11월 14일부터 17일까지 이탈리아 밀라노 보코니 대학교에서 열린 ICAIF 2026에 다녀왔습니다. 연구실 인턴 학생들이 워크숍에서 포스터를 발표했고, 본학회에서는 카카오뱅크와 공동으로 작성한 논문이 Best Poster Award를 받았습니다.",
+        "content": {
+            "overview": "2026년 11월 14일부터 17일까지 UNIST 금융공학연구실은 이탈리아 밀라노 보코니 대학교에서 열린 제7회 ACM International Conference on AI in Finance(ICAIF 2026)에 다녀왔습니다. 올해는 인턴 학생들이 워크숍에서 연구를 발표했고, 본학회에서는 우리 연구실과 카카오뱅크가 공동으로 작성한 논문이 <strong>Best Poster Award</strong>를 받았습니다.",
+            "sections": [
+                {
+                    "type": "gallery",
+                    "title": "학회 참가자",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-group.jpg",
+                            "caption": "학회장에 모인 FE LAB 구성원들. 왼쪽부터 진상진(석사), 김주찬(박사), 이호영(박사), 이용재 교수님, 김강민(박사), 이준형(박사), 태인우(박사), 박수환(석사), 조재호(인턴), 이유정(인턴), 정수진(인턴)."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "11/14 - 워크숍 1일차 및 포스터 발표",
+                    "content": "첫날에는 이용재 교수님이 공동으로 기획하신 <em>The 3rd Workshop on LLMs and Generative AI for Finance</em>가 열렸습니다. 연구실 인턴 학생들은 개인 투자자들이 거래하는 상황을 시뮬레이션해, 각자에게 맞춘 투자 조언이 거래 행동에 어떤 영향을 주는지 살펴본 연구를 포스터로 발표했습니다.\n\n<strong>Can Personalized Advice Improve Investor Behavior? Evidence from a Multi-Agent Simulation of Retail Investors</strong>\n\n저자 · Yu Jeong Lee, Sujin Jung, Jaeho Jo, Junyoung Kwon, Sangjin Jin, Yongjae Lee"
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/14 발표 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-workshop-poster.jpg",
+                            "caption": "워크숍에서 연구를 발표한 조재호(인턴), 정수진(인턴), 이유정(인턴)."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "11/15 - 워크숍 2일차 및 리셉션",
+                    "content": "둘째 날에는 연구실 구성원들이 각자 관심 있는 워크숍과 튜토리얼에 참여했습니다. 특히 많은 참가자가 모인 블룸버그의 <em>Financial Agents in the Wild</em> 튜토리얼에서는 이용재 교수님이 패널로 참여하셨습니다.\n\n패널 토론에서는 금융 AI 에이전트를 실제 투자에 활용할 때 그 성능과 신뢰성을 어떻게 평가할지 논의했습니다. 에이전트의 분석 결과를 재현할 수 있는지, 투자 판단을 어디까지 맡길 수 있는지를 두고 의견을 나눴습니다. 이용재 교수님은 에이전트를 평가할 때 투자자마다 다른 목표와 투자 철학도 고려해야 한다고 말씀하셨습니다.\n\n패널 토론에 앞선 튜토리얼에서는 금융 리서치 에이전트가 가설을 코드로 구현하고, 실험 결과를 바탕으로 다음 가설을 고르는 과정을 살펴봤습니다. 이전 실험에서 얻은 경험을 다음 실험에 활용한다는 점은 마지막 날 저희 연구실이 발표한 논문과도 이어졌습니다. <a href=\"https://icaif2026.org/tutorials/#financial-agents-in-the-wild\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">튜토리얼 소개</a>"
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/15 튜토리얼 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-financial-agents-panel.jpg",
+                            "caption": "블룸버그의 Financial Agents in the Wild 튜토리얼에서 패널 토론에 참여하신 이용재 교수님."
+                        },
+                        {
+                            "url": "./public/images/activities/icaif-2026-financial-agents-tutorial.jpg",
+                            "caption": "금융 리서치 에이전트의 실험 과정을 다룬 튜토리얼."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "",
+                    "content": "학회 일정 사이에는 밀라노 시내도 둘러봤습니다. 두오모 광장에서는 대성당을 배경으로 사진을 찍고, 분수 앞에서는 함께 기념사진을 남겼습니다."
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/15 밀라노 시내 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-duomo-1.jpg",
+                            "caption": "밀라노 두오모 대성당 앞에서."
+                        },
+                        {
+                            "url": "./public/images/activities/icaif-2026-duomo-2.jpg",
+                            "caption": "밀라노 두오모 광장에서."
+                        },
+                        {
+                            "url": "./public/images/activities/icaif-2026-duomo-3.jpg",
+                            "caption": "밀라노 두오모 광장에서 찍은 사진."
+                        },
+                        {
+                            "url": "./public/images/activities/icaif-2026-fountain.jpg",
+                            "caption": "밀라노 시내 분수 앞에서."
+                        },
+                        {
+                            "url": "./public/images/activities/icaif-2026-plaza-selfie.jpg",
+                            "caption": "해질녘 광장 계단에서."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "",
+                    "content": "저녁에는 학회 리셉션에 참석했습니다. 리셉션이 끝난 뒤에는 이용재 교수님과 연구실 구성원들이 근처 펍에 모여 이야기를 나눴습니다."
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/15 리셉션 이후",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-reception-pub.jpg",
+                            "caption": "리셉션을 마치고 들른 펍."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "11/16 - 본학회 개막과 뱅킷",
+                    "content": "월요일에는 본학회가 시작됐습니다. 연구실 구성원들은 각자 관심 있는 세션을 골라 들었습니다. 저녁에는 학회 참가자들과 함께 뱅킷(Banquet)에 참석했습니다. <a href=\"https://icaif2026.org/programme/?day=2026-11-16\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">셋째 날 프로그램</a>"
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/16 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-banquet.jpg",
+                            "caption": "본학회 첫날 저녁 뱅킷."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "11/17 - From Hindsight to Foresight 포스터 발표와 수상",
+                    "content": "마지막 날 오후에는 카카오뱅크와 함께 연구한 <em>From Hindsight to Foresight</em>를 포스터로 발표했습니다. 이 논문에서 제안한 ReFoRM은 금리 결정이나 물가 발표처럼 반복되는 금융 사건을 예측할 때, 과거 사건을 설명하는 데 중요했던 요인을 바탕으로 현재 예측에 필요한 근거를 찾는 방법입니다. <a href=\"https://minkang1015.github.io/ICAIF_2026_ReFoRM/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">연구 소개</a>\n\n<strong>From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events</strong>\n\n저자 · Sangjin Jin, Junhyeong Lee, Daehee Han, Kangmin Kim, Suhwan Park, Seonghun Jeong, Daekyung Park, Lukasz Szpruch, Zhangyang Wang, Chanyeol Choi, Youngjun Kwak, Yongjae Lee\n\n<a href=\"https://dl.acm.org/doi/abs/10.1145/3858063.3858846\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">논문 원문</a>"
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/17 발표 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-reform-poster.jpg",
+                            "caption": "From Hindsight to Foresight 논문 포스터 앞에서."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "",
+                    "content": "학회 참가자들의 투표로 <em>From Hindsight to Foresight</em>가 올해의 <strong>Best Poster Award</strong>를 받았습니다. 예상치 못한 뜻깊은 수상으로 밀라노에서의 나흘을 마무리했습니다."
+                },
+                {
+                    "type": "gallery",
+                    "title": "11/17 수상 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/icaif-2026-award-announcement.jpg",
+                            "caption": "Best Poster Award 수상작 발표 현장."
+                        },
+                        {
+                            "url": "./public/images/activities/icaif-2026-best-poster-certificate.jpg",
+                            "caption": "ICAIF 2026 Best Poster Award 상장."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "학회 후기",
+                    "content": "이번 ICAIF에서는 포스터 앞에서 여러 연구자들과 이야기를 나누며 저희 연구를 새로운 시각에서 돌아볼 수 있었습니다. 매년 이렇게 귀중한 기회를 주신 이용재 교수님께 감사드립니다!"
+                }
+            ]
+        },
+        "links": [
+            {
+                "text": "ICAIF 2026 공식 프로그램",
+                "url": "https://icaif2026.org/programme/"
+            },
+            {
+                "text": "ICAIF 2026 공식 수상 발표",
+                "url": "https://icaif2026.org/news/"
+            }
+        ]
+    },
+    {
         "id": "cikm-2026-rome",
         "date": "2026-11-11",
         "title": "2026 CIKM (Rome)",
