@@ -9,7 +9,6 @@
         "type": "conference",
         "featured": true,
         "thumbnail": "./public/images/activities/icaif-2026-group.jpg",
-        "imageFit": "contain",
         "summary": "2026년 11월 14일부터 17일까지 이탈리아 밀라노 보코니 대학교에서 열린 ICAIF 2026에 다녀왔습니다. 연구실 인턴 학생들이 워크숍에서 포스터를 발표했고, 본학회에서는 카카오뱅크와 공동으로 작성한 논문이 Best Poster Award를 받았습니다.",
         "content": {
             "overview": "2026년 11월 14일부터 17일까지 UNIST 금융공학연구실은 이탈리아 밀라노 보코니 대학교에서 열린 제7회 ACM International Conference on AI in Finance(ICAIF 2026)에 다녀왔습니다. 올해는 인턴 학생들이 워크숍에서 연구를 발표했고, 본학회에서는 우리 연구실과 카카오뱅크가 공동으로 작성한 논문이 <strong>Best Poster Award</strong>를 받았습니다.",

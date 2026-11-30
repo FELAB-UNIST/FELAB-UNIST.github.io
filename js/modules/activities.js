@@ -66,10 +66,6 @@ const ActivitiesManager = {
         container.innerHTML = html;
     },
     
-    getImageFitClass(activity) {
-        return activity.imageFit === 'contain' ? 'object-contain' : 'object-cover';
-    },
-
     renderFeaturedActivity() {
         const featured = this.data.activities.find(a => a.featured);
         if (!featured) return;
@@ -86,7 +82,7 @@ const ActivitiesManager = {
                     <div class="md:w-1/3">
                         <img src="${featured.thumbnail}" 
                              alt="${featured.title}"
-                             class="w-full h-48 ${this.getImageFitClass(featured)} rounded-lg shadow-md"
+                             class="w-full h-48 object-cover rounded-lg shadow-md"
                              onerror="this.src='https://placehold.co/400x300/2563EB/FFFFFF?text=Activity'">
                     </div>
                     <div class="md:w-2/3">
@@ -153,7 +149,7 @@ const ActivitiesManager = {
                          alt="${activity.title}"
                          loading="lazy"
                          decoding="async"
-                         class="w-full h-full ${this.getImageFitClass(activity)} ${activity.imageFit === 'contain' ? '' : 'group-hover:scale-105'} transition-all duration-300 opacity-0 relative z-10"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300 opacity-0 relative z-10"
                          onload="this.style.opacity='1'; this.previousElementSibling?.remove();"
                          onerror="this.src='https://placehold.co/400x300/2563EB/FFFFFF?text=${activity.type}'">
                 </div>
@@ -248,7 +244,7 @@ const ActivitiesManager = {
                             <div class="h-64 md:h-80 overflow-hidden bg-gray-100">
                                 <img src="${activity.thumbnail}" 
                                      alt="${activity.title}"
-                                     class="w-full h-full ${this.getImageFitClass(activity)}">
+                                     class="w-full h-full object-cover">
                             </div>
                         ` : ''}
                         
@@ -342,14 +338,14 @@ const ActivitiesManager = {
         // Dynamic sections
         if (activity.content.sections) {
             activity.content.sections.forEach(section => {
-                html += this.renderContentSection(section, this.getImageFitClass(activity));
+                html += this.renderContentSection(section);
             });
         }
         
         return html;
     },
     
-    renderContentSection(section, imageFitClass = 'object-cover') {
+    renderContentSection(section) {
         let html = '';
         
         switch(section.type) {
@@ -406,7 +402,7 @@ const ActivitiesManager = {
                                                          alt="${img.caption || ''}"
                                                          loading="lazy"
                                                          decoding="async"
-                                                         class="w-full h-full ${imageFitClass} shadow-lg hover:shadow-2xl transition-all duration-300 transform-gpu"
+                                                         class="w-full h-full object-cover shadow-lg hover:shadow-2xl transition-all duration-300 transform-gpu"
                                                          onerror="this.parentElement.parentElement.parentElement.style.display='none'">
                                                 </div>
                                                 ${img.caption ? `<p class="text-sm text-gray-600 mt-4 px-2">${img.caption}</p>` : ''}
@@ -425,7 +421,7 @@ const ActivitiesManager = {
                                                      alt="${img.caption || ''}"
                                                      loading="lazy"
                                                      decoding="async"
-                                                     class="w-full h-full ${imageFitClass} shadow-lg hover:shadow-2xl transition-all duration-300 transform-gpu"
+                                                     class="w-full h-full object-cover shadow-lg hover:shadow-2xl transition-all duration-300 transform-gpu"
                                                      onerror="this.parentElement.parentElement.parentElement.style.display='none'">
                                             </div>
                                             ${img.caption ? `<p class="text-sm text-gray-600 mt-4 px-2">${img.caption}</p>` : ''}
