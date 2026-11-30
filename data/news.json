@@ -1,6 +1,37 @@
 {
   "news": [
     {
+      "id": "icaif-2026-best-poster-award",
+      "date": "2026-11-17",
+      "category": "award",
+      "featured": false,
+      "title": "FELAB and KakaoBank Win Best Poster Award at ACM ICAIF 2026",
+      "title_kr": "UNIST 금융공학연구실·카카오뱅크 공동연구팀, ACM ICAIF 2026 최우수 포스터상 수상",
+      "summary": "FELAB and KakaoBank received the Best Poster Award at ACM ICAIF 2026 for ReFoRM, a method that helps language models revisit the reasoning behind past financial events and test it against current evidence.",
+      "content": "A joint research team led by Professor Yongjae Lee at UNIST and collaborators at KakaoBank received the <strong>Best Poster Award</strong> at the 7th ACM International Conference on AI in Finance (ICAIF 2026), held at Bocconi University in Milan, Italy, from November 14 to 17, 2026. The award recognized their paper <em>From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events</em>.\n\n[figure1]\n\nFinancial events such as earnings releases and central bank rate decisions recur, but the same indicators can point to different outcomes as conditions change. The team developed <strong>ReFoRM</strong> to help large language models reuse the reasoning behind earlier forecasts. The method records which factors supported a past judgment, then checks those relationships against evidence available at the time of the new forecast before assigning probabilities to possible outcomes.\n\nThe team evaluated ReFoRM on a benchmark of 300 questions across 40 types of recurring financial events. Using 200 earlier cases as references, five language models forecast the remaining 100 events. Average accuracy rose from <strong>49.7% to 55.0%</strong> compared with direct forecasting from current evidence, a gain of 5.3 percentage points.\n\nThe work grew out of a research partnership between UNIST and KakaoBank. Sangjin Jin and Junhyeong Lee (UNIST) and Daehee Han (KakaoBank) were co-first authors, and Youngjun Kwak (KakaoBank) and Yongjae Lee (UNIST) were co-corresponding authors. The team also included researchers from LinqAlpha, the University of Edinburgh, and The University of Texas at Austin.\n\n[figure2]\n\nCongratulations to the entire research team on the award.",
+      "figure1": "./public/news/261117_icaif_award.jpg",
+      "figure2": "./public/news/261117_icaif_group.jpg",
+      "tags": [
+        "award",
+        "ICAIF",
+        "financial forecasting",
+        "large language models",
+        "industry collaboration"
+      ],
+      "links": [
+        {
+          "text": "Read the Paper",
+          "url": "https://dl.acm.org/doi/full/10.1145/3858063.3858846",
+          "type": "paper"
+        },
+        {
+          "text": "ICAIF 2026 Award Announcement",
+          "url": "https://icaif2026.org/news/",
+          "type": "website"
+        }
+      ]
+    },
+    {
       "id": "k-data-science-research-awards-2026",
       "date": "2026-09-11",
       "category": "award",
