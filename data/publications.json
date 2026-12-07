@@ -1,6 +1,32 @@
 {
   "publications": [
     {
+      "id": "pub_2027_aaai_cpr",
+      "year": 2027,
+      "event_date": "2027-02-16",
+      "authors": "Junhyeong Lee†, Sangjin Jin†, Yongjae Lee*",
+      "author_ids": [
+        "junhyeong-lee",
+        "sangjin-jin",
+        "yongjae-lee"
+      ],
+      "venue": "The 41st Annual AAAI Conference on Artificial Intelligence (AAAI-27)",
+      "title": "Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning",
+      "keywords": [
+        "Decision-Focused Learning",
+        "Convex Optimization"
+      ],
+      "notes": "",
+      "link": "https://openreview.net/forum?id=PJcII1h5Kl",
+      "type": "Conference",
+      "github": null,
+      "citation": {
+        "apa": "Lee, J., Jin, S., & Lee, Y. (2027). Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning. In Proceedings of the AAAI Conference on Artificial Intelligence. https://openreview.net/forum?id=PJcII1h5Kl",
+        "bibtex": "@inproceedings{lee2027recovering,\n  title={Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning},\n  author={Lee, Junhyeong and Jin, Sangjin and Lee, Yongjae},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  year={2027},\n  url={https://openreview.net/forum?id=PJcII1h5Kl}\n}",
+        "scholar_url": null
+      }
+    },
+    {
       "id": "pub_2027_wsdm_track",
       "year": 2027,
       "event_date": "2027-02-15",
