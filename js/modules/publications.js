@@ -372,7 +372,7 @@ const PublicationsManager = {
     },
     
     formatAward(notes) {
-        if (notes && notes.toLowerCase().includes('best') && notes.toLowerCase().includes('award')) {
+        if (notes && notes.toLowerCase().includes('award')) {
             return `
                 <div class="flex-shrink-0">
                     <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-medium px-2.5 py-1 rounded-full">

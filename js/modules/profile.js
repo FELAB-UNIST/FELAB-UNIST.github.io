@@ -807,7 +807,7 @@
         },
         
         getAwardBadge(notes) {
-            if (notes && notes.toLowerCase().includes('best') && notes.toLowerCase().includes('award')) {
+            if (notes && notes.toLowerCase().includes('award')) {
                 return `
                     <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-medium px-2.5 py-1 rounded-full">
                         <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
