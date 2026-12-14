@@ -7,7 +7,7 @@
         "title_kr": "2026 NeurIPS (시드니 🇦🇺)",
         "location": "Sydney, Australia",
         "type": "conference",
-        "featured": true,
+        "featured": false,
         "thumbnail": "./public/images/activities/neurips-2026-poster.png",
         "summary": "12월 10일, 호주 시드니에서 열린 NeurIPS 2026에 다녀왔습니다. 하루 동안 oral 발표와 포스터 세션을 둘러보고, 이번 학회에 채택된 논문의 포스터 발표도 진행했습니다. 짧은 일정이었지만 학회에서 여러 연구자와 이야기를 나누고, 틈틈이 시드니도 구경했습니다.",
         "content": {
