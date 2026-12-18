@@ -87,6 +87,16 @@
           ],
           "conferences": [
             {
+              "role": "Track Co-Chair",
+              "conference": "AIFT @ ACM SAC'27",
+              "url": "https://academicworkshops.github.io/AIFT/index.html"
+            },
+            {
+              "role": "Co-Chair",
+              "conference": "IEEE CIFEr @ IEEE SSCI'27",
+              "url": "https://attend.ieee.org/ssci-2027/symposia/financial-engineering-economics/"
+            },
+            {
               "role": "Senior Program Committee",
               "conference": "ICAIF'25, ICAIF'26"
             },
@@ -99,6 +109,16 @@
             }
           ],
           "workshops": [
+            {
+              "name": "LLM and Gen AI for Finance @ ICAIF'26",
+              "date": "November 2026",
+              "url": "https://ai4f.org/"
+            },
+            {
+              "name": "Financial AI Security @ ICAIF'26",
+              "date": "November 2026",
+              "url": "https://icaif-2026-workshop-financial-ai-security-safety-privacy.vercel.app/"
+            },
             {
               "name": "FinNLP @ EMNLP 2026",
               "date": "October 2026",
@@ -138,6 +158,11 @@
               "name": "Emerging Markets @ ICAIF'25",
               "date": "November 2025",
               "url": "https://icaif25-finrem.framer.website/"
+            },
+            {
+              "name": "DFL Tutorial @ ICAIF'25",
+              "date": "November 2025",
+              "url": "https://bridge-po.github.io/"
             },
             {
               "name": "Financial AI @ CIKM 2025",
@@ -204,7 +229,7 @@
             {
               "role": "Advisor (자문교수)",
               "organization": "LinqAlpha",
-              "period": "April 2025 - Present",
+              "period": "April 2025 - August 2026",
               "url": ""
             },
             {
@@ -226,6 +251,12 @@
               "url": ""
             },
             {
+              "role": "위원",
+              "organization": "금융위원회 미래대응금융 TF",
+              "period": "2024 - 2025",
+              "url": ""
+            },
+            {
               "role": "Co-founder and Advisor",
               "organization": "Veranos Technologies",
               "period": "Nov 2017 - May 2023",
@@ -235,6 +266,11 @@
         },
         
         "awards": [
+          {
+            "title": "Best Poster Award",
+            "organization": "7th ACM International Conference on AI in Finance (ICAIF'26)",
+            "year": "November 2026"
+          },
           {
             "title": "Outstanding Faculty Award for International Visibility (UNITE Award)",
             "organization": "College of Information and Biotechnology, UNIST",
