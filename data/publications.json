@@ -416,6 +416,58 @@
     },
     
     {
+      "id": "pub_2027_aaai_workshop_mandate_bench",
+      "year": 2027,
+      "event_date": "2027-02-22",
+      "authors": "Suyeol Yun†, Hoyoung Lee†, Jack Haverty, Yunju Cho, Ivan Leo, Janie Gu, Chanyeol Choi*, Yongjae Lee*",
+      "author_ids": [
+        "hoyoung-lee",
+        "yongjae-lee"
+      ],
+      "venue": "FinFM Workshop at AAAI-27",
+      "title": "Mandate-Bench: Can an Agent Do a Buy-Side Analyst’s Work End to End? Grading the Reasoning Trace, Not the Answer",
+      "keywords": [
+        "Finance",
+        "LLM Agents",
+        "Benchmark"
+      ],
+      "notes": "",
+      "link": "",
+      "type": "Conference Workshop",
+      "github": null,
+      "citation": {
+        "apa": null,
+        "bibtex": null,
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "pub_2027_aaai_workshop_finautorubric",
+      "year": 2027,
+      "event_date": "2027-02-22",
+      "authors": "Hoyoung Lee†, Suyeol Yun†, Jack Haverty, Yunju Cho, Meesong Kim, Daekyung Park, Sumin Kim, Jihoon Kwon, Jasmine Jia Geng, Andrew Chin, Yin Luo, Edward Tong, Yu Yu, Zach Golkhou, Minkyu Kim, Igor Halperin, Young Cha, Alejandro Lopez-Lira, Chanyeol Choi*, Yongjae Lee*",
+      "author_ids": [
+        "hoyoung-lee",
+        "yongjae-lee"
+      ],
+      "venue": "FinFM Workshop at AAAI-27",
+      "title": "FinAutoRubric: Expert-Guided Automatic Rubric Generation for Evaluating Financial Research Agents",
+      "keywords": [
+        "Finance",
+        "LLM Evaluation",
+        "Rubric Generation"
+      ],
+      "notes": "",
+      "link": "https://arxiv.org/abs/2609.35744",
+      "type": "Conference Workshop",
+      "github": null,
+      "citation": {
+        "apa": "Lee, H., Yun, S., Haverty, J., Cho, Y., Kim, M., Park, D., Kim, S., Kwon, J., Geng, J. J., Chin, A., Luo, Y., Tong, E., Yu, Y., Golkhou, Z., Kim, M., Halperin, I., Cha, Y., Lopez-Lira, A., Choi, C., & Lee, Y. (2026). FinAutoRubric: Expert-Guided Automatic Rubric Generation for Evaluating Financial Research Agents. arXiv preprint arXiv:2609.35744.",
+        "bibtex": "@article{lee2026finautorubric,\n  title={FinAutoRubric: Expert-Guided Automatic Rubric Generation for Evaluating Financial Research Agents},\n  author={Lee, Hoyoung and Yun, Suyeol and Haverty, Jack and Cho, Yunju and Kim, Meesong and Park, Daekyung and Kim, Sumin and Kwon, Jihoon and Geng, Jasmine Jia and Chin, Andrew and Luo, Yin and Tong, Edward and Yu, Yu and Golkhou, Zach and Kim, Minkyu and Halperin, Igor and Cha, Young and Lopez-Lira, Alejandro and Choi, Chanyeol and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2609.35744},\n  year={2026}\n}",
+        "scholar_url": null
+      }
+    },
+    {
       "id": "pub_2025_cikm_workshop_guruagents",
       "year": 2025,
       "event_date": "2025-11-14",
@@ -2150,6 +2202,107 @@
       "event_date": "2026-12-06"
     },
 
+    {
+      "id": "pub_wp_xforecast",
+      "year": "working_paper",
+      "authors": "Jaehoon Lee, Jun Seo, Seunghan Lee, Tae Yoon Lim, Dongwan Kang, Hwanil Choi, Minjae Kim, Sungdong Yoo, Junhyeok Kang, Sangjun Han, Soonyoung Lee, Yongjae Lee, Wonbin Ahn*",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "",
+      "title": "XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting",
+      "keywords": [
+        "Finance",
+        "Forecasting",
+        "LLMs"
+      ],
+      "notes": "",
+      "link": "https://arxiv.org/abs/2610.16131",
+      "type": "Working Papers",
+      "github": null,
+      "citation": {
+        "apa": "Lee, J., Seo, J., Lee, S., Lim, T. Y., Kang, D., Choi, H., Kim, M., Yoo, S., Kang, J., Han, S., Lee, S., Lee, Y., & Ahn, W. (2026). XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting. arXiv preprint arXiv:2610.16131.",
+        "bibtex": "@article{lee2026xforecast,\n  title={XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting},\n  author={Lee, Jaehoon and Seo, Jun and Lee, Seunghan and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and Kim, Minjae and Yoo, Sungdong and Kang, Junhyeok and Han, Sangjun and Lee, Soonyoung and Lee, Yongjae and Ahn, Wonbin},\n  journal={arXiv preprint arXiv:2610.16131},\n  year={2026}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "pub_wp_alternative_data",
+      "year": "working_paper",
+      "authors": "Jihoon Kwon, Lawrence Liu, Daekyung Park, Sumin Kim, Jack Haverty, Hoyoung Lee, Katherine Bjorkman, Josh McKenney, Peter Laurelli, Nicole Kagan, Zach Golkhou, Thorsten Neumann, Edward Tong, Pete Petersen, Yoon Kim, Alejandro Lopez-Lira, Yongjae Lee*, Chanyeol Choi*",
+      "author_ids": [
+        "hoyoung-lee",
+        "yongjae-lee"
+      ],
+      "venue": "",
+      "title": "Making Alternative Data Work: Context-Augmented LLMs for Financial Forecasting",
+      "keywords": [
+        "Finance",
+        "Alternative Data",
+        "LLMs",
+        "Forecasting"
+      ],
+      "notes": "",
+      "link": "https://arxiv.org/abs/2609.11607",
+      "type": "Working Papers",
+      "github": null,
+      "citation": {
+        "apa": "Kwon, J., Liu, L., Park, D., Kim, S., Haverty, J., Lee, H., Bjorkman, K., McKenney, J., Laurelli, P., Kagan, N., Golkhou, Z., Neumann, T., Tong, E., Petersen, P., Kim, Y., Lopez-Lira, A., Lee, Y., & Choi, C. (2026). Making Alternative Data Work: Context-Augmented LLMs for Financial Forecasting. arXiv preprint arXiv:2609.11607.",
+        "bibtex": "@article{kwon2026making,\n  title={Making Alternative Data Work: Context-Augmented LLMs for Financial Forecasting},\n  author={Kwon, Jihoon and Liu, Lawrence and Park, Daekyung and Kim, Sumin and Haverty, Jack and Lee, Hoyoung and Bjorkman, Katherine and McKenney, Josh and Laurelli, Peter and Kagan, Nicole and Golkhou, Zach and Neumann, Thorsten and Tong, Edward and Petersen, Pete and Kim, Yoon and Lopez-Lira, Alejandro and Lee, Yongjae and Choi, Chanyeol},\n  journal={arXiv preprint arXiv:2609.11607},\n  year={2026}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "pub_wp_poisoning_agentic_alpha",
+      "year": "working_paper",
+      "authors": "CheolWon Na, Hao Ni, Lukasz Szpruch, Zhangyang Wang, Dhagash Mehta, Saurabh Nagrecha, Alejandro Lopez-Lira, Chanyeol Choi, Yongjae Lee*, Jee-Hyong Lee*",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "",
+      "title": "Poisoning Agentic Alpha: Adversarial Vulnerabilities Across Roles and Architectures in Multi-Agent Trading Systems",
+      "keywords": [
+        "Finance",
+        "Multi-Agent Systems",
+        "Adversarial Attacks"
+      ],
+      "notes": "",
+      "link": "https://arxiv.org/abs/2608.24069",
+      "type": "Working Papers",
+      "github": null,
+      "citation": {
+        "apa": "Na, C., Ni, H., Szpruch, L., Wang, Z., Mehta, D., Nagrecha, S., Lopez-Lira, A., Choi, C., Lee, Y., & Lee, J.-H. (2026). Poisoning Agentic Alpha: Adversarial Vulnerabilities Across Roles and Architectures in Multi-Agent Trading Systems. arXiv preprint arXiv:2608.24069.",
+        "bibtex": "@article{na2026poisoning,\n  title={Poisoning Agentic Alpha: Adversarial Vulnerabilities Across Roles and Architectures in Multi-Agent Trading Systems},\n  author={Na, CheolWon and Ni, Hao and Szpruch, Lukasz and Wang, Zhangyang and Mehta, Dhagash and Nagrecha, Saurabh and Lopez-Lira, Alejandro and Choi, Chanyeol and Lee, Yongjae and Lee, Jee-Hyong},\n  journal={arXiv preprint arXiv:2608.24069},\n  year={2026}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "pub_wp_ai_on_a_dial",
+      "year": "working_paper",
+      "authors": "Sahong Park, Suhwan Park, Hoyoung Lee, Gakyung Kwon, Wonbin Ahn, Jaewon Choi, Alejandro Lopez-Lira, Yoon Kim, Chanyeol Choi, Hyeongwoo Kong*, Yongjae Lee*",
+      "author_ids": [
+        "suhwan-park",
+        "hoyoung-lee",
+        "hyeongwoo-kong",
+        "yongjae-lee"
+      ],
+      "venue": "",
+      "title": "Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron",
+      "keywords": [
+        "Finance",
+        "LLMs",
+        "Investment Bias"
+      ],
+      "notes": "submitted",
+      "link": "https://arxiv.org/abs/2608.22852",
+      "type": "Working Papers",
+      "github": null,
+      "citation": {
+        "apa": "Park, S., Park, S., Lee, H., Kwon, G., Ahn, W., Choi, J., Lopez-Lira, A., Kim, Y., Choi, C., Kong, H., & Lee, Y. (2026). Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron. arXiv preprint arXiv:2608.22852.",
+        "bibtex": "@article{park2026your,\n  title={Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron},\n  author={Park, Sahong and Park, Suhwan and Lee, Hoyoung and Kwon, Gakyung and Ahn, Wonbin and Choi, Jaewon and Lopez-Lira, Alejandro and Kim, Yoon and Choi, Chanyeol and Kong, Hyeongwoo and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2608.22852},\n  year={2026}\n}",
+        "scholar_url": null
+      }
+    },
     {
       "id": "pub_wp_cross_sectional_retrieval",
       "year": "working_paper",
