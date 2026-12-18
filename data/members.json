@@ -97,6 +97,12 @@
               "url": "https://attend.ieee.org/ssci-2027/symposia/financial-engineering-economics/"
             },
             {
+              "role": "Organizer",
+              "conference": "KDD Finance Day @ KDD'26",
+              "date": "August 2026",
+              "url": "https://kddfinanceday2026.github.io/"
+            },
+            {
               "role": "Senior Program Committee",
               "conference": "ICAIF'25, ICAIF'26"
             },
@@ -123,11 +129,6 @@
               "name": "FinNLP @ EMNLP 2026",
               "date": "October 2026",
               "url": "https://sigfintech.github.io/finnlp2026/"
-            },
-            {
-              "name": "KDD Finance Day 2026",
-              "date": "August 2026",
-              "url": "https://kddfinanceday2026.github.io/"
             },
             {
               "name": "AI for Finance Summit Asia 2026",
