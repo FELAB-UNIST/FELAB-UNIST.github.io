@@ -624,7 +624,13 @@
               {
                 "type": "Invited",
                 "event": "Bloomberg CTO Seminar, New York",
-                "date": "December 2025"
+                "date": "December 2025",
+                "links": [
+                  {
+                    "label": "X Post",
+                    "url": "https://x.com/TechAtBloomberg/status/1998037348978655420"
+                  }
+                ]
               },
               {
                 "type": "Invited",
