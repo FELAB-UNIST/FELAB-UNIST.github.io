@@ -18,6 +18,7 @@
             if (member) {
                 this.renderProfile(member);
                 this.renderPublications(member);
+                this.renderSectionNav();
             } else {
                 console.error('Member not found:', memberId);
                 // Redirect to members page if member not found
@@ -486,117 +487,183 @@
             
             section.classList.remove('hidden');
             
-            // Render each service category
-            if (member.service.journals && member.service.journals.length > 0) {
-                document.getElementById('service-journals').classList.remove('hidden');
-                document.getElementById('journals-content').innerHTML = member.service.journals.map(item => `
-                    <div class="bg-gray-50 rounded-lg p-3">
-                        <p class="font-medium text-brand-navy">${item.role}</p>
-                        <p class="text-sm text-gray-600">
-                            ${item.url ?
-                                `<a href="${item.url}" target="_blank" class="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors group">
-                                    <span>${item.journal}</span>
-                                    <svg class="w-3 h-3 text-gray-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </a>` :
-                                item.journal
-                            }
-                        </p>
-                        ${item.special_issue ? `<p class="text-xs text-gray-500">Special Issue: ${item.special_issue}</p>` : ''}
-                        <p class="text-xs text-gray-500">${item.period}</p>
-                    </div>
-                `).join('');
-            }
-            
-            if (member.service.conferences && member.service.conferences.length > 0) {
-                document.getElementById('service-conferences').classList.remove('hidden');
-                document.getElementById('conferences-content').innerHTML = member.service.conferences.map(item => `
-                    <div class="bg-gray-50 rounded-lg p-3">
-                        <p class="font-medium text-brand-navy">${item.role}</p>
-                        <p class="text-sm text-gray-600">
-                            ${item.url ?
-                                `<a href="${item.url}" target="_blank" class="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors group">
-                                    <span>${item.conference}</span>
-                                    <svg class="w-3 h-3 text-gray-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </a>` :
-                                item.conference
-                            }
-                        </p>
-                        ${[item.location, item.date].filter(Boolean).length > 0 ?
-                            `<p class="text-xs text-gray-500">${[item.location, item.date].filter(Boolean).join(', ')}</p>` :
-                            ''
-                        }
-                    </div>
-                `).join('');
-            }
-            
-            if (member.service.workshops && member.service.workshops.length > 0) {
-                document.getElementById('service-workshops').classList.remove('hidden');
-                document.getElementById('workshops-content').innerHTML = member.service.workshops.map(workshop => {
-                    // Support both old string format and new object format for backward compatibility
-                    const workshopName = typeof workshop === 'string' ? workshop : workshop.name;
-                    const workshopUrl = typeof workshop === 'object' ? workshop.url : '';
+            // Render each service category as compact one-line rows:
+            // role · organization (linked), with the period on the right.
+            const fill = (wrapperId, contentId, items, html) => {
+                if (!items || items.length === 0) return;
+                document.getElementById(wrapperId).classList.remove('hidden');
+                document.getElementById(contentId).innerHTML = items.map(html).join('');
+            };
 
-                    return `<div class="bg-gray-50 rounded-lg p-2 text-sm">
-                        ${workshopUrl ?
-                            `<a href="${workshopUrl}" target="_blank" class="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors group">
-                                <span>${workshopName}</span>
-                                <svg class="w-3 h-3 text-gray-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                </svg>
-                            </a>` :
-                            workshopName
-                        }
-                    </div>`;
-                }).join('');
-            }
-            
-            if (member.service.society && member.service.society.length > 0) {
-                document.getElementById('service-society').classList.remove('hidden');
-                document.getElementById('society-content').innerHTML = member.service.society.map(item => `
-                    <div class="bg-gray-50 rounded-lg p-3">
-                        <p class="font-medium text-brand-navy">${item.role}</p>
-                        <p class="text-sm text-gray-600">
-                            ${item.url ?
-                                `<a href="${item.url}" target="_blank" class="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors group">
-                                    <span>${item.organization}</span>
-                                    <svg class="w-3 h-3 text-gray-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </a>` :
-                                item.organization
-                            }
-                        </p>
-                        <p class="text-xs text-gray-500">${item.period}</p>
-                    </div>
-                `).join('');
-            }
-            
-            if (member.service.advisory && member.service.advisory.length > 0) {
-                document.getElementById('service-advisory').classList.remove('hidden');
-                document.getElementById('advisory-content').innerHTML = member.service.advisory.map(item => `
-                    <div class="bg-gray-50 rounded-lg p-3">
-                        <p class="font-medium text-brand-navy">${item.role}</p>
-                        <p class="text-sm text-gray-600">
-                            ${item.url ?
-                                `<a href="${item.url}" target="_blank" class="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors group">
-                                    <span>${item.organization}</span>
-                                    <svg class="w-3 h-3 text-gray-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                </a>` :
-                                item.organization
-                            }
-                        </p>
-                        <p class="text-xs text-gray-500">${item.period}</p>
-                    </div>
-                `).join('');
-            }
+            fill('service-journals', 'journals-content', member.service.journals, item => this.serviceRow({
+                role: item.role,
+                name: item.journal,
+                url: item.url,
+                detail: item.special_issue ? `Special Issue: ${item.special_issue}` : '',
+                meta: item.period
+            }));
+
+            fill('service-conferences', 'conferences-content', member.service.conferences, item => this.serviceRow({
+                role: item.role,
+                name: item.conference,
+                url: item.url,
+                meta: [item.location, item.date].filter(Boolean).join(', ')
+            }));
+
+            fill('service-workshops', 'workshops-content', member.service.workshops, workshop => {
+                // Support both old string format and new object format for backward compatibility
+                const workshopName = typeof workshop === 'string' ? workshop : workshop.name;
+                const workshopUrl = typeof workshop === 'object' ? workshop.url : '';
+                return `<span class="bg-gray-50 rounded-full px-3 py-1 text-sm">${this.serviceLink(workshopName, workshopUrl)}</span>`;
+            });
+
+            fill('service-society', 'society-content', member.service.society, item => this.serviceRow({
+                role: item.role,
+                name: item.organization,
+                url: item.url,
+                meta: item.period
+            }));
+
+            fill('service-advisory', 'advisory-content', member.service.advisory, item => this.serviceRow({
+                role: item.role,
+                name: item.organization,
+                url: item.url,
+                meta: item.period
+            }));
         },
         
+        serviceLink(name, url) {
+            if (!url) return name;
+            return `<a href="${url}" target="_blank" class="text-gray-700 hover:text-blue-600 transition-colors group">${name}<svg class="inline-block w-3 h-3 ml-1 -mt-0.5 text-gray-400 group-hover:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg></a>`;
+        },
+
+        serviceRow({ role, name, url, detail, meta }) {
+            return `
+                <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100">
+                    <div class="min-w-0 text-sm">
+                        <span class="font-medium text-brand-navy">${role}</span>
+                        <span class="text-gray-300 mx-1">·</span>
+                        <span class="text-gray-600">${this.serviceLink(name, url)}</span>
+                        ${detail ? `<div class="text-xs text-gray-500">${detail}</div>` : ''}
+                    </div>
+                    ${meta ? `<span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${meta}</span>` : ''}
+                </div>
+            `;
+        },
+
+        // Section navigation: a sticky list of the visible sections (and the
+        // publication categories under Publications) that highlights where the
+        // reader is and scrolls there on click. Hash links would trigger the
+        // router, so the items are buttons that scroll directly.
+        renderSectionNav() {
+            const nav = document.getElementById('profile-section-nav');
+            if (!nav) return;
+            if (this.navScrollHandler) {
+                window.removeEventListener('scroll', this.navScrollHandler);
+                window.removeEventListener('resize', this.navScrollHandler);
+                this.navScrollHandler = null;
+            }
+
+            const targets = [];
+            document.querySelectorAll('#profile-content > div[id$="-section"]').forEach(section => {
+                if (section.classList.contains('hidden')) return;
+                const heading = section.querySelector('h2');
+                if (!heading) return;
+                targets.push({ el: section, label: heading.textContent.trim(), sub: false });
+                if (section.id === 'publications-section') {
+                    section.querySelectorAll('h3[data-nav-label]').forEach(h3 => {
+                        targets.push({ el: h3, label: h3.dataset.navLabel, sub: true });
+                    });
+                }
+            });
+            if (targets.length < 3) {
+                nav.classList.add('hidden');
+                return;
+            }
+
+            nav.innerHTML = `
+                <p class="hidden lg:block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">On this page</p>
+                <ul class="flex gap-2 lg:flex-col lg:gap-0 lg:border-l lg:border-gray-200">
+                    ${targets.map((target, index) => `
+                        <li class="${target.sub ? 'hidden lg:block' : ''}">
+                            <button type="button" data-nav-index="${index}"
+                                class="profile-nav-item whitespace-nowrap text-sm rounded-full px-3 py-1 bg-white text-gray-600 shadow-sm
+                                       lg:whitespace-normal lg:text-left lg:w-full lg:rounded-none lg:shadow-none lg:bg-transparent lg:-ml-px lg:border-l-2 lg:border-transparent
+                                       lg:py-1.5 ${target.sub ? 'lg:pl-7 lg:text-xs' : 'lg:pl-4'} hover:text-brand-navy transition-colors">
+                                ${target.label}
+                            </button>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            nav.classList.remove('hidden');
+
+            const header = document.getElementById('main-header');
+            const isWide = () => window.matchMedia('(min-width: 1024px)').matches;
+            const headerHeight = () => (header ? header.offsetHeight : 0);
+            const offset = () => headerHeight() + (isWide() ? 24 : nav.offsetHeight + 12);
+            const buttons = [...nav.querySelectorAll('button[data-nav-index]')];
+
+            nav.style.top = `${headerHeight() + (isWide() ? 24 : 0)}px`;
+
+            buttons.forEach(button => button.addEventListener('click', () => {
+                const target = targets[Number(button.dataset.navIndex)].el;
+                const top = target.getBoundingClientRect().top + window.scrollY - offset();
+                window.scrollTo({ top, behavior: 'smooth' });
+            }));
+
+            let activeIndex = -1;
+            const setActive = (index) => {
+                if (index === activeIndex) return;
+                activeIndex = index;
+                buttons.forEach((button, i) => {
+                    button.classList.toggle('is-active', i === index);
+                });
+                // Keep the active chip in view on the horizontal strip.
+                const button = buttons[index];
+                if (button && !isWide()) {
+                    const left = button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2;
+                    nav.scrollTo({ left, behavior: 'smooth' });
+                }
+            };
+
+            let ticking = false;
+            const update = () => {
+                ticking = false;
+                if (!nav.isConnected) {
+                    window.removeEventListener('scroll', this.navScrollHandler);
+                    window.removeEventListener('resize', this.navScrollHandler);
+                    return;
+                }
+                nav.style.top = `${headerHeight() + (isWide() ? 24 : 0)}px`;
+                const line = offset() + 8;
+                let index = 0;
+                targets.forEach((target, i) => {
+                    if (target.el.getBoundingClientRect().top <= line) index = i;
+                });
+                // At the very bottom, the last short section may never reach the line.
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                    index = targets.length - 1;
+                }
+                // On the strip, publication categories are hidden: show their parent.
+                if (!isWide() && targets[index].sub) {
+                    while (index > 0 && targets[index].sub) index -= 1;
+                }
+                setActive(index);
+            };
+            this.navScrollHandler = () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(update);
+                }
+            };
+            window.addEventListener('scroll', this.navScrollHandler, { passive: true });
+            window.addEventListener('resize', this.navScrollHandler);
+            update();
+        },
+
         renderPublications(member) {
             const container = document.getElementById('publications-content');
             if (!container || !this.publicationsData) return;
@@ -671,9 +738,10 @@
                 const pubs = categories[categoryName];
                 if (pubs.length === 0) return;
                 
+                const categoryId = 'pubs-' + categoryName.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
                 html += `
                     <div class="mb-8">
-                        <h3 class="text-lg font-bold text-brand-navy mb-4 pb-2 border-b-2 border-brand-accent">
+                        <h3 id="${categoryId}" data-nav-label="${categoryName}" class="text-lg font-bold text-brand-navy mb-4 pb-2 border-b-2 border-brand-accent">
                             ${categoryName} (${pubs.length})
                         </h3>
                 `;

@@ -46,8 +46,12 @@
             </div>
         </div>
         
-        <!-- Content Sections Container -->
-        <div id="profile-content">
+        <!-- Section navigation (sticky sidebar on large screens, strip on small) + content -->
+        <div class="lg:flex lg:items-start lg:gap-8">
+        <nav id="profile-section-nav" aria-label="Profile sections"
+             class="hidden sticky z-30 -mx-4 px-4 py-2 mb-4 backdrop-blur overflow-x-auto
+                    lg:mx-0 lg:px-0 lg:py-0 lg:mb-0 lg:backdrop-blur-none lg:w-48 lg:flex-shrink-0 lg:overflow-visible"></nav>
+        <div id="profile-content" class="lg:flex-1 lg:min-w-0">
             <!-- About Section -->
             <div id="about-section" class="bg-white rounded-lg shadow-sm p-8 mb-6 hidden">
                 <h2 class="text-2xl font-bold text-brand-navy mb-4">About</h2>
@@ -93,31 +97,31 @@
                 <!-- Journals -->
                 <div id="service-journals" class="mb-6 hidden">
                     <h3 class="text-lg font-semibold text-gray-700 mb-3">Editorial Positions</h3>
-                    <div id="journals-content" class="space-y-2"></div>
+                    <div id="journals-content" class="grid md:grid-cols-2 gap-x-8"></div>
                 </div>
                 
                 <!-- Conferences -->
                 <div id="service-conferences" class="mb-6 hidden">
                     <h3 class="text-lg font-semibold text-gray-700 mb-3">Conference Organization</h3>
-                    <div id="conferences-content" class="space-y-2"></div>
+                    <div id="conferences-content" class="grid md:grid-cols-2 gap-x-8"></div>
                 </div>
                 
                 <!-- Workshops -->
                 <div id="service-workshops" class="mb-6 hidden">
                     <h3 class="text-lg font-semibold text-gray-700 mb-3">Workshop Organization</h3>
-                    <div id="workshops-content" class="grid md:grid-cols-2 gap-2"></div>
+                    <div id="workshops-content" class="flex flex-wrap gap-2"></div>
                 </div>
                 
                 <!-- Society -->
                 <div id="service-society" class="mb-6 hidden">
                     <h3 class="text-lg font-semibold text-gray-700 mb-3">Academic Society</h3>
-                    <div id="society-content" class="space-y-2"></div>
+                    <div id="society-content" class="grid md:grid-cols-2 gap-x-8"></div>
                 </div>
                 
                 <!-- Advisory -->
                 <div id="service-advisory" class="hidden">
                     <h3 class="text-lg font-semibold text-gray-700 mb-3">Advisory & External Positions</h3>
-                    <div id="advisory-content" class="space-y-2"></div>
+                    <div id="advisory-content" class="grid md:grid-cols-2 gap-x-8"></div>
                 </div>
             </div>
 
@@ -134,6 +138,7 @@
                     <div class="text-gray-500">Loading publications...</div>
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section>

@@ -468,3 +468,29 @@ article img[loading="lazy"] {
     background: rgba(255, 255, 255, 0.5);
     border-radius: 8px;
 }
+
+/* Profile section navigation. brand-* are hand-written classes rather than
+   Tailwind theme colors, so the strip background and the active item are
+   styled here: a filled chip on the small-screen strip, an accent bar in the
+   large-screen sidebar. */
+#profile-section-nav {
+    background-color: rgba(247, 249, 252, 0.92);
+}
+.profile-nav-item.is-active {
+    color: var(--brand-navy);
+    font-weight: 600;
+}
+@media (min-width: 1024px) {
+    #profile-section-nav {
+        background-color: transparent;
+    }
+    .profile-nav-item.is-active {
+        border-left-color: var(--brand-accent);
+    }
+}
+@media (max-width: 1023.98px) {
+    .profile-nav-item.is-active {
+        background-color: var(--brand-navy);
+        color: #fff;
+    }
+}
