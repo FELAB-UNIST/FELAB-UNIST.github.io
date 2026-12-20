@@ -527,12 +527,49 @@
                 meta: item.period
             }));
 
-            fill('service-advisory', 'advisory-content', member.service.advisory, item => this.serviceRow({
-                role: item.role,
-                name: item.organization,
-                url: item.url,
-                meta: item.period
-            }));
+            // Advisory: entries sharing a `group` (e.g. one organization with
+            // several roles or committees) are shown together under its name.
+            const advisoryRows = [];
+            const groups = new Map();
+            (member.service.advisory || []).forEach(item => {
+                if (!item.group) {
+                    advisoryRows.push({ item });
+                    return;
+                }
+                if (!groups.has(item.group)) {
+                    const group = { group: item.group, items: [] };
+                    groups.set(item.group, group);
+                    advisoryRows.push(group);
+                }
+                groups.get(item.group).items.push(item);
+            });
+            fill('service-advisory', 'advisory-content', advisoryRows, row => {
+                if (row.item) {
+                    return this.serviceRow({
+                        role: row.item.role,
+                        name: row.item.organization,
+                        url: row.item.url,
+                        meta: row.item.period
+                    });
+                }
+                const url = (row.items.find(item => item.url) || {}).url;
+                return `
+                    <div class="py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                        <div class="font-medium text-gray-700">${this.serviceLink(row.group, url)}</div>
+                        <div class="mt-1 pl-3 border-l-2 border-gray-200 space-y-1">
+                            ${row.items.map(item => `
+                                <div class="flex items-baseline justify-between gap-4">
+                                    <div class="min-w-0">
+                                        <span class="font-medium text-brand-navy">${item.role}</span>
+                                        ${item.organization !== row.group ? `<span class="text-gray-300 mx-1">·</span><span class="text-gray-600">${item.organization}</span>` : ''}
+                                    </div>
+                                    ${item.period ? `<span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${item.period}</span>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
 
             fill('service-review', 'review-content', member.service.review, item => this.serviceRow({
                 role: item.role,

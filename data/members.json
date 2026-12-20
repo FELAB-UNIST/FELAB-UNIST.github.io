@@ -209,6 +209,7 @@
             {
               "role": "Chief Scientist",
               "organization": "LinqAlpha",
+              "group": "LinqAlpha",
               "period": "August 2026 - Present",
               "url": "https://linqalpha.com/research"
             },
@@ -220,18 +221,21 @@
             },
             {
               "role": "Member (위원)",
-              "organization": "Innovation Financial Services Review Committee, Financial Services Commission (금융위원회 혁신금융심사위원회)",
+              "organization": "Innovation Financial Services Review Committee (혁신금융심사위원회)",
+              "group": "Financial Services Commission (금융위원회)",
               "period": "Jan 2026 - Present"
             },
             {
               "role": "Advisor (자문교수)",
               "organization": "LinqAlpha",
+              "group": "LinqAlpha",
               "period": "April 2025 - August 2026",
               "url": ""
             },
             {
               "role": "Member (위원)",
-              "organization": "AI in Finance Committee, Financial Services Commission (금융위원회 금융권 AI 협의회)",
+              "organization": "AI in Finance Committee (금융권 AI 협의회)",
+              "group": "Financial Services Commission (금융위원회)",
               "period": "Mar 2024 - Present",
               "url": ""
             },
@@ -249,7 +253,8 @@
             },
             {
               "role": "Member (위원)",
-              "organization": "Future Finance Task Force, Financial Services Commission (금융위원회 미래대응금융 TF)",
+              "organization": "Future Finance Task Force (미래대응금융 TF)",
+              "group": "Financial Services Commission (금융위원회)",
               "period": "2024 - 2025",
               "url": ""
             },
