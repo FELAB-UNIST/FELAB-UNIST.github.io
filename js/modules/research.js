@@ -746,6 +746,9 @@ const ResearchManager = {
             node.ly = node.y;
             node.vx = 0;
             node.vy = 0;
+            node.ox = 0;
+            node.oy = 0;
+            node.dw = 1;
             node.phase = index * 2.399;
             nodeById.set(node.id, node);
         });
@@ -780,6 +783,12 @@ const ResearchManager = {
             if (!node) return;
             const start = toSvgPoint(event);
             motion.suppressClick = false;
+            // Fold the drawn drift into the position so grabbing does not jump.
+            node.lx += node.ox;
+            node.ly += node.oy;
+            node.dw = 0;
+            node.ox = 0;
+            node.oy = 0;
             // Capture the pointer only once a drag starts: capturing on press
             // retargets the click to the SVG, and the node would not get selected.
             motion.drag = { node, pointerId: event.pointerId, startX: start.x, startY: start.y, offsetX: node.lx - start.x, offsetY: node.ly - start.y, moved: false };
@@ -831,15 +840,19 @@ const ResearchManager = {
             motion.frame = requestAnimationFrame(step);
             if (!motion.visible || document.hidden) return;
             const t = time / 1000;
-            const drift = reduceMotion ? 0 : 3.5;
+            const drift = reduceMotion ? 0 : 7;
             const dragged = motion.drag && motion.drag.moved ? motion.drag.node : null;
 
             this.graph.nodes.forEach((node) => {
-                const amplitude = node.id === piId ? 0 : drift;
-                const homeX = node.x + Math.cos(t * 0.55 + node.phase) * amplitude;
-                const homeY = node.y + Math.sin(t * 0.47 + node.phase * 1.3) * amplitude;
-                node.fx = (homeX - node.lx) * 0.02;
-                node.fy = (homeY - node.ly) * 0.02;
+                node.fx = (node.x - node.lx) * 0.02;
+                node.fy = (node.y - node.ly) * 0.02;
+                // The idle drift is drawn on top of the simulated position, so
+                // the springs between coauthors do not damp it away.
+                // Ease the drift out while a node is held and back in after.
+                node.dw = node === dragged ? 0 : node.dw + (1 - node.dw) * 0.03;
+                const amplitude = node.id === piId ? 0 : drift * node.dw;
+                node.ox = Math.cos(t * 0.9 + node.phase) * amplitude;
+                node.oy = Math.sin(t * 0.75 + node.phase * 1.3) * amplitude;
             });
             springs.forEach(({ a, b, rest, k }) => {
                 const dx = b.lx - a.lx;
@@ -869,15 +882,15 @@ const ResearchManager = {
 
             motion.nodeEls.forEach(({ node, parts }) => {
                 parts.forEach(({ el, xAttr, yAttr, dx, dy }) => {
-                    el.setAttribute(xAttr, (node.lx + dx).toFixed(1));
-                    el.setAttribute(yAttr, (node.ly + dy).toFixed(1));
+                    el.setAttribute(xAttr, (node.lx + node.ox + dx).toFixed(1));
+                    el.setAttribute(yAttr, (node.ly + node.oy + dy).toFixed(1));
                 });
             });
             motion.lineEls.forEach(({ el, a, b }) => {
-                el.setAttribute('x1', a.lx.toFixed(1));
-                el.setAttribute('y1', a.ly.toFixed(1));
-                el.setAttribute('x2', b.lx.toFixed(1));
-                el.setAttribute('y2', b.ly.toFixed(1));
+                el.setAttribute('x1', (a.lx + a.ox).toFixed(1));
+                el.setAttribute('y1', (a.ly + a.oy).toFixed(1));
+                el.setAttribute('x2', (b.lx + b.ox).toFixed(1));
+                el.setAttribute('y2', (b.ly + b.oy).toFixed(1));
             });
         };
         motion.frame = requestAnimationFrame(step);
