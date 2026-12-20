@@ -779,14 +779,17 @@ const ResearchManager = {
             const node = nodeById.get(group.dataset.authorId);
             if (!node) return;
             const start = toSvgPoint(event);
+            motion.suppressClick = false;
+            // Capture the pointer only once a drag starts: capturing on press
+            // retargets the click to the SVG, and the node would not get selected.
             motion.drag = { node, pointerId: event.pointerId, startX: start.x, startY: start.y, offsetX: node.lx - start.x, offsetY: node.ly - start.y, moved: false };
-            svg.setPointerCapture(event.pointerId);
         });
         svg.addEventListener('pointermove', (event) => {
             const drag = motion.drag;
             if (!drag || drag.pointerId !== event.pointerId) return;
             const point = toSvgPoint(event);
             if (!drag.moved && Math.hypot(point.x - drag.startX, point.y - drag.startY) < 4) return;
+            if (!drag.moved) svg.setPointerCapture(event.pointerId);
             drag.moved = true;
             svg.classList.add('dragging');
             drag.node.lx = point.x + drag.offsetX;
@@ -797,10 +800,18 @@ const ResearchManager = {
         const endDrag = (event) => {
             const drag = motion.drag;
             if (!drag || drag.pointerId !== event.pointerId) return;
-            motion.suppressClick = drag.moved;
             motion.drag = null;
             svg.classList.remove('dragging');
             if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+            // Select on release rather than on click: the node keeps moving
+            // under the pointer, so the browser does not always fire a click.
+            // The click that may still follow is ignored.
+            motion.suppressClick = true;
+            if (!drag.moved && event.type === 'pointerup') {
+                this.selectedAuthor = drag.node.id;
+                this.showAllPapers = false;
+                this.updateNetwork();
+            }
         };
         svg.addEventListener('pointerup', endDrag);
         svg.addEventListener('pointercancel', endDrag);
