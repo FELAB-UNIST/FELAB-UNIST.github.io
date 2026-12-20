@@ -76,6 +76,8 @@
       "link": "https://dl.acm.org/doi/10.1145/3858063.3858846",
       "type": "Conference",
       "github": null,
+      "blog": "https://linqalpha.com/research/what-should-ai-remember-between-forecasts",
+      "video": "https://www.youtube.com/watch?v=41gScoDFanQ",
       "citation": {
         "apa": "Jin, S., Lee, J., Han, D., Kim, K., Park, S., Jeong, S., Park, D., Szpruch, L., Wang, Z., Choi, C., Kwak, Y., & Lee, Y. (2026). From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events. In Proceedings of the 7th ACM International Conference on AI in Finance (pp. 973-981). https://doi.org/10.1145/3858063.3858846",
         "bibtex": "@inproceedings{jin2026hindsight,\n  title={From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events},\n  author={Jin, Sangjin and Lee, Junhyeong and Han, Daehee and Kim, Kangmin and Park, Suhwan and Jeong, Seonghun and Park, Daekyung and Szpruch, Lukasz and Wang, Zhangyang and Choi, Chanyeol and Kwak, Youngjun and Lee, Yongjae},\n  booktitle={Proceedings of the 7th ACM International Conference on AI in Finance},\n  pages={973--981},\n  year={2026},\n  doi={10.1145/3858063.3858846},\n  url={https://doi.org/10.1145/3858063.3858846}\n}",
@@ -105,6 +107,8 @@
       "link": "https://doi.org/10.18653/2026.emnlp-industry.232",
       "type": "Conference",
       "github": null,
+      "blog": "https://linqalpha.com/research/ai-summaries-investment-calls",
+      "video": "https://www.youtube.com/watch?v=l0Wf7TEzWpU",
       "citation": {
         "apa": "Lee, H., Park, S., Lee, S., Seo, J., Lee, J., Yoo, S., Kim, M., Na, C., Wang, A., Golkhou, V. Z., Kim, M., Sabanis, S., Lopez-Lira, A., Mehta, D., Lee, S., Choi, C., Ahn, W., & Lee, Y. (2026). When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (pp. 3870-3887). https://doi.org/10.18653/2026.emnlp-industry.232",
         "bibtex": "@inproceedings{lee2026summaries,\n  title={When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis},\n  author={Lee, Hoyoung and Park, Suhwan and Lee, Seunghan and Seo, Jun and Lee, Jaehoon and Yoo, Sungdong and Kim, Minjae and Na, Cheolwon and Wang, Atlas and Golkhou, V. Zach and Kim, Minkyu and Sabanis, Sotirios and Lopez-Lira, Alejandro and Mehta, Dhagash and Lee, Soonyoung and Choi, Chanyeol and Ahn, Wonbin and Lee, Yongjae},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},\n  pages={3870--3887},\n  year={2026},\n  doi={10.18653/2026.emnlp-industry.232},\n  url={https://doi.org/10.18653/2026.emnlp-industry.232}\n}",
@@ -133,6 +137,8 @@
       "link": "https://doi.org/10.18653/2026.emnlp-industry.249",
       "type": "Conference",
       "github": null,
+      "blog": "https://linqalpha.com/research/teaching-an-ai-to-think-like-a-real-fund-manager",
+      "video": "https://www.youtube.com/watch?v=kMidWsgtgjI",
       "citation": {
         "apa": "Park, S., Lee, H., Wang, A., Lopez-Lira, A., Cha, Y., Choi, C., Choi, J., & Lee, Y. (2026). Fund2Persona: A Framework for Building and Refining Financial Advisor Personas from Fund Disclosure Data. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (pp. 4212-4229). https://doi.org/10.18653/2026.emnlp-industry.249",
         "bibtex": "@inproceedings{park2026fund2persona,\n  title={Fund2Persona: A Framework for Building and Refining Financial Advisor Personas from Fund Disclosure Data},\n  author={Park, Suhwan and Lee, Hoyoung and Wang, Atlas and Lopez-Lira, Alejandro and Cha, Young and Choi, Chanyeol and Choi, Jaewon and Lee, Yongjae},\n  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track},\n  pages={4212--4229},\n  year={2026},\n  doi={10.18653/2026.emnlp-industry.249},\n  url={https://doi.org/10.18653/2026.emnlp-industry.249}\n}",
@@ -755,6 +761,8 @@
       "link": "https://dl.acm.org/doi/10.1145/3768292.3770375",
       "type": "Conference",
       "github": null,
+      "blog": "https://linqalpha.com/research/the-invisible-house-view-inside-financial-ai.-copy",
+      "video": "https://www.youtube.com/watch?v=fWhQRMWvIaI",
       "citation": {
         "apa": "Lee, H., Seo, J., Park, S., Lee, J., Ahn, W., Choi, C., Lopez-Lira, A., & Lee, Y. (2025, November). Your ai, not your view: The bias of llms in investment analysis. In Proceedings of the 6th ACM International Conference on AI in Finance (pp. 150-158).",
         "bibtex": "@inproceedings{lee2025your,\n  title={Your ai, not your view: The bias of llms in investment analysis},\n  author={Lee, Hoyoung and Seo, Junhyuk and Park, Suhwan and Lee, Junhyeong and Ahn, Wonbin and Choi, Chanyeol and Lopez-Lira, Alejandro and Lee, Yongjae},\n  booktitle={Proceedings of the 6th ACM International Conference on AI in Finance},\n  pages={150--158},\n  year={2025}\n}",
@@ -860,6 +868,7 @@
       "link": "https://dl.acm.org/doi/10.1145/3768292.3770361",
       "type": "Conference",
       "github": null,
+      "blog": "https://linqalpha.com/blog/evaluation-series-semantic-retrieval-finder",
       "citation": {
         "apa": "Choi, C., Kwon, J., Ha, J., Choi, H., Kim, C., Lee, Y., Sohn, J. Y., & Lopez-Lira, A. (2025, November). Finder: Financial dataset for question answering and evaluating retrieval-augmented generation. In Proceedings of the 6th ACM International Conference on AI in Finance (pp. 638-646).",
         "bibtex": "@inproceedings{choi2025finder,\n  title={Finder: Financial dataset for question answering and evaluating retrieval-augmented generation},\n  author={Choi, Chanyeol and Kwon, Jihoon and Ha, Jaeseon and Choi, Hojun and Kim, Chaewoon and Lee, Yongjae and Sohn, Jy-yong and Lopez-Lira, Alejandro},\n  booktitle={Proceedings of the 6th ACM International Conference on AI in Finance},\n  pages={638--646},\n  year={2025}\n}",
@@ -886,6 +895,7 @@
       "link": "https://dl.acm.org/doi/10.1145/3768292.3770362",
       "type": "Conference",
       "github": null,
+      "blog": "https://linqalpha.com/blog/evaluation-series-agentic-retrieval-finagentbench",
       "citation": {
         "apa": "Choi, C., Kwon, J., Lopez-Lira, A., Kim, C., Kim, M., Hwang, J., Ha, J., Choi, H., Yun, S., Kim, Y., & Lee, Y. (2025, November). FinAgentBench: A Benchmark Dataset for Agentic Retrieval in Financial Question Answering. In Proceedings of the 6th ACM International Conference on AI in Finance (pp. 632-637).",
         "bibtex": "@inproceedings{choi2025finagentbench,\n  title={FinAgentBench: A Benchmark Dataset for Agentic Retrieval in Financial Question Answering},\n  author={Choi, Chanyeol and Kwon, Jihoon and Lopez-Lira, Alejandro and Kim, Chaewoon and Kim, Minjae and Hwang, Juneha and Ha, Jaeseon and Choi, Hojun and Yun, Suyeol and Kim, Yongjin and others},\n  booktitle={Proceedings of the 6th ACM International Conference on AI in Finance},\n  pages={632--637},\n  year={2025}\n}",
@@ -1951,6 +1961,7 @@
       "link": "https://arxiv.org/abs/2505.19197",
       "type": "Conference Workshop",
       "github": null,
+      "blog": "https://linqalpha.com/blog/sigir-2025-linqalpha",
       "citation": {
         "apa": "Choi, C., Lopez-Lira, A., Lee, Y., Kwon, J., Kim, M., Hwang, J., ... & Kim, J. (2025). Structuring the unstructured: a multi-agent system for extracting and querying financial kpis and guidance. arXiv preprint arXiv:2505.19197.",
         "bibtex": "@article{choi2025structuring,\n  title={Structuring the unstructured: a multi-agent system for extracting and querying financial KPIs and guidance},\n  author={Choi, Chanyeol and Lopez-Lira, Alejandro and Lee, Yongjae and Kwon, Jihoon and Kim, Minjae and Hwang, Juneha and Ha, Minsoo and Kim, Chaewoon and Ha, Jaeseon and Yun, Suyeol and Kim, Jin},\n  journal={arXiv preprint arXiv:2505.19197},\n  year={2025}\n}",

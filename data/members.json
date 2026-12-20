@@ -692,7 +692,13 @@
               {
                 "type": "Invited",
                 "event": "AI in Finance Committee, Financial Services Commission (금융위원회 금융권 AI 협의회), Seoul, Korea",
-                "date": "December 2025"
+                "date": "December 2025",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7408789832975642624/"
+                  }
+                ]
               }
             ]
           },
@@ -717,12 +723,24 @@
               {
                 "type": "Invited",
                 "event": "Bank of Korea, Seoul, Korea",
-                "date": "September 2025"
+                "date": "September 2025",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7368241946273738753/"
+                  }
+                ]
               },
               {
                 "type": "Invited",
                 "event": "UBS Quant, Evidence Lab and HOLT Conference, Hong Kong",
-                "date": "November 2025"
+                "date": "November 2025",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7392911320343351296/"
+                  }
+                ]
               },
               {
                 "type": "Invited",
@@ -732,6 +750,10 @@
                   {
                     "label": "X Post",
                     "url": "https://x.com/TechAtBloomberg/status/1998037348978655420"
+                  },
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:share:7404138815923412992/"
                   }
                 ]
               },
@@ -759,13 +781,34 @@
                   {
                     "label": "Event",
                     "url": "https://finir2025.github.io"
+                  },
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7351720054146727936/"
                   }
                 ]
               },
               {
                 "type": "Invited",
                 "event": "University College London (UCL), London, UK",
-                "date": "August 2025"
+                "date": "August 2025",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7358759781815242753/"
+                  }
+                ]
+              },
+              {
+                "type": "Invited",
+                "event": "The Chinese University of Hong Kong (CUHK), Hong Kong",
+                "date": "November 2025",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7392911320343351296/"
+                  }
+                ]
               }
             ],
             "links": [

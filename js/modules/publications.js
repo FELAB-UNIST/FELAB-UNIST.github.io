@@ -271,6 +271,14 @@ const PublicationsManager = {
             `<a href="${pub.github}" target="_blank" rel="noopener noreferrer" 
                 class="text-gray-700 hover:text-gray-900 hover:underline">[GitHub]</a>` : '';
         
+        const blogHtml = pub.blog ? 
+            `<a href="${pub.blog}" target="_blank" rel="noopener noreferrer" 
+                class="text-emerald-700 hover:text-emerald-900 hover:underline">[Blog]</a>` : '';
+        
+        const videoHtml = pub.video ? 
+            `<a href="${pub.video}" target="_blank" rel="noopener noreferrer" 
+                class="text-red-600 hover:text-red-800 hover:underline">[Video]</a>` : '';
+        
         // Cite button (only if citation data exists)
         const citation = pub.citation || {};
         const hasCitation = citation.apa || citation.bibtex;
@@ -319,6 +327,8 @@ const PublicationsManager = {
                         <div class="mt-3 flex items-center space-x-3 text-sm">
                             ${linkHtml}
                             ${githubHtml}
+                            ${blogHtml}
+                            ${videoHtml}
                             ${citeHtml}
                             ${versionHtml}
                         </div>
