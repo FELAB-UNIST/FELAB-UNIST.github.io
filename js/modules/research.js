@@ -438,6 +438,30 @@ const ResearchManager = {
             }));
         });
 
+        // Lab members and alumni with a single paper, or in a community with no
+        // one of their own type, otherwise drift to the edge with that one
+        // paper's coauthors. Anchor them where the rest of their type sits.
+        const rehomed = new Set();
+        const communityIndex = new Map();
+        groups.forEach((group, index) => group.forEach((node) => communityIndex.set(node.id, index)));
+        ['lab', 'alumni'].forEach((type) => {
+            const members = rest.filter((node) => node.type === type);
+            const hasPeer = (node) => members.some((other) =>
+                other.id !== node.id && communityIndex.get(other.id) === communityIndex.get(node.id));
+            const shouldRehome = (node) => node.papers.length <= 1 || !hasPeer(node);
+            const anchored = members.filter((node) => !shouldRehome(node));
+            if (!anchored.length) return;
+            const weight = anchored.reduce((sum, node) => sum + node.papers.length, 0);
+            const center = {
+                x: anchored.reduce((sum, node) => sum + clusterCenter.get(node.id).x * node.papers.length, 0) / weight,
+                y: anchored.reduce((sum, node) => sum + clusterCenter.get(node.id).y * node.papers.length, 0) / weight
+            };
+            members.filter(shouldRehome).forEach((node) => {
+                clusterCenter.set(node.id, center);
+                rehomed.add(node.id);
+            });
+        });
+
         const positioned = [];
         const positionById = new Map();
         const pi = nodeById.get(piId);
@@ -525,8 +549,9 @@ const ResearchManager = {
                 }
                 const anchor = clusterCenter.get(node.id) || { x: centerX, y: centerY };
                 const f = force.get(node.id);
-                f.x += (anchor.x - node.x) * 0.004 + (centerX - node.x) * 0.0007;
-                f.y += (anchor.y - node.y) * 0.004 + (centerY - node.y) * 0.0007;
+                const anchorPull = rehomed.has(node.id) ? 0.03 : 0.004;
+                f.x += (anchor.x - node.x) * anchorPull + (centerX - node.x) * 0.0007;
+                f.y += (anchor.y - node.y) * anchorPull + (centerY - node.y) * 0.0007;
                 const temperature = Math.max(0.7, 6 * (1 - tick / 360));
                 node.vx = (node.vx + f.x) * 0.76;
                 node.vy = (node.vy + f.y) * 0.76;
@@ -592,6 +617,10 @@ const ResearchManager = {
         });
 
         root.querySelector('svg').addEventListener('click', (event) => {
+            if (this.motion && this.motion.suppressClick) {
+                this.motion.suppressClick = false;
+                return;
+            }
             const node = event.target.closest('[data-author-id]');
             if (!node || node.classList.contains('muted')) return;
             this.selectedAuthor = node.dataset.authorId;
@@ -634,6 +663,7 @@ const ResearchManager = {
             this.updateNetwork();
         });
 
+        this.startNetworkMotion(root);
         this.updateNetwork();
     },
 
@@ -698,7 +728,184 @@ const ResearchManager = {
         root.querySelector('svg').setAttribute('aria-label', `Interactive coauthor network built from ${activePaperIds.size} publications`);
 
         if (selectedNode) this.renderNetworkDetail(root, selectedNode);
+        this.bindNetworkMotion(root);
+    },
 
+    // Live motion: nodes float gently around their computed positions, can be
+    // dragged, and pull their coauthors along through springs whose rest length
+    // is the computed layout, so everything settles back into the same picture.
+    startNetworkMotion(root) {
+        this.stopNetworkMotion();
+        const svg = root.querySelector('svg');
+        const piId = this.authorId('Yongjae Lee');
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const [minX, minY, width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
+        const nodeById = new Map();
+        this.graph.nodes.forEach((node, index) => {
+            node.lx = node.x;
+            node.ly = node.y;
+            node.vx = 0;
+            node.vy = 0;
+            node.phase = index * 2.399;
+            nodeById.set(node.id, node);
+        });
+        const springs = this.graph.links.map((link) => {
+            const a = nodeById.get(link.from);
+            const b = nodeById.get(link.to);
+            return {
+                a,
+                b,
+                rest: Math.hypot(b.x - a.x, b.y - a.y),
+                k: 0.012 * (1 + Math.log2(link.papers.length))
+            };
+        });
+        const motion = { frame: null, visible: true, drag: null, suppressClick: false, nodeEls: [], lineEls: [] };
+        this.motion = motion;
+
+        const toSvgPoint = (event) => {
+            const point = svg.createSVGPoint();
+            point.x = event.clientX;
+            point.y = event.clientY;
+            const local = point.matrixTransform(svg.getScreenCTM().inverse());
+            return {
+                x: Math.min(minX + width, Math.max(minX, local.x)),
+                y: Math.min(minY + height, Math.max(minY, local.y))
+            };
+        };
+
+        svg.addEventListener('pointerdown', (event) => {
+            const group = event.target.closest('[data-author-id]');
+            if (!group || group.classList.contains('muted') || event.button !== 0) return;
+            const node = nodeById.get(group.dataset.authorId);
+            if (!node) return;
+            const start = toSvgPoint(event);
+            motion.drag = { node, pointerId: event.pointerId, startX: start.x, startY: start.y, offsetX: node.lx - start.x, offsetY: node.ly - start.y, moved: false };
+            svg.setPointerCapture(event.pointerId);
+        });
+        svg.addEventListener('pointermove', (event) => {
+            const drag = motion.drag;
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            const point = toSvgPoint(event);
+            if (!drag.moved && Math.hypot(point.x - drag.startX, point.y - drag.startY) < 4) return;
+            drag.moved = true;
+            svg.classList.add('dragging');
+            drag.node.lx = point.x + drag.offsetX;
+            drag.node.ly = point.y + drag.offsetY;
+            drag.node.vx = 0;
+            drag.node.vy = 0;
+        });
+        const endDrag = (event) => {
+            const drag = motion.drag;
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            motion.suppressClick = drag.moved;
+            motion.drag = null;
+            svg.classList.remove('dragging');
+            if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+        };
+        svg.addEventListener('pointerup', endDrag);
+        svg.addEventListener('pointercancel', endDrag);
+
+        if ('IntersectionObserver' in window) {
+            motion.observer = new IntersectionObserver((entries) => {
+                motion.visible = entries.some((entry) => entry.isIntersecting);
+            });
+            motion.observer.observe(svg);
+        }
+
+        const step = (time) => {
+            if (!root.isConnected) {
+                this.stopNetworkMotion();
+                return;
+            }
+            motion.frame = requestAnimationFrame(step);
+            if (!motion.visible || document.hidden) return;
+            const t = time / 1000;
+            const drift = reduceMotion ? 0 : 3.5;
+            const dragged = motion.drag && motion.drag.moved ? motion.drag.node : null;
+
+            this.graph.nodes.forEach((node) => {
+                const amplitude = node.id === piId ? 0 : drift;
+                const homeX = node.x + Math.cos(t * 0.55 + node.phase) * amplitude;
+                const homeY = node.y + Math.sin(t * 0.47 + node.phase * 1.3) * amplitude;
+                node.fx = (homeX - node.lx) * 0.02;
+                node.fy = (homeY - node.ly) * 0.02;
+            });
+            springs.forEach(({ a, b, rest, k }) => {
+                const dx = b.lx - a.lx;
+                const dy = b.ly - a.ly;
+                const distance = Math.max(1, Math.hypot(dx, dy));
+                const pull = (distance - rest) * k;
+                const fx = dx / distance * pull;
+                const fy = dy / distance * pull;
+                a.fx += fx;
+                a.fy += fy;
+                b.fx -= fx;
+                b.fy -= fy;
+            });
+            this.graph.nodes.forEach((node) => {
+                if (node === dragged) return;
+                if (node.id === piId && !dragged) {
+                    // The PI stays put unless dragged, then eases back home.
+                    node.lx += (node.x - node.lx) * 0.08;
+                    node.ly += (node.y - node.ly) * 0.08;
+                    return;
+                }
+                node.vx = (node.vx + node.fx) * 0.82;
+                node.vy = (node.vy + node.fy) * 0.82;
+                node.lx += node.vx;
+                node.ly += node.vy;
+            });
+
+            motion.nodeEls.forEach(({ node, parts }) => {
+                parts.forEach(({ el, xAttr, yAttr, dx, dy }) => {
+                    el.setAttribute(xAttr, (node.lx + dx).toFixed(1));
+                    el.setAttribute(yAttr, (node.ly + dy).toFixed(1));
+                });
+            });
+            motion.lineEls.forEach(({ el, a, b }) => {
+                el.setAttribute('x1', a.lx.toFixed(1));
+                el.setAttribute('y1', a.ly.toFixed(1));
+                el.setAttribute('x2', b.lx.toFixed(1));
+                el.setAttribute('y2', b.ly.toFixed(1));
+            });
+        };
+        motion.frame = requestAnimationFrame(step);
+    },
+
+    // The SVG is rebuilt on every filter or selection change; re-collect the
+    // elements the animation moves, keeping each part's offset from its node.
+    bindNetworkMotion(root) {
+        const motion = this.motion;
+        if (!motion) return;
+        const svg = root.querySelector('svg');
+        const nodeById = new Map(this.graph.nodes.map((node) => [node.id, node]));
+        motion.lineEls = [...svg.querySelectorAll('.research-network-links line')].map((el, index) => ({
+            el,
+            a: nodeById.get(this.graph.links[index].from),
+            b: nodeById.get(this.graph.links[index].to)
+        }));
+        motion.nodeEls = [...svg.querySelectorAll('[data-author-id]')].map((group) => {
+            const node = nodeById.get(group.dataset.authorId);
+            const parts = [...group.children].map((el) => {
+                const xAttr = el.tagName === 'circle' ? 'cx' : 'x';
+                const yAttr = el.tagName === 'circle' ? 'cy' : 'y';
+                return {
+                    el,
+                    xAttr,
+                    yAttr,
+                    dx: Number(el.getAttribute(xAttr)) - node.x,
+                    dy: Number(el.getAttribute(yAttr)) - node.y
+                };
+            });
+            return { node, parts };
+        });
+    },
+
+    stopNetworkMotion() {
+        if (!this.motion) return;
+        cancelAnimationFrame(this.motion.frame);
+        if (this.motion.observer) this.motion.observer.disconnect();
+        this.motion = null;
     },
 
     renderNetworkDetail(root, node) {
