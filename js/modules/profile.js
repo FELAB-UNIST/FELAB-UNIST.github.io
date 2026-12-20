@@ -310,7 +310,7 @@
             if (member.education && member.education.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.education.map(edu => `
-                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-brand-accent pl-4 py-1 text-sm" style="word-break: keep-all;">
+                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-blue-500 pl-4 py-1.5 rounded-r-md hover:bg-blue-50/50 transition-colors text-sm" style="word-break: keep-all;">
                         <div class="min-w-0">
                             <h4 class="font-semibold text-brand-navy">${edu.degree} in ${edu.field}</h4>
                             <p class="text-gray-600">${edu.institution}</p>
@@ -334,7 +334,7 @@
             if (member.experience && member.experience.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.experience.map(exp => `
-                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-brand-accent pl-4 py-1 text-sm" style="word-break: keep-all;">
+                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-emerald-500 pl-4 py-1.5 rounded-r-md hover:bg-emerald-50/50 transition-colors text-sm" style="word-break: keep-all;">
                         <div class="min-w-0">
                             <h4 class="font-semibold text-brand-navy">${exp.position}</h4>
                             <p class="text-gray-600">${exp.institution || exp.organization}</p>
@@ -417,9 +417,9 @@
             if (member.awards && member.awards.length > 0 && member.service) {
                 // Professor profile: compact one-line rows like Academic Service.
                 section.classList.remove('hidden');
-                content.className = '';
+                content.className = 'space-y-2';
                 content.innerHTML = member.awards.map(award => `
-                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-amber-400 pl-4 py-1.5 rounded-r-md hover:bg-amber-50/50 transition-colors text-sm" style="word-break: keep-all;">
                         <div class="min-w-0">
                             <span class="font-medium text-brand-navy">${award.title}</span>
                             <span class="text-gray-300 mx-1">·</span>
@@ -459,9 +459,9 @@
             if (teachingData && teachingData.length > 0 && member.service) {
                 // Professor profile: one row per course, semesters on the right.
                 section.classList.remove('hidden');
-                content.className = '';
+                content.className = 'space-y-2';
                 content.innerHTML = teachingData.map(teaching => `
-                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm">
+                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-teal-500 pl-4 py-1.5 rounded-r-md hover:bg-teal-50/50 transition-colors text-sm">
                         <span class="min-w-0 font-medium text-brand-navy">${teaching.course}</span>
                         <span class="text-xs text-gray-500 text-right">${teaching.semester}</span>
                     </div>
@@ -639,7 +639,7 @@
                 return `<a href="${link.url}" target="_blank" rel="noopener" class="${chipClass}">${link.label === 'Video' || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`;
             }).join('');
             const talkHtml = (talk, index) => `
-                <div style="word-break: keep-all;" class="p-4 hover:bg-gray-50 rounded-lg transition-colors ${index >= initialCount ? 'talk-extra hidden' : ''}">
+                <div style="word-break: keep-all;" class="border-l-4 border-violet-400 pl-4 pr-3 py-3 rounded-r-lg hover:bg-violet-50/40 transition-colors ${index >= initialCount ? 'talk-extra hidden' : ''}">
                     <p class="text-sm font-semibold text-brand-navy">${talk.title}${linkChips(talk.links)}</p>
                     <ul class="mt-1 space-y-0.5">
                         ${talk.venues.map(venue => `
