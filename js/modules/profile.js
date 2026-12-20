@@ -296,7 +296,7 @@
             if (member.research_interests && member.research_interests.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.research_interests.map(interest => 
-                    `<span class="px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-700">${interest}</span>`
+                    `<span class="px-3 py-1 rounded-full text-sm bg-blue-50 text-blue-800">${interest}</span>`
                 ).join('');
             } else {
                 section.classList.add('hidden');
@@ -310,9 +310,9 @@
             if (member.education && member.education.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.education.map(edu => `
-                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-brand-accent pl-4 py-1 text-sm" style="word-break: keep-all;">
                         <div class="min-w-0">
-                            <h4 class="font-medium text-brand-navy">${edu.degree} in ${edu.field}</h4>
+                            <h4 class="font-semibold text-brand-navy">${edu.degree} in ${edu.field}</h4>
                             <p class="text-gray-600">${edu.institution}</p>
                             ${edu.thesis ? `<p class="text-xs text-gray-500 mt-0.5">Thesis: "${edu.thesis}"</p>` : ''}
                             ${edu.advisor ? `<p class="text-xs text-gray-500">Advisor: ${edu.advisor}</p>` : ''}
@@ -334,9 +334,9 @@
             if (member.experience && member.experience.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.experience.map(exp => `
-                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                    <div class="flex items-baseline justify-between gap-4 border-l-4 border-brand-accent pl-4 py-1 text-sm" style="word-break: keep-all;">
                         <div class="min-w-0">
-                            <h4 class="font-medium text-brand-navy">${exp.position}</h4>
+                            <h4 class="font-semibold text-brand-navy">${exp.position}</h4>
                             <p class="text-gray-600">${exp.institution || exp.organization}</p>
                             ${exp.advisor ? `<p class="text-xs text-gray-500">Advisor: ${exp.advisor}</p>` : ''}
                         </div>
@@ -538,7 +538,7 @@
                 // Support both old string format and new object format for backward compatibility
                 const workshopName = typeof workshop === 'string' ? workshop : workshop.name;
                 const workshopUrl = typeof workshop === 'object' ? workshop.url : '';
-                return `<span class="px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-700">${this.serviceLink(workshopName, workshopUrl)}</span>`;
+                return `<span class="px-3 py-1 rounded-full text-sm bg-blue-50 text-blue-800">${this.serviceLink(workshopName, workshopUrl)}</span>`;
             });
 
             fill('service-society', 'society-content', member.service.society, item => this.serviceRow({
@@ -639,7 +639,7 @@
                 return `<a href="${link.url}" target="_blank" rel="noopener" class="${chipClass}">${link.label === 'Video' || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`;
             }).join('');
             const talkHtml = (talk, index) => `
-                <div style="word-break: keep-all;" class="py-3 border-b border-gray-100 ${index >= initialCount ? 'talk-extra hidden' : ''}">
+                <div style="word-break: keep-all;" class="p-4 hover:bg-gray-50 rounded-lg transition-colors ${index >= initialCount ? 'talk-extra hidden' : ''}">
                     <p class="text-sm font-semibold text-brand-navy">${talk.title}${linkChips(talk.links)}</p>
                     <ul class="mt-1 space-y-0.5">
                         ${talk.venues.map(venue => `
@@ -895,7 +895,7 @@
                 const categoryId = 'pubs-' + categoryName.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
                 html += `
                     <div class="mb-8">
-                        <h3 id="${categoryId}" data-nav-label="${categoryName}" class="text-lg font-semibold text-brand-navy mb-3 pb-2 border-b border-gray-200">
+                        <h3 id="${categoryId}" data-nav-label="${categoryName}" class="text-lg font-bold text-brand-navy mb-4 pb-2 border-b-2 border-brand-accent">
                             ${categoryName} (${pubs.length})
                         </h3>
                 `;
@@ -920,8 +920,8 @@
                 years.forEach(year => {
                     html += `
                         <div class="mb-6">
-                            <h4 class="text-sm font-semibold text-gray-500 mb-1">${year}</h4>
-                            <div>
+                            <h4 class="font-semibold text-gray-700 mb-3">${year}</h4>
+                            <div class="space-y-3">
                     `;
                     
                     pubsByYear[year].forEach(pub => {
@@ -946,7 +946,7 @@
             const awardBadge = this.getAwardBadge(pub.notes);
             
             return `
-                <div class="publication-item py-3 border-b border-gray-100">
+                <div class="publication-item p-4 hover:bg-gray-50 rounded-lg transition-colors">
                     <div class="flex items-start gap-4">
                         <div class="flex-1">
                             <div class="text-sm">
