@@ -506,8 +506,8 @@
             fill('service-conferences', 'conferences-content', member.service.conferences, item => this.serviceRow({
                 role: item.role,
                 name: item.conference,
-                url: item.url,
-                meta: [item.location, item.date].filter(Boolean).join(', ')
+                url: item.url
+                // No date column: each event name already carries its year (e.g. SAC'27).
             }));
 
             fill('service-workshops', 'workshops-content', member.service.workshops, workshop => {
