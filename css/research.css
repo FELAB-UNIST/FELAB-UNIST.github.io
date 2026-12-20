@@ -296,3 +296,6 @@
     .research-detail-stats { margin: 1.25rem 0; }
     .research-detail-papers { margin-top: 1.5rem; }
 }
+.research-network-canvas svg { touch-action: pan-y; }
+.research-network-node.active { touch-action: none; }
+.research-network-canvas svg.dragging, .research-network-canvas svg.dragging .research-network-node { cursor: grabbing; }

@@ -49,6 +49,7 @@
           "description": "Rather than treating every prediction error equally, decision-focused learning identifies which errors alter the optimal portfolio and trains models around their downstream consequences.",
           "papers": [
             { "title": "Decision-Focused Learning via Tangent-Space Projection of Prediction Error", "venue": "ICML", "year": 2026, "link": "https://arxiv.org/abs/2605.01361" },
+            { "title": "Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning", "venue": "AAAI", "year": 2027, "link": "https://openreview.net/forum?id=PJcII1h5Kl" },
             { "title": "Return Prediction for Mean-Variance Portfolio Selection: How Decision-Focused Learning Shapes Forecasting Models", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770423" },
             { "title": "Estimating Covariance for Global Minimum Variance Portfolio: A Decision-Focused Learning Approach", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770378" },
             { "title": "Decision-focused Sparse Tangent Portfolio Optimization", "venue": "ICML", "year": 2026, "link": "https://icml.cc/virtual/2026/poster/64722" }
