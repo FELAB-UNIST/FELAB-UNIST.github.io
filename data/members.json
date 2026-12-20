@@ -383,7 +383,13 @@
               {
                 "type": "Invited",
                 "event": "National Assembly Policy Forum on the 10th Anniversary of Internet Banks (인터넷은행 출범 10주년 기념 국회 정책토론회), Seoul, Korea",
-                "date": "December 2026"
+                "date": "December 2026",
+                "links": [
+                  {
+                    "label": "Article",
+                    "url": "https://www.etnews.com/20261215000272"
+                  }
+                ]
               }
             ]
           },
@@ -428,12 +434,24 @@
               {
                 "type": "Invited",
                 "event": "KDD 2026 Workshop on Machine Learning for Finance, Jeju, Korea",
-                "date": "August 2026"
+                "date": "August 2026",
+                "links": [
+                  {
+                    "label": "Event",
+                    "url": "https://sites.google.com/view/kdd-mlf-2026"
+                  }
+                ]
               },
               {
                 "type": "Invited",
                 "event": "2026 Asian Quantitative Finance Conference, Pohang, Korea",
-                "date": "July 2026"
+                "date": "July 2026",
+                "links": [
+                  {
+                    "label": "Event",
+                    "url": "https://aqfc.postech.ac.kr/"
+                  }
+                ]
               },
               {
                 "type": "Invited",
@@ -503,12 +521,24 @@
               {
                 "type": "Invited",
                 "event": "Sampro Understanding (삼프로 언더스탠딩), Seoul, Korea",
-                "date": "December 2025"
+                "date": "December 2025",
+                "links": [
+                  {
+                    "label": "Video",
+                    "url": "https://www.youtube.com/watch?v=Ta4iNHffKOk"
+                  }
+                ]
               },
               {
                 "type": "Invited",
                 "event": "Presidential Committee of National AI Strategy (국가인공지능전략위원회), Seoul, Korea",
-                "date": "December 2025"
+                "date": "December 2025",
+                "links": [
+                  {
+                    "label": "Article",
+                    "url": "https://newsseoul.co.kr/news/view/1065606620212388"
+                  }
+                ]
               },
               {
                 "type": "Invited",
@@ -523,7 +553,13 @@
               {
                 "type": "Invited",
                 "event": "Sampro Understanding (삼프로 언더스탠딩), Seoul, Korea",
-                "date": "December 2025"
+                "date": "December 2025",
+                "links": [
+                  {
+                    "label": "Video",
+                    "url": "https://www.youtube.com/watch?v=BMAZc9lddhE"
+                  }
+                ]
               },
               {
                 "type": "Invited",
@@ -545,6 +581,12 @@
                 "event": "BlackRock, New York",
                 "date": "December 2025"
               }
+            ],
+            "links": [
+              {
+                "label": "SBS News",
+                "url": "https://www.youtube.com/watch?v=UZDV8_MxPSQ"
+              }
             ]
           },
           {
@@ -553,7 +595,17 @@
               {
                 "type": "Keynote",
                 "event": "SIGIR 2025 Workshop on FinIR, Padova, Italy",
-                "date": "July 2025"
+                "date": "July 2025",
+                "links": [
+                  {
+                    "label": "Event",
+                    "url": "https://finir2025.github.io"
+                  },
+                  {
+                    "label": "Slides",
+                    "url": "https://www.dropbox.com/scl/fi/83aqlnpnfp7twcqg0yx8c/LLMs-for-Portfolio-Selection-Yongjae-Lee-UNIST.pdf?rlkey=wbujfpvw9ual3lw4kmhp00fli&st=85ngz8fh&dl=0"
+                  }
+                ]
               },
               {
                 "type": "Invited",
@@ -568,12 +620,28 @@
               {
                 "type": "Invited",
                 "event": "KDD 2024 Finance Day, Barcelona, Spain",
-                "date": "August 2024"
+                "date": "August 2024",
+                "links": [
+                  {
+                    "label": "Event",
+                    "url": "https://kddfinanceday2024.github.io/program/"
+                  },
+                  {
+                    "label": "Slides",
+                    "url": "https://www.dropbox.com/scl/fi/xoikjjwime9qlmz7u44nq/240826-Investment-Recommendation-for-Individual-Invesotrs-Yongjae-Lee-UNIST.pdf"
+                  }
+                ]
               },
               {
                 "type": "Invited",
                 "event": "AAAI-24 Bridge Program on AI for Financial Services, Vancouver, Canada",
-                "date": "February 2024"
+                "date": "February 2024",
+                "links": [
+                  {
+                    "label": "Event",
+                    "url": "https://sites.google.com/view/aaai24-ai-fin"
+                  }
+                ]
               },
               {
                 "type": "Invited",
@@ -593,7 +661,13 @@
               {
                 "type": "Keynote",
                 "event": "PAKDD 2024 DMO-FinTech Workshop, Taipei",
-                "date": "May 2024"
+                "date": "May 2024",
+                "links": [
+                  {
+                    "label": "Event",
+                    "url": "https://academicworkshops.github.io/DMO-FinTech/FinTech2024.html"
+                  }
+                ]
               }
             ]
           },
@@ -673,7 +747,17 @@
               {
                 "type": "Invited",
                 "event": "Fields Workshop on Machine Learning for Investor Modelling, Toronto, Canada",
-                "date": "February 2023"
+                "date": "February 2023",
+                "links": [
+                  {
+                    "label": "Video",
+                    "url": "https://www.youtube.com/watch?v=vbPI83IzGiQ"
+                  },
+                  {
+                    "label": "Event",
+                    "url": "http://www.fields.utoronto.ca/activities/22-23/investor"
+                  }
+                ]
               }
             ]
           },
@@ -683,7 +767,17 @@
               {
                 "type": "Invited",
                 "event": "6th Annual Korea Quantitative Investment Conference 2022",
-                "date": "October 2022"
+                "date": "October 2022",
+                "links": [
+                  {
+                    "label": "Video",
+                    "url": "https://www.youtube.com/watch?v=ADnaECWUdsI"
+                  },
+                  {
+                    "label": "Slides",
+                    "url": "https://www.dropbox.com/s/v5hywn8183uysnk"
+                  }
+                ]
               }
             ]
           },

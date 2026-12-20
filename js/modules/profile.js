@@ -420,8 +420,24 @@
             const section = document.getElementById('awards-section');
             const content = document.getElementById('awards-content');
             
-            if (member.awards && member.awards.length > 0) {
+            if (member.awards && member.awards.length > 0 && member.service) {
+                // Professor profile: compact one-line rows like Academic Service.
                 section.classList.remove('hidden');
+                content.className = '';
+                content.innerHTML = member.awards.map(award => `
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                        <div class="min-w-0">
+                            <span class="font-medium text-brand-navy">${award.title}</span>
+                            <span class="text-gray-300 mx-1">·</span>
+                            <span class="text-gray-600">${award.organization}</span>
+                            ${award.paper ? `<div class="text-xs text-gray-500 mt-0.5">Paper: "${award.paper}"</div>` : ''}
+                        </div>
+                        <span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${award.year}</span>
+                    </div>
+                `).join('');
+            } else if (member.awards && member.awards.length > 0) {
+                section.classList.remove('hidden');
+                content.className = 'space-y-3';
                 content.innerHTML = member.awards.map(award => `
                     <div class="flex items-start gap-3">
                         <svg class="w-5 h-5 text-yellow-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -446,8 +462,19 @@
             // Support both new teaching_experience and legacy ta_experience
             const teachingData = member.teaching_experience || member.ta_experience;
             
-            if (teachingData && teachingData.length > 0) {
+            if (teachingData && teachingData.length > 0 && member.service) {
+                // Professor profile: one row per course, semesters on the right.
                 section.classList.remove('hidden');
+                content.className = '';
+                content.innerHTML = teachingData.map(teaching => `
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm">
+                        <span class="min-w-0 font-medium text-brand-navy">${teaching.course}</span>
+                        <span class="text-xs text-gray-500 text-right">${teaching.semester}</span>
+                    </div>
+                `).join('');
+            } else if (teachingData && teachingData.length > 0) {
+                section.classList.remove('hidden');
+                content.className = 'grid md:grid-cols-2 gap-4';
                 content.innerHTML = teachingData.map(teaching => {
                     const role = teaching.role || 'Teaching Assistant';
                     const roleBadgeColor = this.getRoleBadgeColor(role);
@@ -591,14 +618,17 @@
             }
             section.classList.remove('hidden');
 
-            const initialCount = 5;
+            const initialCount = 7;
+            const linkChips = (links) => (links || []).map(link => `
+                <a href="${link.url}" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1 ml-1.5 px-1.5 py-px rounded text-[11px] font-medium align-middle bg-blue-50 text-blue-700 hover:bg-blue-100 whitespace-nowrap">${link.label === 'Video' || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`).join('');
             const talkHtml = (talk, index) => `
                 <div style="word-break: keep-all;" class="py-3 border-b border-gray-100 ${index >= initialCount ? 'talk-extra hidden' : ''}">
-                    <p class="font-medium text-brand-navy">${talk.title}</p>
+                    <p class="font-medium text-brand-navy">${talk.title}${linkChips(talk.links)}</p>
                     <ul class="mt-1 space-y-0.5">
                         ${talk.venues.map(venue => `
                             <li class="flex items-baseline justify-between gap-4 text-sm text-gray-600">
-                                <span class="min-w-0">${venue.type ? `<span class="text-xs font-medium text-gray-400 mr-1">${venue.type}</span>` : ''}${venue.event}</span>
+                                <span class="min-w-0">${venue.type ? `<span class="text-xs font-medium text-gray-400 mr-1">${venue.type}</span>` : ''}${venue.event}${linkChips(venue.links)}</span>
                                 <span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${venue.date || ''}</span>
                             </li>
                         `).join('')}
