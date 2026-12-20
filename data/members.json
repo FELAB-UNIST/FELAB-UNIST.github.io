@@ -414,6 +414,10 @@
                         "url": "https://www.digitaltoday.co.kr/en/view/139593/internet-banks-face-tasks-in-ai-finance-era-as-talks-on-regulatory-overhaul-gather-pace"
                       }
                     ]
+                  },
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538527422472671232/"
                   }
                 ]
               }
@@ -436,17 +440,35 @@
               {
                 "type": "Invited",
                 "event": "King's College London, London, UK",
-                "date": "November 2026"
+                "date": "November 2026",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527034226081337344/"
+                  }
+                ]
               },
               {
                 "type": "Invited",
                 "event": "University of Manchester, Manchester, UK",
-                "date": "November 2026"
+                "date": "November 2026",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527034226081337344/"
+                  }
+                ]
               },
               {
                 "type": "Invited",
                 "event": "University of Edinburgh, Edinburgh, UK",
-                "date": "November 2026"
+                "date": "November 2026",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527034226081337344/"
+                  }
+                ]
               }
             ],
             "links": [
@@ -462,7 +484,13 @@
               {
                 "type": "Panelist",
                 "event": "Bloomberg panel, ACM International Conference on AI in Finance (ICAIF'26), Milan, Italy",
-                "date": "November 2026"
+                "date": "November 2026",
+                "links": [
+                  {
+                    "label": "LinkedIn",
+                    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530545135068270592/"
+                  }
+                ]
               }
             ]
           },
