@@ -313,10 +313,10 @@
                     <div class="border-l-4 border-brand-accent pl-4">
                         <div class="flex justify-between items-start">
                             <div>
-                                <h4 class="font-semibold text-brand-navy">
+                                <h4 class="font-medium text-brand-navy">
                                     ${edu.degree} in ${edu.field}
                                 </h4>
-                                <p class="text-gray-600">${edu.institution}</p>
+                                <p class="text-sm text-gray-600">${edu.institution}</p>
                                 ${edu.thesis ? `<p class="text-sm text-gray-500 mt-1">Thesis: "${edu.thesis}"</p>` : ''}
                                 ${edu.advisor ? `<p class="text-sm text-gray-500">Advisor: ${edu.advisor}</p>` : ''}
                                 ${edu.honors ? `<p class="text-sm text-brand-accent mt-1">${edu.honors}</p>` : ''}
@@ -341,8 +341,8 @@
                     <div class="border-l-4 border-green-500 pl-4">
                         <div class="flex justify-between items-start">
                             <div>
-                                <h4 class="font-semibold text-brand-navy">${exp.position}</h4>
-                                <p class="text-gray-600">${exp.institution || exp.organization}</p>
+                                <h4 class="font-medium text-brand-navy">${exp.position}</h4>
+                                <p class="text-sm text-gray-600">${exp.institution || exp.organization}</p>
                                 ${exp.advisor ? `<p class="text-sm text-gray-500">Advisor: ${exp.advisor}</p>` : ''}
                             </div>
                             <span class="text-gray-500 text-sm">${exp.period}</span>
