@@ -272,6 +272,9 @@
             
             // Service (for professors)
             this.renderService(member);
+            
+            // Selected talks
+            this.renderTalks(member);
         },
         
         renderAbout(member) {
@@ -530,6 +533,62 @@
                 url: item.url,
                 meta: item.period
             }));
+
+            fill('service-review', 'review-content', member.service.review, item => this.serviceRow({
+                role: item.role,
+                name: item.venue,
+                url: item.url
+            }));
+        },
+
+        // Talks: each title with the venues it was given at. The first few talks
+        // are shown; the rest open with a button so the section stays short.
+        renderTalks(member) {
+            const section = document.getElementById('talks-section');
+            const content = document.getElementById('talks-content');
+            if (!section || !content) return;
+            const talks = member.talks || [];
+            if (talks.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+
+            const initialCount = 5;
+            const talkHtml = (talk, index) => `
+                <div style="word-break: keep-all;" class="py-3 border-b border-gray-100 ${index >= initialCount ? 'talk-extra hidden' : ''}">
+                    <p class="font-medium text-brand-navy">${talk.title}</p>
+                    <ul class="mt-1 space-y-0.5">
+                        ${talk.venues.map(venue => `
+                            <li class="flex items-baseline justify-between gap-4 text-sm text-gray-600">
+                                <span class="min-w-0">${venue.type ? `<span class="text-xs font-medium text-gray-400 mr-1">${venue.type}</span>` : ''}${venue.event}</span>
+                                <span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${venue.date || ''}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            const hiddenCount = talks.length - initialCount;
+            content.innerHTML = talks.map(talkHtml).join('') + (hiddenCount > 0 ? `
+                <button type="button" id="talks-toggle" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">
+                    Show all ${talks.length} talks
+                </button>
+            ` : '');
+
+            const toggle = document.getElementById('talks-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    const expanded = toggle.dataset.expanded === 'true';
+                    content.querySelectorAll('.talk-extra').forEach(el => el.classList.toggle('hidden', expanded));
+                    toggle.dataset.expanded = String(!expanded);
+                    toggle.textContent = expanded ? `Show all ${talks.length} talks` : 'Show fewer';
+                    if (expanded) {
+                        const top = section.getBoundingClientRect().top + window.scrollY - 100;
+                        if (top < window.scrollY) window.scrollTo({ top });
+                    }
+                });
+            }
         },
         
         serviceLink(name, url) {
@@ -542,7 +601,7 @@
         serviceRow({ role, name, url, detail, meta }) {
             return `
                 <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100">
-                    <div class="min-w-0 text-sm">
+                    <div class="min-w-0 text-sm" style="word-break: keep-all;">
                         <span class="font-medium text-brand-navy">${role}</span>
                         <span class="text-gray-300 mx-1">·</span>
                         <span class="text-gray-600">${this.serviceLink(name, url)}</span>

@@ -103,10 +103,6 @@
               "url": "https://kddfinanceday2026.github.io/"
             },
             {
-              "role": "Senior Program Committee",
-              "conference": "ICAIF'25, ICAIF'26"
-            },
-            {
               "role": "Workshop Chair",
               "conference": "The 5th International Conference on AI in Finance (ICAIF'24)",
               "location": "New York, US",
@@ -217,14 +213,14 @@
               "url": "https://linqalpha.com/research"
             },
             {
-              "role": "분과위원",
-              "organization": "국가인공지능전략위원회",
+              "role": "Subcommittee Member (분과위원)",
+              "organization": "Presidential Committee of National AI Strategy (국가인공지능전략위원회)",
               "period": "Oct 2025 - Present",
               "url": ""
             },
             {
-              "role": "위원",
-              "organization": "금융위원회 혁신금융심사위원회",
+              "role": "Member (위원)",
+              "organization": "Innovation Financial Services Review Committee, Financial Services Commission (금융위원회 혁신금융심사위원회)",
               "period": "Jan 2026 - Present"
             },
             {
@@ -234,26 +230,26 @@
               "url": ""
             },
             {
-              "role": "위원",
-              "organization": "금융위원회 금융권 AI 협의회",
+              "role": "Member (위원)",
+              "organization": "AI in Finance Committee, Financial Services Commission (금융위원회 금융권 AI 협의회)",
               "period": "Mar 2024 - Present",
               "url": ""
             },
             {
-              "role": "위원",
-              "organization": "주택도시보증공사 AX자문단",
+              "role": "Member (위원)",
+              "organization": "AX Advisory Group, Korea Housing & Urban Guarantee Corporation (주택도시보증공사 AX자문단)",
               "period": "Mar 2026 - Present",
               "url": ""
             },
             {
-              "role": "위원",
-              "organization": "한국주택금융공사 와이즈맨 클럽",
+              "role": "Member (위원)",
+              "organization": "Wiseman Club, Korea Housing Finance Corporation (한국주택금융공사 와이즈맨 클럽)",
               "period": "Dec 2024 - Present",
               "url": ""
             },
             {
-              "role": "위원",
-              "organization": "금융위원회 미래대응금융 TF",
+              "role": "Member (위원)",
+              "organization": "Future Finance Task Force, Financial Services Commission (금융위원회 미래대응금융 TF)",
               "period": "2024 - 2025",
               "url": ""
             },
@@ -262,6 +258,24 @@
               "organization": "Veranos Technologies",
               "period": "Nov 2017 - May 2023",
               "url": ""
+            }
+          ],
+          "review": [
+            {
+              "role": "Area Chair",
+              "venue": "EMNLP 2026 Industry Track"
+            },
+            {
+              "role": "Senior Program Committee",
+              "venue": "ICAIF'25, ICAIF'26"
+            },
+            {
+              "role": "Gold Reviewer",
+              "venue": "ICML 2026"
+            },
+            {
+              "role": "Top Reviewer",
+              "venue": "NeurIPS 2025"
             }
           ]
         },
@@ -303,6 +317,395 @@
             "title": "KT Best Management Science Ph.D. Thesis Award",
             "organization": "The Korean Operations Research and Management Science Society (KORMS)",
             "year": "October 2016"
+          }
+        ],
+        
+        "teaching_experience": [
+          {
+            "role": "Instructor",
+            "course": "IE101 Introduction to Data Science",
+            "semester": "Fall 2022, Fall 2023",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "IE205 Investment Science",
+            "semester": "Fall 2019, Fall 2020",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "IE313 Time-series Analysis",
+            "semester": "Fall 2019, Fall 2020, Fall 2021, Fall 2022, Fall 2024, Fall 2025",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "IE412 Advanced Investment Science",
+            "semester": "Spring 2019, Spring 2021",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "IE412 AI for Finance",
+            "semester": "Spring 2022, Spring 2023, Spring 2024, Spring 2026",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "IE507 Convex Optimization",
+            "semester": "Fall 2018, Spring 2020, Spring 2021, Spring 2023, Spring 2024, Fall 2026",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "IE554 Special Topic IV in IE – Optimization and ML for Portfolio Management",
+            "semester": "Spring 2025",
+            "institution": "UNIST"
+          },
+          {
+            "role": "Instructor",
+            "course": "UNI202 Blockchain and Cryptocurrency",
+            "semester": "Summer 2021",
+            "institution": "UNIST"
+          }
+        ],
+        
+        "talks": [
+          {
+            "title": "The Next Decade of Internet Banks: Toward AI Digital Banks (인터넷은행의 다음 10년, AI 디지털 은행으로)",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "National Assembly Policy Forum on the 10th Anniversary of Internet Banks (인터넷은행 출범 10주년 기념 국회 정책토론회), Seoul, Korea",
+                "date": "December 2026"
+              }
+            ]
+          },
+          {
+            "title": "Rethinking Investing in the Era of AI: From Financial Evidence to Reliable Decisions",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Financial Supervisory Service, Seoul, Korea",
+                "date": "November 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "King's College London, London, UK",
+                "date": "November 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "University of Manchester, Manchester, UK",
+                "date": "November 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "University of Edinburgh, Edinburgh, UK",
+                "date": "November 2026"
+              }
+            ]
+          },
+          {
+            "title": "Financial Agents in the Wild: Architectures, Evaluation, and Open Challenges",
+            "venues": [
+              {
+                "type": "Panelist",
+                "event": "Bloomberg panel, ACM International Conference on AI in Finance (ICAIF'26), Milan, Italy",
+                "date": "November 2026"
+              }
+            ]
+          },
+          {
+            "title": "LLMs for Quantitative Investment: From Semantic Signal Extraction to Investment Reasoning Bias",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "KDD 2026 Workshop on Machine Learning for Finance, Jeju, Korea",
+                "date": "August 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "2026 Asian Quantitative Finance Conference, Pohang, Korea",
+                "date": "July 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Busan District Court, Busan, Korea",
+                "date": "July 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "University College Dublin, Dublin, Ireland",
+                "date": "June 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Workshop on Climate Change, AI, and Insurance, London, UK",
+                "date": "June 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Sungkyunkwan University, Suwon, Korea",
+                "date": "June 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Hyundai Capital, Seoul, Korea",
+                "date": "May 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Samsung Global Investors Conference, Seoul, Korea",
+                "date": "May 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Ulsan District Court, Ulsan, Korea",
+                "date": "April 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Seoul National University, Seoul, Korea",
+                "date": "March 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "KAIST Business School, Seoul, Korea",
+                "date": "March 2026"
+              }
+            ]
+          },
+          {
+            "title": "Early Detection Models for Jeonse Fraud (전세사기 사전탐지 모형 연구)",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Busan District Court, Busan, Korea",
+                "date": "July 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Ulsan District Court, Ulsan, Korea",
+                "date": "April 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "AItopia (AI토피아), Seoul, Korea",
+                "date": "March 2026"
+              },
+              {
+                "type": "Invited",
+                "event": "Sampro Understanding (삼프로 언더스탠딩), Seoul, Korea",
+                "date": "December 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "Presidential Committee of National AI Strategy (국가인공지능전략위원회), Seoul, Korea",
+                "date": "December 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "AI in Finance Committee, Financial Services Commission (금융위원회 금융권 AI 협의회), Seoul, Korea",
+                "date": "December 2025"
+              }
+            ]
+          },
+          {
+            "title": "Your AI, Not Your View: The Bias of LLMs in Investment Analysis",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Sampro Understanding (삼프로 언더스탠딩), Seoul, Korea",
+                "date": "December 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "Bank of Korea, Seoul, Korea",
+                "date": "September 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "UBS Quant, Evidence Lab and HOLT Conference, Hong Kong",
+                "date": "November 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "Bloomberg CTO Seminar, New York",
+                "date": "December 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "BlackRock, New York",
+                "date": "December 2025"
+              }
+            ]
+          },
+          {
+            "title": "LLMs for Portfolio Selection",
+            "venues": [
+              {
+                "type": "Keynote",
+                "event": "SIGIR 2025 Workshop on FinIR, Padova, Italy",
+                "date": "July 2025"
+              },
+              {
+                "type": "Invited",
+                "event": "University College London (UCL), London, UK",
+                "date": "August 2025"
+              }
+            ]
+          },
+          {
+            "title": "Investment Recommendations for Individual Investors",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "KDD 2024 Finance Day, Barcelona, Spain",
+                "date": "August 2024"
+              },
+              {
+                "type": "Invited",
+                "event": "AAAI-24 Bridge Program on AI for Financial Services, Vancouver, Canada",
+                "date": "February 2024"
+              },
+              {
+                "type": "Invited",
+                "event": "Sungkyunkwan University, Seoul, Korea",
+                "date": "January 2024"
+              },
+              {
+                "type": "Invited",
+                "event": "KAIST AI Graduate School, Seongnam, Korea",
+                "date": "January 2024"
+              }
+            ]
+          },
+          {
+            "title": "Enhancing Portfolio Optimization with Machine Learning",
+            "venues": [
+              {
+                "type": "Keynote",
+                "event": "PAKDD 2024 DMO-FinTech Workshop, Taipei",
+                "date": "May 2024"
+              }
+            ]
+          },
+          {
+            "title": "Research Trends in AI-based Personalized Investment Planning (AI 기반 개인 맞춤형 투자설계 연구 동향)",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "2023 BFC-KAFE International Symposium on Finance and Economics, Busan, Korea",
+                "date": "December 2023"
+              },
+              {
+                "type": "Invited",
+                "event": "Seminar on Building an AI Ecosystem for Financial Innovation, Korea Credit Information Services (한국신용정보원 주최 금융혁신을 위한 AI 생태계 조성 세미나), Seoul, Korea",
+                "date": "November 2023"
+              }
+            ]
+          },
+          {
+            "title": "Challenges in AI for Finance",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Financial Services Commission (금융위원회), Seoul, Korea",
+                "date": "May 2024"
+              },
+              {
+                "type": "Invited",
+                "event": "Hana Institute of Technology (하나금융융합기술원), Seoul, Korea",
+                "date": "August 2023"
+              },
+              {
+                "type": "Invited",
+                "event": "Kyung Hee University, Yongin, Korea",
+                "date": "September 2023"
+              },
+              {
+                "type": "Invited",
+                "event": "Hanyang University (ERICA), Ansan, Korea",
+                "date": "September 2023"
+              }
+            ]
+          },
+          {
+            "title": "LLMs Analyzing Analysts: Do BERT and GPT Extract More Value from Financial Analyst Reports?",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Bloomberg Seminar on AI-based Investment Strategies (블룸버그 AI기반 투자전략 세미나), Seoul, Korea",
+                "date": "November 2023"
+              },
+              {
+                "type": "",
+                "event": "2023 SKKU-KAFE International Conference on Finance and Economics, Seoul, Korea",
+                "date": "October 2023"
+              }
+            ]
+          },
+          {
+            "title": "Portfolio selection based on anomaly detection using GANs",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "The 6th International Conference on Econometrics and Statistics (EcoSta 2023), Tokyo, Japan",
+                "date": "August 2023"
+              },
+              {
+                "type": "",
+                "event": "2023 Asia-Pacific Financial Engineering Conference, Busan, Korea",
+                "date": "July 2023"
+              }
+            ]
+          },
+          {
+            "title": "Household Financial Health: A Machine Learning Approach",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Fields Workshop on Machine Learning for Investor Modelling, Toronto, Canada",
+                "date": "February 2023"
+              }
+            ]
+          },
+          {
+            "title": "Designing Customized Investment Services using Financial MyData",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "6th Annual Korea Quantitative Investment Conference 2022",
+                "date": "October 2022"
+              }
+            ]
+          },
+          {
+            "title": "Analysis of Financial MyData via AI (인공지능을 활용한 금융 마이데이터 분석)",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "Hana Institute of Technology (하나금융융합기술원), Seoul, Korea",
+                "date": "May 2022"
+              },
+              {
+                "type": "Invited",
+                "event": "Hanyang University (ERICA), Ansan, Korea",
+                "date": "April 2022"
+              }
+            ]
+          },
+          {
+            "title": "Large-scale Financial Planning via an Extended Stochastic Dual Dynamic Programming Framework",
+            "venues": [
+              {
+                "type": "Invited",
+                "event": "IFORS 2021, Hanyang University, Seoul, Korea",
+                "date": "August 2021"
+              }
+            ]
           }
         ],
         
