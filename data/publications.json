@@ -468,6 +468,61 @@
       }
     },
     {
+      "id": "pub_2026_icaif_workshop_llm_advice",
+      "year": 2026,
+      "event_date": "2026-11-14",
+      "authors": "Yu Jeong Lee, Sujin Jung, Jaeho Jo, Junyoung Kwon, Sangjin Jin, Yongjae Lee",
+      "author_ids": [
+        "sujin-jung",
+        "jaeho-jo",
+        "junyoung-kwon",
+        "sangjin-jin",
+        "yongjae-lee"
+      ],
+      "venue": "ICAIF'26 The 3rd Workshop on LLMs and Generative AI for Finance",
+      "title": "Can Personalized Advice Improve Investor Behavior? Evidence from a Multi-Agent Simulation of Retail Investors",
+      "keywords": [
+        "Finance",
+        "LLMs"
+      ],
+      "notes": "",
+      "link": "",
+      "type": "Conference Workshop",
+      "github": null,
+      "citation": {
+        "apa": null,
+        "bibtex": null,
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "pub_2026_icaif_workshop_llm_bias_neuron",
+      "year": 2026,
+      "event_date": "2026-11-14",
+      "authors": "Sahong Park, Suhwan Park, Hoyoung Lee, Gakyung Kwon, Wonbin Ahn, Jaewon Choi, Alejandro Lopez-Lira, Yoon Kim, Chanyeol Choi, Hyeongwoo Kong*, Yongjae Lee*",
+      "author_ids": [
+        "suhwan-park",
+        "hoyoung-lee",
+        "hyeongwoo-kong",
+        "yongjae-lee"
+      ],
+      "venue": "ICAIF'26 The 3rd Workshop on LLMs and Generative AI for Finance",
+      "title": "Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron",
+      "keywords": [
+        "Finance",
+        "LLMs"
+      ],
+      "notes": "",
+      "link": "",
+      "type": "Conference Workshop",
+      "github": null,
+      "citation": {
+        "apa": null,
+        "bibtex": null,
+        "scholar_url": null
+      }
+    },
+    {
       "id": "pub_2025_cikm_workshop_guruagents",
       "year": 2025,
       "event_date": "2025-11-14",

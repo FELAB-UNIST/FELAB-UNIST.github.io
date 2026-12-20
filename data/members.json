@@ -97,13 +97,13 @@
               "url": "https://attend.ieee.org/ssci-2027/symposia/financial-engineering-economics/"
             },
             {
-              "role": "Organizer",
+              "role": "Co-Organizer",
               "conference": "KDD Finance Day @ KDD'26",
               "date": "August 2026",
               "url": "https://kddfinanceday2026.github.io/"
             },
             {
-              "role": "Workshop Chair",
+              "role": "Workshop Co-Chair",
               "conference": "The 5th International Conference on AI in Finance (ICAIF'24)",
               "location": "New York, US",
               "date": "November 2024",
@@ -386,10 +386,42 @@
                 "date": "December 2026",
                 "links": [
                   {
-                    "label": "Article",
-                    "url": "https://www.etnews.com/20261215000272"
+                    "label": "Articles",
+                    "items": [
+                      {
+                        "source": "뉴스투데이",
+                        "title": "인터넷은행 출범 10년…\"영업방식 아닌 기능·위험 중심 규제 필요해\"",
+                        "url": "https://news2day.co.kr/article/20261215500137"
+                      },
+                      {
+                        "source": "전자신문",
+                        "title": "[이슈플러스]AI 금융시대, 10년 전 인터넷은행 규제 손질해야",
+                        "url": "https://www.etnews.com/20261215000272"
+                      },
+                      {
+                        "source": "더밸류뉴스",
+                        "title": "[현장] 차세대 인터넷은행 ‘AI 디지털뱅크‘의 조건...‘거래 과정 기록‘과 ‘책임 소재 명확화‘",
+                        "url": "https://thevaluenews.co.kr/news/204391"
+                      },
+                      {
+                        "source": "비즈워치",
+                        "title": "\"인터넷은행, AI 활용하려면 현행법부터 바꿔야\"",
+                        "url": "https://news.bizwatch.co.kr/article/finance/2026/12/15/0032"
+                      },
+                      {
+                        "source": "Digital Today",
+                        "title": "Internet banks face tasks in AI finance era as talks on regulatory overhaul gather pace",
+                        "url": "https://www.digitaltoday.co.kr/en/view/139593/internet-banks-face-tasks-in-ai-finance-era-as-talks-on-regulatory-overhaul-gather-pace"
+                      }
+                    ]
                   }
                 ]
+              }
+            ],
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://claude.ai/artifact/GHUvhSHhp76QTAKUoubFE3"
               }
             ]
           },
@@ -415,6 +447,12 @@
                 "type": "Invited",
                 "event": "University of Edinburgh, Edinburgh, UK",
                 "date": "November 2026"
+              }
+            ],
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://docs.google.com/presentation/d/1ktPDxK1INoJAI2CEwBEDPH5yvinmfIdo5d1Rw9GzrB0/edit?usp=sharing"
               }
             ]
           },
@@ -498,6 +536,12 @@
                 "event": "KAIST Business School, Seoul, Korea",
                 "date": "March 2026"
               }
+            ],
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://docs.google.com/presentation/d/1PImQjkMHklT-j0sTibpS66a5k8FMkVeZH6KZCV9HCG8/edit?usp=sharing"
+              }
             ]
           },
           {
@@ -535,8 +579,14 @@
                 "date": "December 2025",
                 "links": [
                   {
-                    "label": "Article",
-                    "url": "https://newsseoul.co.kr/news/view/1065606620212388"
+                    "label": "Articles",
+                    "items": [
+                      {
+                        "source": "뉴스서울",
+                        "title": "[국가인공지능전략위원회] 전세사기 징후, 데이터로 미리 탐지한다... 머신러닝 기반 전세사기 위험 진단 모델 시범 개발",
+                        "url": "https://newsseoul.co.kr/news/view/1065606620212388"
+                      }
+                    ]
                   }
                 ]
               },
@@ -600,10 +650,6 @@
                   {
                     "label": "Event",
                     "url": "https://finir2025.github.io"
-                  },
-                  {
-                    "label": "Slides",
-                    "url": "https://www.dropbox.com/scl/fi/83aqlnpnfp7twcqg0yx8c/LLMs-for-Portfolio-Selection-Yongjae-Lee-UNIST.pdf?rlkey=wbujfpvw9ual3lw4kmhp00fli&st=85ngz8fh&dl=0"
                   }
                 ]
               },
@@ -611,6 +657,12 @@
                 "type": "Invited",
                 "event": "University College London (UCL), London, UK",
                 "date": "August 2025"
+              }
+            ],
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://www.dropbox.com/scl/fi/83aqlnpnfp7twcqg0yx8c/LLMs-for-Portfolio-Selection-Yongjae-Lee-UNIST.pdf?rlkey=wbujfpvw9ual3lw4kmhp00fli&st=85ngz8fh&dl=0"
               }
             ]
           },
@@ -625,10 +677,6 @@
                   {
                     "label": "Event",
                     "url": "https://kddfinanceday2024.github.io/program/"
-                  },
-                  {
-                    "label": "Slides",
-                    "url": "https://www.dropbox.com/scl/fi/xoikjjwime9qlmz7u44nq/240826-Investment-Recommendation-for-Individual-Invesotrs-Yongjae-Lee-UNIST.pdf"
                   }
                 ]
               },
@@ -652,6 +700,12 @@
                 "type": "Invited",
                 "event": "KAIST AI Graduate School, Seongnam, Korea",
                 "date": "January 2024"
+              }
+            ],
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://www.dropbox.com/scl/fi/xoikjjwime9qlmz7u44nq/240826-Investment-Recommendation-for-Individual-Invesotrs-Yongjae-Lee-UNIST.pdf"
               }
             ]
           },
@@ -772,12 +826,14 @@
                   {
                     "label": "Video",
                     "url": "https://www.youtube.com/watch?v=ADnaECWUdsI"
-                  },
-                  {
-                    "label": "Slides",
-                    "url": "https://www.dropbox.com/s/v5hywn8183uysnk"
                   }
                 ]
+              }
+            ],
+            "links": [
+              {
+                "label": "Slides",
+                "url": "https://www.dropbox.com/s/v5hywn8183uysnk"
               }
             ]
           },

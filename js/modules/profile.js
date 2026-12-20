@@ -572,12 +572,17 @@
             });
             fill('service-advisory', 'advisory-content', advisoryRows, row => {
                 if (row.item) {
-                    return this.serviceRow({
-                        role: row.item.role,
-                        name: row.item.organization,
-                        url: row.item.url,
-                        meta: row.item.period
-                    });
+                    // Organization first, as in the grouped entries.
+                    return `
+                        <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                            <div class="min-w-0">
+                                <span class="font-medium text-gray-700">${this.serviceLink(row.item.organization, row.item.url)}</span>
+                                <span class="text-gray-300 mx-1">·</span>
+                                <span class="font-medium text-brand-navy">${row.item.role}</span>
+                            </div>
+                            ${row.item.period ? `<span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${row.item.period}</span>` : ''}
+                        </div>
+                    `;
                 }
                 const url = (row.items.find(item => item.url) || {}).url;
                 return `
@@ -619,9 +624,26 @@
             section.classList.remove('hidden');
 
             const initialCount = 7;
-            const linkChips = (links) => (links || []).map(link => `
-                <a href="${link.url}" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-1 ml-1.5 px-1.5 py-px rounded text-[11px] font-medium align-middle bg-blue-50 text-blue-700 hover:bg-blue-100 whitespace-nowrap">${link.label === 'Video' || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`).join('');
+            const chipClass = 'inline-flex items-center gap-1 ml-1.5 px-1.5 py-px rounded text-[11px] font-medium align-middle bg-blue-50 text-blue-700 hover:bg-blue-100 whitespace-nowrap cursor-pointer';
+            // A link with `items` is a list (e.g. several news articles): it opens
+            // as a small dropdown under its chip.
+            const linkChips = (links) => (links || []).map(link => {
+                if (link.items) {
+                    return `
+                        <details class="talk-links relative inline-block align-middle">
+                            <summary class="${chipClass} list-none">${link.label} (${link.items.length}) ▾</summary>
+                            <div class="absolute z-20 left-0 mt-1 w-80 max-w-[80vw] bg-white border border-gray-200 rounded-lg shadow-lg p-2 space-y-1">
+                                ${link.items.map(item => `
+                                    <a href="${item.url}" target="_blank" rel="noopener" class="block rounded px-2 py-1.5 hover:bg-gray-50">
+                                        <span class="block text-[11px] font-semibold text-gray-500">${item.source}</span>
+                                        <span class="block text-xs text-gray-700 leading-snug">${item.title}</span>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </details>`;
+                }
+                return `<a href="${link.url}" target="_blank" rel="noopener" class="${chipClass}">${link.label === 'Video' || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`;
+            }).join('');
             const talkHtml = (talk, index) => `
                 <div style="word-break: keep-all;" class="py-3 border-b border-gray-100 ${index >= initialCount ? 'talk-extra hidden' : ''}">
                     <p class="font-medium text-brand-navy">${talk.title}${linkChips(talk.links)}</p>
@@ -642,6 +664,18 @@
                     Show all ${talks.length} talks
                 </button>
             ` : '');
+
+            content.addEventListener('toggle', (event) => {
+                if (event.target.open) {
+                    content.querySelectorAll('details.talk-links[open]').forEach(d => { if (d !== event.target) d.open = false; });
+                }
+            }, true);
+            if (!this.talkLinksOutsideHandler) {
+                this.talkLinksOutsideHandler = (event) => {
+                    document.querySelectorAll('details.talk-links[open]').forEach(d => { if (!d.contains(event.target)) d.open = false; });
+                };
+                document.addEventListener('click', this.talkLinksOutsideHandler);
+            }
 
             const toggle = document.getElementById('talks-toggle');
             if (toggle) {

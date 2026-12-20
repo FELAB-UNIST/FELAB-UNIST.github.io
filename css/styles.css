@@ -494,3 +494,7 @@ article img[loading="lazy"] {
         color: #fff;
     }
 }
+
+/* Talk link dropdowns (e.g. a list of news articles) use <details>; hide the
+   default disclosure marker. */
+details.talk-links > summary::-webkit-details-marker { display: none; }
