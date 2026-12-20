@@ -296,7 +296,7 @@
             if (member.research_interests && member.research_interests.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.research_interests.map(interest => 
-                    `<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">${interest}</span>`
+                    `<span class="px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-700">${interest}</span>`
                 ).join('');
             } else {
                 section.classList.add('hidden');
@@ -310,20 +310,16 @@
             if (member.education && member.education.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.education.map(edu => `
-                    <div class="border-l-4 border-brand-accent pl-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-medium text-brand-navy">
-                                    ${edu.degree} in ${edu.field}
-                                </h4>
-                                <p class="text-sm text-gray-600">${edu.institution}</p>
-                                ${edu.thesis ? `<p class="text-sm text-gray-500 mt-1">Thesis: "${edu.thesis}"</p>` : ''}
-                                ${edu.advisor ? `<p class="text-sm text-gray-500">Advisor: ${edu.advisor}</p>` : ''}
-                                ${edu.honors ? `<p class="text-sm text-brand-accent mt-1">${edu.honors}</p>` : ''}
-                                ${edu.note ? `<p class="text-sm text-gray-500 italic mt-1">${edu.note}</p>` : ''}
-                            </div>
-                            <span class="text-gray-500 text-sm">${edu.period || edu.year}</span>
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                        <div class="min-w-0">
+                            <h4 class="font-medium text-brand-navy">${edu.degree} in ${edu.field}</h4>
+                            <p class="text-gray-600">${edu.institution}</p>
+                            ${edu.thesis ? `<p class="text-xs text-gray-500 mt-0.5">Thesis: "${edu.thesis}"</p>` : ''}
+                            ${edu.advisor ? `<p class="text-xs text-gray-500">Advisor: ${edu.advisor}</p>` : ''}
+                            ${edu.honors ? `<p class="text-xs text-brand-accent mt-0.5">${edu.honors}</p>` : ''}
+                            ${edu.note ? `<p class="text-xs text-gray-500 italic mt-0.5">${edu.note}</p>` : ''}
                         </div>
+                        <span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${edu.period || edu.year}</span>
                     </div>
                 `).join('');
             } else {
@@ -338,15 +334,13 @@
             if (member.experience && member.experience.length > 0) {
                 section.classList.remove('hidden');
                 content.innerHTML = member.experience.map(exp => `
-                    <div class="border-l-4 border-green-500 pl-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-medium text-brand-navy">${exp.position}</h4>
-                                <p class="text-sm text-gray-600">${exp.institution || exp.organization}</p>
-                                ${exp.advisor ? `<p class="text-sm text-gray-500">Advisor: ${exp.advisor}</p>` : ''}
-                            </div>
-                            <span class="text-gray-500 text-sm">${exp.period}</span>
+                    <div class="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 text-sm" style="word-break: keep-all;">
+                        <div class="min-w-0">
+                            <h4 class="font-medium text-brand-navy">${exp.position}</h4>
+                            <p class="text-gray-600">${exp.institution || exp.organization}</p>
+                            ${exp.advisor ? `<p class="text-xs text-gray-500">Advisor: ${exp.advisor}</p>` : ''}
                         </div>
+                        <span class="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">${exp.period}</span>
                     </div>
                 `).join('');
             } else {
@@ -544,7 +538,7 @@
                 // Support both old string format and new object format for backward compatibility
                 const workshopName = typeof workshop === 'string' ? workshop : workshop.name;
                 const workshopUrl = typeof workshop === 'object' ? workshop.url : '';
-                return `<span class="bg-gray-50 rounded-full px-3 py-1 text-sm">${this.serviceLink(workshopName, workshopUrl)}</span>`;
+                return `<span class="px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-700">${this.serviceLink(workshopName, workshopUrl)}</span>`;
             });
 
             fill('service-society', 'society-content', member.service.society, item => this.serviceRow({
@@ -646,7 +640,7 @@
             }).join('');
             const talkHtml = (talk, index) => `
                 <div style="word-break: keep-all;" class="py-3 border-b border-gray-100 ${index >= initialCount ? 'talk-extra hidden' : ''}">
-                    <p class="font-medium text-brand-navy">${talk.title}${linkChips(talk.links)}</p>
+                    <p class="text-sm font-semibold text-brand-navy">${talk.title}${linkChips(talk.links)}</p>
                     <ul class="mt-1 space-y-0.5">
                         ${talk.venues.map(venue => `
                             <li class="flex items-baseline justify-between gap-4 text-sm text-gray-600">
@@ -901,7 +895,7 @@
                 const categoryId = 'pubs-' + categoryName.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
                 html += `
                     <div class="mb-8">
-                        <h3 id="${categoryId}" data-nav-label="${categoryName}" class="text-lg font-bold text-brand-navy mb-4 pb-2 border-b-2 border-brand-accent">
+                        <h3 id="${categoryId}" data-nav-label="${categoryName}" class="text-lg font-semibold text-brand-navy mb-3 pb-2 border-b border-gray-200">
                             ${categoryName} (${pubs.length})
                         </h3>
                 `;
@@ -926,8 +920,8 @@
                 years.forEach(year => {
                     html += `
                         <div class="mb-6">
-                            <h4 class="font-semibold text-gray-700 mb-3">${year}</h4>
-                            <div class="space-y-3">
+                            <h4 class="text-sm font-semibold text-gray-500 mb-1">${year}</h4>
+                            <div>
                     `;
                     
                     pubsByYear[year].forEach(pub => {
@@ -952,7 +946,7 @@
             const awardBadge = this.getAwardBadge(pub.notes);
             
             return `
-                <div class="publication-item p-4 hover:bg-gray-50 rounded-lg transition-colors">
+                <div class="publication-item py-3 border-b border-gray-100">
                     <div class="flex items-start gap-4">
                         <div class="flex-1">
                             <div class="text-sm">
