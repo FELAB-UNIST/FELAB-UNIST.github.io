@@ -636,7 +636,7 @@
                             </div>
                         </details>`;
                 }
-                return `<a href="${link.url}" target="_blank" rel="noopener" class="${chipClass}">${link.label === 'Video' || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`;
+                return `<a href="${link.url}" target="_blank" rel="noopener" class="${chipClass}">${link.label.startsWith('Video') || link.label === 'SBS News' ? '▶ ' : ''}${link.label}</a>`;
             }).join('');
             const talkHtml = (talk, index) => `
                 <div style="word-break: keep-all;" class="border-l-4 border-violet-400 pl-4 pr-3 py-3 rounded-r-lg hover:bg-violet-50/40 transition-colors ${index >= initialCount ? 'talk-extra hidden' : ''}">
