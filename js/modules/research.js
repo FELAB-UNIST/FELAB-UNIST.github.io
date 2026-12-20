@@ -748,7 +748,7 @@ const ResearchManager = {
             node.vy = 0;
             node.ox = 0;
             node.oy = 0;
-            node.dw = 1;
+            node.dw = 0;
             node.phase = index * 2.399;
             nodeById.set(node.id, node);
         });
@@ -762,7 +762,12 @@ const ResearchManager = {
                 k: 0.012 * (1 + Math.log2(link.papers.length))
             };
         });
-        const motion = { frame: null, visible: true, drag: null, suppressClick: false, nodeEls: [], lineEls: [] };
+        const neighbors = new Map(this.graph.nodes.map((node) => [node.id, new Set()]));
+        this.graph.links.forEach((link) => {
+            neighbors.get(link.from).add(link.to);
+            neighbors.get(link.to).add(link.from);
+        });
+        const motion = { frame: null, visible: true, drag: null, hoverId: null, suppressClick: false, nodeEls: [], lineEls: [] };
         this.motion = motion;
 
         const toSvgPoint = (event) => {
@@ -823,6 +828,15 @@ const ResearchManager = {
             }
         };
         svg.addEventListener('pointerup', endDrag);
+        // The network stays still until a node is hovered: then its direct
+        // coauthors drift gently until the pointer leaves.
+        svg.addEventListener('pointerover', (event) => {
+            const group = event.target.closest('[data-author-id]');
+            motion.hoverId = group && !group.classList.contains('muted') ? group.dataset.authorId : null;
+        });
+        svg.addEventListener('pointerleave', () => {
+            motion.hoverId = null;
+        });
         svg.addEventListener('pointercancel', endDrag);
 
         if ('IntersectionObserver' in window) {
@@ -848,8 +862,11 @@ const ResearchManager = {
                 node.fy = (node.y - node.ly) * 0.02;
                 // The idle drift is drawn on top of the simulated position, so
                 // the springs between coauthors do not damp it away.
-                // Ease the drift out while a node is held and back in after.
-                node.dw = node === dragged ? 0 : node.dw + (1 - node.dw) * 0.03;
+                // Ease the drift in for the hovered node's coauthors, and out
+                // everywhere else; the hovered node stays put so it is easy to click.
+                const hovered = motion.hoverId && neighbors.get(motion.hoverId).has(node.id);
+                const target = hovered && node !== dragged ? 1 : 0;
+                node.dw += (target - node.dw) * 0.04;
                 const amplitude = node.id === piId ? 0 : drift * node.dw;
                 node.ox = Math.cos(t * 0.45 + node.phase) * amplitude;
                 node.oy = Math.sin(t * 0.37 + node.phase * 1.3) * amplitude;
