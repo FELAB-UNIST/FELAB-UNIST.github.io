@@ -840,7 +840,7 @@ const ResearchManager = {
             motion.frame = requestAnimationFrame(step);
             if (!motion.visible || document.hidden) return;
             const t = time / 1000;
-            const drift = reduceMotion ? 0 : 7;
+            const drift = reduceMotion ? 0 : 3;
             const dragged = motion.drag && motion.drag.moved ? motion.drag.node : null;
 
             this.graph.nodes.forEach((node) => {
@@ -851,8 +851,8 @@ const ResearchManager = {
                 // Ease the drift out while a node is held and back in after.
                 node.dw = node === dragged ? 0 : node.dw + (1 - node.dw) * 0.03;
                 const amplitude = node.id === piId ? 0 : drift * node.dw;
-                node.ox = Math.cos(t * 0.9 + node.phase) * amplitude;
-                node.oy = Math.sin(t * 0.75 + node.phase * 1.3) * amplitude;
+                node.ox = Math.cos(t * 0.45 + node.phase) * amplitude;
+                node.oy = Math.sin(t * 0.37 + node.phase * 1.3) * amplitude;
             });
             springs.forEach(({ a, b, rest, k }) => {
                 const dx = b.lx - a.lx;
