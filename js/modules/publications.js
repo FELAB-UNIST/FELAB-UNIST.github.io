@@ -161,18 +161,26 @@ const PublicationsManager = {
             return;
         }
 
+        const subClass = 'profile-nav-item text-left w-full -ml-px border-l-2 border-transparent text-gray-600 py-1 pl-7 text-xs hover:text-brand-navy transition-colors';
+        const moreItem = (group, where) => `
+            <li data-nav-more="${where}" data-nav-group="${group}" hidden>
+                <button type="button" class="${subClass} text-gray-400"></button>
+            </li>`;
         nav.innerHTML = `
             <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">On this page</p>
             <ul class="flex flex-col border-l border-gray-200">
-                ${targets.map((target, index) => `
-                    <li data-nav-group="${target.group}" ${target.sub ? 'data-nav-sub hidden' : ''}>
+                ${targets.map((target, index) => {
+                    const next = targets[index + 1];
+                    const hasSubs = !target.sub && next && next.sub;
+                    const lastSub = target.sub && (!next || !next.sub);
+                    return `
+                    <li data-nav-group="${target.group}" ${target.sub ? 'hidden' : ''}>
                         <button type="button" data-nav-index="${index}"
-                            class="profile-nav-item text-left w-full -ml-px border-l-2 border-transparent text-gray-600
-                                   ${target.sub ? 'py-1 pl-7 text-xs' : 'py-1.5 pl-4 text-sm'} hover:text-brand-navy transition-colors">
+                            class="${target.sub ? subClass : 'profile-nav-item text-left w-full -ml-px border-l-2 border-transparent text-gray-600 py-1.5 pl-4 text-sm hover:text-brand-navy transition-colors'}">
                             ${target.label}
                         </button>
-                    </li>
-                `).join('')}
+                    </li>${hasSubs ? moreItem(target.group, 'before') : ''}${lastSub ? moreItem(target.group, 'after') : ''}`;
+                }).join('')}
             </ul>
         `;
 
@@ -181,12 +189,31 @@ const PublicationsManager = {
         const buttons = [...nav.querySelectorAll('button[data-nav-index]')];
         const items = buttons.map(button => button.parentElement);
         const visible = (target) => target.el.offsetParent !== null;
-
-        buttons.forEach(button => button.addEventListener('click', () => {
-            const target = targets[Number(button.dataset.navIndex)].el;
-            const top = target.getBoundingClientRect().top + window.scrollY - stickyTop();
+        const scrollToTarget = (index) => {
+            const top = targets[index].el.getBoundingClientRect().top + window.scrollY - stickyTop();
             window.scrollTo({ top, behavior: 'smooth' });
-        }));
+        };
+
+        buttons.forEach(button => button.addEventListener('click', () => scrollToTarget(Number(button.dataset.navIndex))));
+        const more = {};
+        nav.querySelectorAll('li[data-nav-more]').forEach(item => {
+            const key = `${item.dataset.navGroup}:${item.dataset.navMore}`;
+            more[key] = { item, button: item.querySelector('button'), target: -1 };
+            more[key].button.addEventListener('click', () => {
+                if (more[key].target >= 0) scrollToTarget(more[key].target);
+            });
+        });
+        // Years outside the three around the reader collapse into a range line.
+        const setMore = (key, indices, jumpTo) => {
+            const entry = more[key];
+            if (!entry) return;
+            entry.item.hidden = indices.length === 0;
+            if (!indices.length) return;
+            const first = targets[indices[0]].label;
+            const last = targets[indices[indices.length - 1]].label;
+            entry.button.textContent = first === last ? first : `${first} – ${last}`;
+            entry.target = jumpTo;
+        };
 
         let ticking = false;
         const update = () => {
@@ -209,13 +236,27 @@ const PublicationsManager = {
                 }
             }
             const activeGroup = index >= 0 ? targets[index].group : -1;
+            const groups = {};
             targets.forEach((target, i) => {
-                // Years are listed only under the category being read; anything
-                // the search has filtered out is dropped from the list.
-                items[i].hidden = !visible(target) || (target.sub && target.group !== activeGroup);
-                const isActive = i === index || (!target.sub && target.group === activeGroup);
-                buttons[i].classList.toggle('is-active', isActive);
+                if (!target.sub) {
+                    items[i].hidden = !visible(target);
+                    buttons[i].classList.toggle('is-active', target.group === activeGroup);
+                    return;
+                }
+                items[i].hidden = true;
+                buttons[i].classList.toggle('is-active', i === index);
+                if (visible(target)) (groups[target.group] = groups[target.group] || []).push(i);
             });
+            Object.keys(more).forEach(key => { more[key].item.hidden = true; });
+            const years = groups[activeGroup] || [];
+            if (years.length) {
+                const at = Math.max(0, years.indexOf(index));
+                const hi = Math.min(years.length - 1, Math.max(0, at - 1) + 2);
+                const lo = Math.max(0, hi - 2);
+                years.slice(lo, hi + 1).forEach(i => { items[i].hidden = false; });
+                setMore(`${activeGroup}:before`, years.slice(0, lo), years[lo - 1]);
+                setMore(`${activeGroup}:after`, years.slice(hi + 1), years[hi + 1]);
+            }
         };
         this.navScrollHandler = () => {
             if (!ticking) {

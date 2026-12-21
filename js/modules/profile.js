@@ -108,9 +108,18 @@
             const institution = document.getElementById('profile-institution');
             const advisor = document.getElementById('profile-advisor');
             
-            if (position) position.textContent = member.position || '';
-            if (department) department.textContent = member.department || member.program || '';
-            if (institution) institution.textContent = member.institution || 'UNIST';
+            const isAlumni = (member.category || '').startsWith('alumni_');
+            if (isAlumni) {
+                // Alumni records are short: show the role and period at the lab, then where they are now.
+                const role = { alumni_phd: 'Ph.D. Alumni', alumni_ms: 'M.S. Alumni', alumni_research_professors: 'Former Research Professor / Postdoc' }[member.category] || 'Alumni';
+                if (position) position.textContent = `${role}${member.period ? ` (${member.period})` : ''}`;
+                if (department) department.textContent = member.current_position ? `Current: ${member.current_position}` : '';
+                if (institution) institution.textContent = member.notes || '';
+            } else {
+                if (position) position.textContent = member.position || '';
+                if (department) department.textContent = member.department || member.program || '';
+                if (institution) institution.textContent = member.institution || 'UNIST';
+            }
             
             if (advisor && member.advisor) {
                 advisor.innerHTML = `<strong>Advisor:</strong> ${member.advisor}`;
@@ -377,11 +386,13 @@
                         '<span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded">Ongoing</span>' : 
                         '<span class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">Completed</span>';
                     
+                    const hasOverview = !!project.overview_figure;
                     return `
-                        <div class="border-l-4 ${statusColor} pl-4">
+                        <div class="border-l-4 ${statusColor} pl-4 ${hasOverview ? 'profile-project cursor-pointer' : ''}" ${hasOverview ? `data-overview-base="./public/images/projects/${project.id}" role="button" tabindex="0" aria-expanded="false"` : ''}>
                             <div class="flex justify-between items-start">
                                 <div class="flex-1">
-                                    <h4 class="font-semibold text-brand-navy">${project.title_en}</h4>
+                                    <h4 class="font-semibold text-brand-navy">${project.title_en}${hasOverview ? `
+                                        <span class="profile-project-hint ml-2 text-xs font-medium text-brand-accent whitespace-nowrap">Overview ▾</span>` : ''}</h4>
                                     <p class="text-gray-600">${project.funding_agency}</p>
                                     <div class="flex gap-3 mt-1">
                                         <span class="text-sm text-gray-500">${project.duration}</span>
@@ -396,9 +407,55 @@
                                     ` : ''}
                                 </div>
                             </div>
+                            ${hasOverview ? `
+                                <div class="profile-project-panel hidden mt-4">
+                                    <div class="flex justify-end gap-2 mb-3">
+                                        <button type="button" class="profile-project-lang px-3 py-1 text-xs font-medium bg-brand-accent text-white rounded-lg" data-lang="ko">한국어</button>
+                                        <button type="button" class="profile-project-lang px-3 py-1 text-xs font-medium bg-gray-200 text-gray-700 rounded-lg" data-lang="en">English</button>
+                                    </div>
+                                    <img class="profile-project-image w-full h-auto rounded-lg border border-gray-200" alt="${project.title_en} overview">
+                                </div>
+                            ` : ''}
                         </div>
                     `;
                 }).join('');
+
+                // Clicking a project opens the overview figure shown on the Projects page.
+                if (!content.dataset.overviewBound) {
+                    content.dataset.overviewBound = 'true';
+                    const toggle = (card) => {
+                        const panel = card.querySelector('.profile-project-panel');
+                        const image = card.querySelector('.profile-project-image');
+                        const isOpen = panel.classList.toggle('hidden') === false;
+                        if (isOpen && !image.getAttribute('src')) image.src = `${card.dataset.overviewBase}_ko.webp`;
+                        card.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                        card.querySelector('.profile-project-hint').textContent = isOpen ? 'Overview ▴' : 'Overview ▾';
+                    };
+                    content.addEventListener('click', (e) => {
+                        const card = e.target.closest('.profile-project');
+                        if (!card) return;
+                        const langBtn = e.target.closest('.profile-project-lang');
+                        if (langBtn) {
+                            card.querySelectorAll('.profile-project-lang').forEach(b => {
+                                const on = b === langBtn;
+                                b.classList.toggle('bg-brand-accent', on);
+                                b.classList.toggle('text-white', on);
+                                b.classList.toggle('bg-gray-200', !on);
+                                b.classList.toggle('text-gray-700', !on);
+                            });
+                            card.querySelector('.profile-project-image').src = `${card.dataset.overviewBase}_${langBtn.dataset.lang}.webp`;
+                            return;
+                        }
+                        if (e.target.closest('.profile-project-panel')) return;
+                        toggle(card);
+                    });
+                    content.addEventListener('keydown', (e) => {
+                        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('profile-project')) {
+                            e.preventDefault();
+                            toggle(e.target);
+                        }
+                    });
+                }
             } else {
                 section.classList.add('hidden');
             }

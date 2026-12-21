@@ -218,6 +218,8 @@ const MembersManager = {
         // Create and store the click handler
         this.clickHandler = (e) => {
             const memberCard = e.target.closest('.member-card');
+            // Alumni cards carry plain external links (LinkedIn etc.): let those through.
+            if (memberCard && memberCard.dataset.category === 'alumni' && e.target.closest('a[href]')) return;
             if (memberCard && memberCard.dataset.memberId) {
                 e.preventDefault();
                 const memberId = memberCard.dataset.memberId;
@@ -262,7 +264,8 @@ const MembersManager = {
     
     createAlumniList(alumni) {
         return alumni.map(person => `
-            <div class="bg-white rounded-lg p-6 border-l-4 border-brand-accent hover:shadow-md transition-shadow">
+            <div class="member-card cursor-pointer bg-white rounded-lg p-6 border-l-4 border-brand-accent hover:shadow-md transition-shadow"
+                 data-member-id="${person.id || ''}" data-category="alumni" title="View publications and projects">
                 <div class="flex justify-between items-start">
                     <div class="flex-1">
                         <div class="flex items-center gap-3">
@@ -300,7 +303,8 @@ const MembersManager = {
     
     createResearchProfessorsList(professors) {
         return professors.map(person => `
-            <div class="bg-white rounded-lg p-6 border-l-4 border-purple-500 hover:shadow-md transition-shadow">
+            <div class="member-card cursor-pointer bg-white rounded-lg p-6 border-l-4 border-purple-500 hover:shadow-md transition-shadow"
+                 data-member-id="${person.id || ''}" data-category="alumni" title="View publications and projects">
                 <div class="flex justify-between items-start">
                     <div class="flex-1">
                         <h5 class="font-semibold text-brand-navy">
