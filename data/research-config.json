@@ -22,7 +22,7 @@
             { "title": "Evaluating LLMs in Finance Requires Explicit Bias Consideration", "venue": "ICML Position Paper Track", "year": 2026, "link": "https://arxiv.org/abs/2602.14233" },
             { "title": "FinDER: Financial Dataset for Question Answering and Evaluating Retrieval-Augmented Generation", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770361" },
             { "title": "FinAgentBench: A Benchmark Dataset for Agentic Retrieval in Financial Question Answering", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770362" },
-            { "title": "MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing", "venue": "EMNLP Main Conference", "year": 2026 }
+            { "title": "MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing", "venue": "EMNLP Main Conference", "year": 2026, "link": "https://doi.org/10.18653/2026.emnlp-main.802" }
           ]
         },
         {

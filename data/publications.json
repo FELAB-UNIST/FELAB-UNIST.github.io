@@ -2172,6 +2172,124 @@
       }
     },
     {
+      "id": "non_ref_2026_ntcir_regcom",
+      "year": 2026,
+      "event_date": "2026-12-08",
+      "authors": "Chung-Chi Chen, Anaïs Lhuissier, Juyeon Kang, Dittaya Wanvarie, Min-Yuh Day, Yongjae Lee, Atsushi Keyaki, Yuriko Nakao, Tomoki Kera, Adriana Bora, Keane Ong, Hsin-Hsi Chen, Hiroya Takamura, Yohei Seki",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "Task overview, The 19th NTCIR Conference on Evaluation of Information Access Technologies (NTCIR-19)",
+      "title": "Overview of the NTCIR-19 RegCom Task: Multinational, Multilingual, Multi-Industry Regulatory Compliance Checking",
+      "keywords": [
+        "Finance",
+        "Compliance",
+        "Shared Task"
+      ],
+      "notes": "",
+      "link": "https://doi.org/10.20736/0002002564",
+      "type": "Non-Refereed Papers",
+      "github": null,
+      "citation": {
+        "apa": "Chen, C.-C., Lhuissier, A., Kang, J., Wanvarie, D., Day, M.-Y., Lee, Y., Keyaki, A., Nakao, Y., Kera, T., Bora, A., Ong, K., Chen, H.-H., Takamura, H., & Seki, Y. (2026). Overview of the NTCIR-19 RegCom Task: Multinational, Multilingual, Multi-Industry Regulatory Compliance Checking. In Proceedings of the 19th NTCIR Conference on Evaluation of Information Access Technologies. https://doi.org/10.20736/0002002564",
+        "bibtex": "@inproceedings{chen2026regcom,\n  title={Overview of the {NTCIR-19} {RegCom} Task: Multinational, Multilingual, Multi-Industry Regulatory Compliance Checking},\n  author={Chen, Chung-Chi and Lhuissier, Ana{\\\"i}s and Kang, Juyeon and Wanvarie, Dittaya and Day, Min-Yuh and Lee, Yongjae and Keyaki, Atsushi and Nakao, Yuriko and Kera, Tomoki and Bora, Adriana and Ong, Keane and Chen, Hsin-Hsi and Takamura, Hiroya and Seki, Yohei},\n  booktitle={Proceedings of the 19th NTCIR Conference on Evaluation of Information Access Technologies},\n  year={2026},\n  doi={10.20736/0002002564}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "non_ref_2026_xforecast",
+      "year": 2026,
+      "authors": "Jaehoon Lee, Jun Seo, Seunghan Lee, Tae Yoon Lim, Dongwan Kang, Hwanil Choi, Minjae Kim, Sungdong Yoo, Junhyeok Kang, Sangjun Han, Soonyoung Lee, Yongjae Lee, Wonbin Ahn*",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "arXiv preprint (KDD 2026 Finance Day Challenge overview)",
+      "title": "XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting",
+      "keywords": [
+        "Finance",
+        "Forecasting",
+        "LLMs"
+      ],
+      "notes": "",
+      "link": "https://arxiv.org/abs/2610.16131",
+      "type": "Non-Refereed Papers",
+      "github": null,
+      "citation": {
+        "apa": "Lee, J., Seo, J., Lee, S., Lim, T. Y., Kang, D., Choi, H., Kim, M., Yoo, S., Kang, J., Han, S., Lee, S., Lee, Y., & Ahn, W. (2026). XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting. arXiv preprint arXiv:2610.16131.",
+        "bibtex": "@article{lee2026xforecast,\n  title={XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting},\n  author={Lee, Jaehoon and Seo, Jun and Lee, Seunghan and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and Kim, Minjae and Yoo, Sungdong and Kang, Junhyeok and Han, Sangjun and Lee, Soonyoung and Lee, Yongjae and Ahn, Wonbin},\n  journal={arXiv preprint arXiv:2610.16131},\n  year={2026}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "non_ref_2025_cikm_finai_workshop",
+      "year": 2025,
+      "event_date": "2025-11-10",
+      "authors": "Yongjae Lee, Nazanin Mehrasa, Chanyeol Choi, Chung-Chi Chen, Dhagash Mehta, Stefan Zohren, Yoon Kim, Chulheum Lee, Yeonhee Lee, Eunsook Oh",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "Workshop summary, The 34th ACM International Conference on Information and Knowledge Management (CIKM 2025)",
+      "title": "Advances in Financial AI: Innovations, Risk, and Responsibility in the Era of LLMs",
+      "keywords": [
+        "Finance"
+      ],
+      "notes": "",
+      "link": "https://doi.org/10.1145/3746252.3761591",
+      "type": "Non-Refereed Papers",
+      "github": null,
+      "citation": {
+        "apa": "Lee, Y., Mehrasa, N., Choi, C., Chen, C.-C., Mehta, D., Zohren, S., Kim, Y., Lee, C., Lee, Y., & Oh, E. (2025). Advances in Financial AI: Innovations, Risk, and Responsibility in the Era of LLMs. In Proceedings of the 34th ACM International Conference on Information and Knowledge Management (pp. 6912-6915). https://doi.org/10.1145/3746252.3761591",
+        "bibtex": "@inproceedings{lee2025advances,\n  title={Advances in Financial AI: Innovations, Risk, and Responsibility in the Era of LLMs},\n  author={Lee, Yongjae and Mehrasa, Nazanin and Choi, Chanyeol and Chen, Chung-Chi and Mehta, Dhagash and Zohren, Stefan and Kim, Yoon and Lee, Chulheum and Lee, Yeonhee and Oh, Eunsook},\n  booktitle={Proceedings of the 34th ACM International Conference on Information and Knowledge Management},\n  pages={6912--6915},\n  year={2025},\n  doi={10.1145/3746252.3761591}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "non_ref_2025_sigir_irfin_tutorial",
+      "year": 2025,
+      "event_date": "2025-07-13",
+      "authors": "Chung-Chi Chen, Yongjae Lee, Alejandro Lopez-Lira, Chanyeol Choi, Richard McCreadie, Javier Sanz-Cruzado",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "Tutorial summary, The 48th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2025)",
+      "title": "Information Retrieval in Finance: Industry and Academic Perspectives on Innovation",
+      "keywords": [
+        "Finance"
+      ],
+      "notes": "",
+      "link": "https://doi.org/10.1145/3726302.3731685",
+      "type": "Non-Refereed Papers",
+      "github": null,
+      "citation": {
+        "apa": "Chen, C.-C., Lee, Y., Lopez-Lira, A., Choi, C., McCreadie, R., & Sanz-Cruzado, J. (2025). Information Retrieval in Finance: Industry and Academic Perspectives on Innovation. In Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval (pp. 4090-4093). https://doi.org/10.1145/3726302.3731685",
+        "bibtex": "@inproceedings{chen2025irfin,\n  title={Information Retrieval in Finance: Industry and Academic Perspectives on Innovation},\n  author={Chen, Chung-Chi and Lee, Yongjae and Lopez-Lira, Alejandro and Choi, Chanyeol and McCreadie, Richard and Sanz-Cruzado, Javier},\n  booktitle={Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval},\n  pages={4090--4093},\n  year={2025},\n  doi={10.1145/3726302.3731685}\n}",
+        "scholar_url": null
+      }
+    },
+    {
+      "id": "non_ref_2025_iclr_finai_workshop",
+      "year": 2025,
+      "event_date": "2025-04-28",
+      "authors": "Jiawei He, Yongjae Lee, Bo An, Yixuan Li, Alberto Pozanco",
+      "author_ids": [
+        "yongjae-lee"
+      ],
+      "venue": "ICLR 2025 Workshop Proposals",
+      "title": "Advances in Financial AI: Opportunities, Innovations, and Responsible AI",
+      "keywords": [
+        "Finance"
+      ],
+      "notes": "",
+      "link": "https://openreview.net/forum?id=aoD1sie2OW",
+      "type": "Non-Refereed Papers",
+      "github": null,
+      "citation": {
+        "apa": "He, J., Lee, Y., An, B., Li, Y., & Pozanco, A. (2025). Advances in Financial AI: Opportunities, Innovations, and Responsible AI. ICLR 2025 Workshop Proposals. https://openreview.net/forum?id=aoD1sie2OW",
+        "bibtex": "@misc{he2025advances,\n  title={Advances in Financial AI: Opportunities, Innovations, and Responsible AI},\n  author={He, Jiawei and Lee, Yongjae and An, Bo and Li, Yixuan and Pozanco, Alberto},\n  howpublished={ICLR 2025 Workshop Proposals},\n  year={2025},\n  url={https://openreview.net/forum?id=aoD1sie2OW}\n}",
+        "scholar_url": null
+      }
+    },
+    {
       "id": "non_ref_2015_anatomy",
       "year": 2015,
       "authors": "Geum Il Bae, Yongjae Lee, Jieun Kim, Woo Chang Kim, Min Jeong Kim, Jang Ho Kim",
@@ -2268,30 +2386,6 @@
       "event_date": "2026-12-06"
     },
 
-    {
-      "id": "pub_wp_xforecast",
-      "year": "working_paper",
-      "authors": "Jaehoon Lee, Jun Seo, Seunghan Lee, Tae Yoon Lim, Dongwan Kang, Hwanil Choi, Minjae Kim, Sungdong Yoo, Junhyeok Kang, Sangjun Han, Soonyoung Lee, Yongjae Lee, Wonbin Ahn*",
-      "author_ids": [
-        "yongjae-lee"
-      ],
-      "venue": "",
-      "title": "XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting",
-      "keywords": [
-        "Finance",
-        "Forecasting",
-        "LLMs"
-      ],
-      "notes": "",
-      "link": "https://arxiv.org/abs/2610.16131",
-      "type": "Working Papers",
-      "github": null,
-      "citation": {
-        "apa": "Lee, J., Seo, J., Lee, S., Lim, T. Y., Kang, D., Choi, H., Kim, M., Yoo, S., Kang, J., Han, S., Lee, S., Lee, Y., & Ahn, W. (2026). XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting. arXiv preprint arXiv:2610.16131.",
-        "bibtex": "@article{lee2026xforecast,\n  title={XForecast: The KDD 2026 Finance Day Challenge on News-Grounded Financial Forecasting},\n  author={Lee, Jaehoon and Seo, Jun and Lee, Seunghan and Lim, Tae Yoon and Kang, Dongwan and Choi, Hwanil and Kim, Minjae and Yoo, Sungdong and Kang, Junhyeok and Han, Sangjun and Lee, Soonyoung and Lee, Yongjae and Ahn, Wonbin},\n  journal={arXiv preprint arXiv:2610.16131},\n  year={2026}\n}",
-        "scholar_url": null
-      }
-    },
     {
       "id": "pub_wp_alternative_data",
       "year": "working_paper",
