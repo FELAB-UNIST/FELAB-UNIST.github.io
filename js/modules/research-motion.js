@@ -116,30 +116,30 @@ const ResearchMotion = (() => {
                     }
                 },
                 {
-                    caption: 'A fluent LLM summary can quietly drop the caveats that mattered, and flip the reader\u2019s decision.',
+                    caption: 'An LLM summary can get every fact right and still mislead: it lifts the numbers out of the report and leaves behind the context that gave them meaning.',
                     build(g) {
+                        const facts = ['Revenue +12%', 'Margins expand', 'Record cash flow'];
+                        const context = ['one-off contract', 'after asset sale', 'payments delayed'];
+                        const rowY = (i) => 76 + i * 44;
                         box(g, 20, 28, 150, 180);
                         text(g, 32, 48, 'annual report', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
-                        const r = rng(8);
-                        const risks = { 2: '! guidance cut', 5: '! covenant risk' };
-                        for (let i = 0; i < 7; i++) {
-                            const y = 68 + i * 20;
-                            if (risks[i]) text(g, 32, y + 4, risks[i], 'rm-text-acc rm-tiny');
-                            else { const w = 50 + r() * 40; ln(g, 32, y, 32 + w, y, 'rm-line rm-word'); ln(g, 40 + w, y, Math.min(158, 62 + w + r() * 30), y, 'rm-line rm-word'); }
-                        }
-                        const scan = box(g, 24, 0, 142, 18, 'rm-acc', 4);
+                        facts.forEach((fact, i) => {
+                            text(g, 32, rowY(i), fact, 'rm-text rm-tiny');
+                            text(g, 32, rowY(i) + 16, `\u21b3 ${context[i]}`, 'rm-text-acc rm-tiny');
+                        });
+                        const scan = box(g, 24, 0, 142, 36, 'rm-acc', 4);
                         ln(g, 170, 118, 208, 118, 'rm-dim');
                         ln(g, 272, 118, 310, 118, 'rm-dim');
                         const model = llm(g, 240, 118);
                         box(g, 310, 28, 150, 180);
                         text(g, 322, 48, '\u2726 summary', 'rm-text-acc rm-tiny');
-                        const lines = ['Revenue up 12%', 'Margins expand', 'Record cash flow'];
-                        const outs = lines.map((_, i) => text(g, 322, 74 + i * 22, '', 'rm-text rm-tiny rm-mono'));
-                        const ghosts = ['guidance cut', 'covenant risk'].map((name, i) => {
-                            const node = el('g', { opacity: 0 }, g), y = 150 + i * 22;
-                            text(node, 322, y + 4, name, 'rm-text rm-tiny').setAttribute('opacity', 0.45);
-                            ln(node, 320, y, 398, y, 'rm-line');
-                            text(node, 448, y + 4, 'dropped', 'rm-text-acc rm-tiny', 'end');
+                        const outs = facts.map((_, i) => text(g, 322, rowY(i), '', 'rm-text rm-tiny rm-mono'));
+                        const checks = facts.map((_, i) => text(g, 448, rowY(i), '\u2713', 'rm-text rm-tiny', 'end'));
+                        // The context line that should sit under each fact: shown as missing.
+                        const ghosts = context.map((name, i) => {
+                            const node = el('g', { opacity: 0 }, g), y = rowY(i) + 16;
+                            text(node, 322, y, `\u21b3 ${name}`, 'rm-text rm-tiny').setAttribute('opacity', 0.4);
+                            ln(node, 320, y - 4, 322 + 7 * (name.length + 2), y - 4, 'rm-acc');
                             return node;
                         });
                         const left = el('g', { opacity: 0 }, g), right = el('g', { opacity: 0 }, g);
@@ -147,14 +147,15 @@ const ResearchMotion = (() => {
                         text(left, 95, 254, 'HOLD', 'rm-text rm-strong', 'middle');
                         text(right, 385, 232, 'reads the summary', 'rm-text rm-tiny', 'middle');
                         text(right, 385, 254, 'BUY', 'rm-text-acc rm-strong', 'middle');
-                        const note = text(g, 240, 284, '2 of 2 risk caveats lost on the way', 'rm-text-acc rm-tiny', 'middle');
+                        const note = text(g, 240, 284, 'facts kept 3 of 3  \u00b7  context kept 0 of 3', 'rm-text-acc rm-tiny', 'middle');
                         return (p) => {
-                            const read = seg(p, 0.08, 0.34);
-                            scan.setAttribute('y', 59 + 120 * read);
+                            const read = seg(p, 0.06, 0.3);
+                            scan.setAttribute('y', 62 + 88 * read);
                             show(scan, read > 0 && read < 1 ? 0.9 : 0);
-                            model.think(p, p > 0.08 && p < 0.62);
-                            outs.forEach((out, i) => typed(out, lines[i], seg(p, 0.36 + i * 0.08, 0.43 + i * 0.08)));
-                            ghosts.forEach((ghost, i) => show(ghost, seg(p, 0.64 + i * 0.05, 0.68 + i * 0.05)));
+                            model.think(p, p > 0.06 && p < 0.56);
+                            outs.forEach((out, i) => typed(out, facts[i], seg(p, 0.32 + i * 0.08, 0.39 + i * 0.08)));
+                            checks.forEach((check, i) => show(check, seg(p, 0.4 + i * 0.08, 0.43 + i * 0.08)));
+                            ghosts.forEach((ghost, i) => show(ghost, seg(p, 0.6 + i * 0.05, 0.64 + i * 0.05)));
                             show(left, seg(p, 0.76, 0.8));
                             show(right, seg(p, 0.82, 0.86));
                             show(note, seg(p, 0.89, 0.93));
@@ -393,44 +394,6 @@ const ResearchMotion = (() => {
                                 show(panel.error, seg(p, 0.76, 0.8));
                             });
                             show(note, seg(p, 0.86, 0.9));
-                        };
-                    }
-                },
-                {
-                    caption: 'Decision-focused learning spends its accuracy where it changes the portfolio: around the line between held and not held.',
-                    build(g) {
-                        const heights = [150, 132, 112, 100, 84, 66, 48, 30];
-                        const panels = [
-                            { x0: 30, title: 'trained on forecast error', amp: heights.map(() => 13), good: false },
-                            { x0: 262, title: 'decision-focused', amp: [22, 22, 3, 3, 22, 22, 22, 22], good: true }
-                        ].map((panel) => {
-                            const X = (i) => panel.x0 + 16 + i * 23;
-                            text(g, panel.x0, 22, panel.title, panel.good ? 'rm-text-acc rm-strong' : 'rm-text rm-strong');
-                            ln(g, panel.x0, 232, panel.x0 + 192, 232, 'rm-dim');
-                            const cut = X(2) + 11.5;
-                            ln(g, cut, 54, cut, 248, 'rm-dim rm-dash');
-                            text(g, cut - 6, 262, 'held', 'rm-text rm-tiny', 'end');
-                            text(g, cut + 6, 262, 'not held', 'rm-text rm-tiny');
-                            const marks = heights.map((h, i) => {
-                                box(g, X(i) - 6, 232 - h, 12, h, 'rm-fill', 2).setAttribute('opacity', 0.16);
-                                ln(g, X(i), 232 - h - panel.amp[i], X(i), 232 - h + panel.amp[i], panel.good ? 'rm-acc' : 'rm-line').setAttribute('opacity', 0.5);
-                                return dot(g, X(i), 232 - h, 4.5, panel.good ? 'rm-fill-acc' : 'rm-fill');
-                            });
-                            return { ...panel, marks, status: text(g, panel.x0, 284, '', panel.good ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny') };
-                        });
-                        text(g, 240, 42, 'bars: true returns \u00b7 dots: forecasts', 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.7);
-                        return (p) => {
-                            const live = seg(p, 0.08, 0.2);
-                            panels.forEach((panel) => {
-                                const guess = heights.map((h, i) => h + panel.amp[i] * live * Math.sin(2 * Math.PI * (p * 3.5 + i * 0.37)));
-                                panel.marks.forEach((mark, i) => mark.setAttribute('cy', 232 - guess[i]));
-                                const swapped = guess[3] > guess[2];
-                                if (!panel.good) {
-                                    panel.marks[2].setAttribute('class', swapped ? 'rm-fill-alt' : 'rm-fill');
-                                    panel.marks[3].setAttribute('class', swapped ? 'rm-fill-alt' : 'rm-fill');
-                                }
-                                panel.status.textContent = panel.good ? 'errors far from the line: harmless  \u2713' : (swapped ? 'wrong stock held  \u00d7' : 'right stocks held, for now');
-                            });
                         };
                     }
                 },
@@ -786,17 +749,29 @@ const ResearchMotion = (() => {
                     }
                 },
                 {
-                    caption: 'On graphs, confidence should match accuracy: calibration pulls overconfident predictions back to the diagonal.',
+                    caption: 'On graphs, how far to trust a prediction depends on its neighbourhood: calibration has to read the neighbours\u2019 labels and features, not apply one correction to every node.',
                     build(g) {
                         const spots = [[50, 92], [112, 52], [182, 82], [232, 142], [172, 192], [112, 142], [46, 182], [102, 236]];
                         const pairs = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 1], [5, 6], [6, 7], [7, 4], [2, 5]];
-                        const links = pairs.map(([a, b]) => stroke(g, `M${spots[a][0]} ${spots[a][1]} L${spots[b][0]} ${spots[b][1]}`, 'rm-dim'));
-                        const confidence = [0.55, 0.8, 0.4, 0.7, 0.9, 0.6, 0.35, 0.75];
-                        const circumference = 2 * Math.PI * 12;
-                        const nodes = spots.map(([x, y]) => ({
-                            core: dot(g, x, y, 6),
-                            ring: el('circle', { cx: x, cy: y, r: 12, class: 'rm-acc rm-thick', transform: `rotate(-90 ${x} ${y})`, opacity: 0 }, g)
+                        // Two classes; node 1 sits among same-label neighbours, node 4 among mixed ones.
+                        const other = [3, 7];
+                        const focus = [
+                            { id: 1, global: 0.72, local: 0.92, tag: 'neighbours agree', tx: 132, ty: 40 },
+                            { id: 4, global: 0.72, local: 0.45, tag: 'neighbours mixed', tx: 150, ty: 224 }
+                        ];
+                        const links = pairs.map(([a, b]) => ({
+                            a, b,
+                            base: stroke(g, `M${spots[a][0]} ${spots[a][1]} L${spots[b][0]} ${spots[b][1]}`, 'rm-dim'),
+                            glow: ln(g, spots[a][0], spots[a][1], spots[b][0], spots[b][1], 'rm-acc')
                         }));
+                        const circumference = 2 * Math.PI * 12;
+                        const cores = spots.map(([x, y], i) => dot(g, x, y, 6, other.includes(i) ? 'rm-fill-alt' : 'rm-fill'));
+                        focus.forEach((f) => {
+                            const [x, y] = spots[f.id];
+                            f.ring = el('circle', { cx: x, cy: y, r: 12, class: 'rm-acc rm-thick', transform: `rotate(-90 ${x} ${y})`, opacity: 0 }, g);
+                            f.label = text(g, f.tx, f.ty, '', 'rm-text-acc rm-tiny');
+                        });
+                        const hint = text(g, 140, 276, 'reads neighbours\u2019 labels + features', 'rm-text rm-tiny', 'middle');
                         box(g, 290, 60, 160, 160, 'rm-dim', 0);
                         ln(g, 290, 220, 450, 60, 'rm-dim rm-dash');
                         text(g, 370, 238, 'confidence', 'rm-text rm-tiny', 'middle');
@@ -804,24 +779,33 @@ const ResearchMotion = (() => {
                         const curve = el('path', { class: 'rm-acc rm-thick' }, g);
                         const state = text(g, 370, 264, '', 'rm-text-acc rm-tiny', 'middle');
                         return (p) => {
-                            links.forEach((link, i) => draw(link, seg(p, 0.08 + i * 0.02, 0.2 + i * 0.02)));
-                            const settle = ease(seg(p, 0.58, 0.86));
-                            nodes.forEach((node, i) => {
-                                show(node.core, seg(p, 0.04 + i * 0.03, 0.1 + i * 0.03));
-                                const level = lerp(0.96, confidence[i], settle);
-                                node.ring.setAttribute('stroke-dasharray', `${(circumference * level).toFixed(1)} ${circumference}`);
-                                show(node.ring, seg(p, 0.36, 0.42));
+                            const one = ease(seg(p, 0.3, 0.44));     // one correction for every node
+                            const look = seg(p, 0.54, 0.64);         // look at each neighbourhood
+                            const local = ease(seg(p, 0.66, 0.84));  // neighbourhood-aware correction
+                            links.forEach((link, i) => {
+                                draw(link.base, seg(p, 0.06 + i * 0.012, 0.14 + i * 0.012));
+                                const near = focus.some((f) => link.a === f.id || link.b === f.id);
+                                show(link.glow, near ? look : 0);
                             });
-                            const gap = lerp(0.3, 0.02, settle);
+                            cores.forEach((core, i) => show(core, seg(p, 0.03 + i * 0.02, 0.08 + i * 0.02)));
+                            focus.forEach((f) => {
+                                const level = lerp(lerp(0.96, f.global, one), f.local, local);
+                                f.ring.setAttribute('stroke-dasharray', `${(circumference * level).toFixed(1)} ${circumference}`);
+                                show(f.ring, seg(p, 0.18, 0.24));
+                                f.label.textContent = local > 0.5 ? `${f.tag}: ${Math.round(level * 100)}%` : `${Math.round(level * 100)}%`;
+                                show(f.label, seg(p, 0.2, 0.26));
+                            });
+                            show(hint, look);
+                            const gap = lerp(lerp(0.3, 0.16, one), 0.02, local);
                             const points = [];
                             for (let i = 0; i <= 20; i++) {
                                 const c = i / 20;
                                 points.push([290 + c * 160, 220 - (c - gap * Math.sin(Math.PI * c)) * 160]);
                             }
                             curve.setAttribute('d', poly(points));
-                            show(curve, seg(p, 0.4, 0.48));
-                            state.textContent = settle > 0.9 ? 'calibrated' : 'overconfident';
-                            show(state, seg(p, 0.44, 0.5));
+                            show(curve, seg(p, 0.2, 0.28));
+                            state.textContent = local > 0.9 ? 'neighbourhood-aware: calibrated' : (one > 0.9 ? 'one correction for all: still off' : 'overconfident');
+                            show(state, seg(p, 0.22, 0.3));
                         };
                     }
                 }
@@ -1027,53 +1011,6 @@ const ResearchMotion = (() => {
                     }
                 },
                 {
-                    caption: 'Different goals and preferences in, a different diversified portfolio out.',
-                    build(g) {
-                        const who = text(g, 30, 50, 'Investor A', 'rm-text rm-strong');
-                        const sliders = ['risk tolerance', 'horizon', 'liquidity need'].map((label, i) => {
-                            const y = 96 + i * 56;
-                            text(g, 30, y - 13, label, 'rm-text rm-tiny');
-                            ln(g, 30, y, 180, y, 'rm-dim rm-thick');
-                            return { fill: ln(g, 30, y, 30, y, 'rm-line rm-thick'), knob: dot(g, 30, y, 7) };
-                        });
-                        const link = stroke(g, 'M190 152 L206 152', 'rm-dim'), link2 = stroke(g, 'M266 152 L282 152', 'rm-dim');
-                        el('circle', { cx: 236, cy: 152, r: 30, class: 'rm-line' }, g);
-                        text(g, 236, 156, 'optimize', 'rm-text rm-tiny', 'middle');
-                        ln(g, 286, 238, 456, 238, 'rm-dim');
-                        const names = ['Equity', 'Bonds', 'Real', 'Cash'];
-                        const bars = names.map((name, i) => {
-                            text(g, 309 + i * 42, 256, name, 'rm-text rm-tiny', 'middle');
-                            return { rect: box(g, 294 + i * 42, 238, 30, 0, i === 0 ? 'rm-fill-acc' : 'rm-fill', 3), value: text(g, 309 + i * 42, 0, '', 'rm-text rm-tiny', 'middle') };
-                        });
-                        const profiles = [[0.82, 0.75, 0.2], [0.25, 0.35, 0.8]];
-                        const weights = (s) => {
-                            const raw = [0.15 + s[0] * 0.9, 0.9 - s[0] * 0.6, 0.1 + s[1] * 0.5, 0.05 + s[2] * 0.5];
-                            const sum = raw.reduce((a, b) => a + b, 0);
-                            return raw.map((v) => v / sum);
-                        };
-                        return (p) => {
-                            const intro = ease(seg(p, 0.06, 0.3)), swap = ease(seg(p, 0.52, 0.76));
-                            const state = profiles[0].map((v, i) => lerp(lerp(0.5, v, intro), profiles[1][i], swap));
-                            sliders.forEach((slider, i) => {
-                                const x = 30 + 150 * state[i];
-                                slider.knob.setAttribute('cx', x);
-                                slider.fill.setAttribute('x2', x);
-                            });
-                            who.textContent = swap > 0.5 ? 'Investor B' : 'Investor A';
-                            draw(link, seg(p, 0.1, 0.18));
-                            draw(link2, seg(p, 0.16, 0.24));
-                            const grow = seg(p, 0.2, 0.34);
-                            weights(state).forEach((w, i) => {
-                                const h = w * 300 * grow;
-                                set(bars[i].rect, { y: 238 - h, height: h });
-                                set(bars[i].value, { y: 232 - h });
-                                bars[i].value.textContent = `${Math.round(w * 100)}%`;
-                                show(bars[i].value, grow);
-                            });
-                        };
-                    }
-                },
-                {
                     caption: 'Recommendations weigh what an investor likes against what their portfolio is missing.',
                     build(g) {
                         const holdings = [[128, 74], [152, 104], [118, 112]];
@@ -1118,6 +1055,53 @@ const ResearchMotion = (() => {
                             const level = lerp(0.28, 0.76, ease(seg(p, 0.7, 0.9))) * seg(p, 0.04, 0.12);
                             meter.setAttribute('x2', 30 + 420 * level);
                             percent.textContent = `${Math.round(level * 100)}%`;
+                        };
+                    }
+                },
+                {
+                    caption: 'Different goals and preferences in, a different diversified portfolio out.',
+                    build(g) {
+                        const who = text(g, 30, 50, 'Investor A', 'rm-text rm-strong');
+                        const sliders = ['risk tolerance', 'horizon', 'liquidity need'].map((label, i) => {
+                            const y = 96 + i * 56;
+                            text(g, 30, y - 13, label, 'rm-text rm-tiny');
+                            ln(g, 30, y, 180, y, 'rm-dim rm-thick');
+                            return { fill: ln(g, 30, y, 30, y, 'rm-line rm-thick'), knob: dot(g, 30, y, 7) };
+                        });
+                        const link = stroke(g, 'M190 152 L206 152', 'rm-dim'), link2 = stroke(g, 'M266 152 L282 152', 'rm-dim');
+                        el('circle', { cx: 236, cy: 152, r: 30, class: 'rm-line' }, g);
+                        text(g, 236, 156, 'optimize', 'rm-text rm-tiny', 'middle');
+                        ln(g, 286, 238, 456, 238, 'rm-dim');
+                        const names = ['Equity', 'Bonds', 'Real', 'Cash'];
+                        const bars = names.map((name, i) => {
+                            text(g, 309 + i * 42, 256, name, 'rm-text rm-tiny', 'middle');
+                            return { rect: box(g, 294 + i * 42, 238, 30, 0, i === 0 ? 'rm-fill-acc' : 'rm-fill', 3), value: text(g, 309 + i * 42, 0, '', 'rm-text rm-tiny', 'middle') };
+                        });
+                        const profiles = [[0.82, 0.75, 0.2], [0.25, 0.35, 0.8]];
+                        const weights = (s) => {
+                            const raw = [0.15 + s[0] * 0.9, 0.9 - s[0] * 0.6, 0.1 + s[1] * 0.5, 0.05 + s[2] * 0.5];
+                            const sum = raw.reduce((a, b) => a + b, 0);
+                            return raw.map((v) => v / sum);
+                        };
+                        return (p) => {
+                            const intro = ease(seg(p, 0.06, 0.3)), swap = ease(seg(p, 0.52, 0.76));
+                            const state = profiles[0].map((v, i) => lerp(lerp(0.5, v, intro), profiles[1][i], swap));
+                            sliders.forEach((slider, i) => {
+                                const x = 30 + 150 * state[i];
+                                slider.knob.setAttribute('cx', x);
+                                slider.fill.setAttribute('x2', x);
+                            });
+                            who.textContent = swap > 0.5 ? 'Investor B' : 'Investor A';
+                            draw(link, seg(p, 0.1, 0.18));
+                            draw(link2, seg(p, 0.16, 0.24));
+                            const grow = seg(p, 0.2, 0.34);
+                            weights(state).forEach((w, i) => {
+                                const h = w * 300 * grow;
+                                set(bars[i].rect, { y: 238 - h, height: h });
+                                set(bars[i].value, { y: 232 - h });
+                                bars[i].value.textContent = `${Math.round(w * 100)}%`;
+                                show(bars[i].value, grow);
+                            });
                         };
                     }
                 }
