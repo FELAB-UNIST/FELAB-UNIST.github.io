@@ -405,6 +405,7 @@ const PublicationsManager = {
     createPublicationHTML(pub) {
         const authorsHtml = this.formatAuthors(pub.authors);
         const keywordsHtml = this.formatKeywords(pub.keywords);
+        const notesParts = this.splitNotes(pub.notes);
         const awardHtml = this.formatAward(pub.notes);
         const oralHtml = this.formatOral(pub.notes);
         
@@ -448,28 +449,38 @@ const PublicationsManager = {
         
         // Right side badges (award and oral)
         const rightBadgesHtml = (awardHtml || oralHtml) ? `
-            <div class="flex-shrink-0 flex flex-col gap-2">
+            <div class="flex-shrink-0 hidden sm:flex flex-col gap-2">
                 ${awardHtml}
                 ${oralHtml}
             </div>
         ` : '';
         
+        // On phones the badges sit next to the type label, above the title.
+        const mobileBadgesHtml = (awardHtml || oralHtml) ? `
+            <span class="contents sm:hidden">${awardHtml}${oralHtml}</span>` : '';
+
         return `
             <div class="publication-item p-4 rounded-lg hover:bg-gray-50 transition-colors" data-pub-id="${pub.id}">
                 <div class="flex items-start gap-4">
-                    <div class="flex-1">
+                    <div class="flex-1 min-w-0 w-full">
                         ${subtypeHtml ? `
-                        <div class="flex items-center gap-2 mb-2 flex-wrap">
-                            ${subtypeHtml}
-                            <p class="font-semibold text-brand-navy text-lg pub-title flex-1">${pub.title}</p>
+                        <div class="flex flex-col items-start gap-2 mb-2 sm:flex-row sm:items-center">
+                            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                                ${subtypeHtml}
+                                ${mobileBadgesHtml}
+                            </div>
+                            <p class="font-semibold text-brand-navy text-lg pub-title sm:flex-1">${pub.title}</p>
                         </div>` : `
+                        ${mobileBadgesHtml ? `<div class="flex flex-wrap items-center gap-2 mb-2 sm:hidden">${mobileBadgesHtml}</div>` : ''}
                         <p class="font-semibold text-brand-navy text-lg pub-title mb-2">${pub.title}</p>`}
                         <p class="text-sm mt-1 pub-authors">${authorsHtml}</p>
                         <p class="text-sm text-gray-500 italic mt-1 pub-venue">${pub.venue || ''}</p>
                         ${pub.keywords && pub.keywords.length > 0 ? 
                             `<div class="mt-3 flex flex-wrap gap-2">${keywordsHtml}</div>` : ''}
-                        ${pub.notes ? 
-                            `<p class="text-sm text-gray-600 mt-2">${pub.notes}</p>` : ''}
+                        ${notesParts.info ? 
+                            `<p class="text-sm text-gray-600 mt-2">${notesParts.info}</p>` : ''}
+                        ${notesParts.awards.map(a => 
+                            `<p class="text-sm font-medium text-amber-700 mt-1">🏆 ${a}</p>`).join('')}
                         <div class="mt-3 flex items-center space-x-3 text-sm">
                             ${linkHtml}
                             ${githubHtml}
@@ -527,7 +538,23 @@ const PublicationsManager = {
         ).join(' ');
     },
     
-    formatAward(notes) {
+    splitNotes(notes) {
+        // Split on commas outside parentheses; award parts go on their own line.
+        const parts = [];
+        let depth = 0, cur = '';
+        for (const ch of (notes || '')) {
+            if (ch === '(') depth++;
+            if (ch === ')') depth = Math.max(0, depth - 1);
+            if (ch === ',' && depth === 0) { parts.push(cur.trim()); cur = ''; } else cur += ch;
+        }
+        if (cur.trim()) parts.push(cur.trim());
+        return {
+            info: parts.filter(p => !/award/i.test(p)).join(', '),
+            awards: parts.filter(p => /award/i.test(p))
+        };
+    },
+
+        formatAward(notes) {
         if (notes && notes.toLowerCase().includes('award')) {
             return `
                 <div class="flex-shrink-0">

@@ -134,8 +134,8 @@ const ProjectsManager = {
 
         return `
             <div class="project-item bg-white rounded-xl shadow-sm hover:shadow-lg transition-all p-6 border-l-4 ${statusClass}">
-                <div class="flex justify-between items-start gap-4 mb-4">
-                    <div class="flex-1">
+                <div class="flex flex-col-reverse sm:flex-row justify-between items-start gap-3 sm:gap-4 mb-4">
+                    <div class="flex-1 min-w-0 w-full">
                         <div class="flex items-center gap-3 mb-2">
                             ${statusBadge}
                             <span class="text-sm text-gray-500">${project.duration}</span>
@@ -195,7 +195,7 @@ const ProjectsManager = {
                     <svg class="overview-chevron w-4 h-4 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
-                    <span class="overview-toggle-label">Overview 펼치기</span>
+                    <span class="overview-toggle-label">Overview</span>
                 </button>
                 <div class="overview-panel hidden mt-4">
                     <div class="flex justify-end gap-2 mb-3">
@@ -229,7 +229,6 @@ const ProjectsManager = {
                 }
                 toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
                 toggle.querySelector('.overview-chevron').classList.toggle('rotate-180', isOpen);
-                toggle.querySelector('.overview-toggle-label').textContent = isOpen ? 'Overview 접기' : 'Overview 펼치기';
                 return;
             }
 

@@ -999,6 +999,7 @@
         
         createPublicationCard(pub, memberId) {
             const typeBadge = pub.subtype ? this.getSubtypeBadge(pub.subtype) : this.getTypeBadge(pub.type);
+            const notesParts = this.splitNotes(pub.notes);
             const oralBadge = this.getOralBadge(pub.notes);
             const awardBadge = this.getAwardBadge(pub.notes);
             
@@ -1026,7 +1027,8 @@
                                     }
                                 </div>
                                 ${pub.venue ? `<div class="text-gray-600 italic">${pub.venue}</div>` : ''}
-                                ${pub.notes ? `<div class="text-gray-500 text-xs mt-1">${pub.notes}</div>` : ''}
+                                ${notesParts.info ? `<div class="text-gray-500 text-xs mt-1">${notesParts.info}</div>` : ''}
+                                ${notesParts.awards.map(a => `<div class="text-amber-700 text-xs font-medium mt-1">🏆 ${a}</div>`).join('')}
                                 ${pub.keywords ? `
                                     <div class="flex flex-wrap gap-2 mt-2">
                                         ${pub.keywords.map(keyword => 
@@ -1085,6 +1087,22 @@
             return `<span class="inline-block text-xs font-medium px-2 py-0.5 rounded-full ${color}">${displayName}</span>`;
         },
         
+        splitNotes(notes) {
+            // Split on commas outside parentheses; award parts go on their own line.
+            const parts = [];
+            let depth = 0, cur = '';
+            for (const ch of (notes || '')) {
+                if (ch === '(') depth++;
+                if (ch === ')') depth = Math.max(0, depth - 1);
+                if (ch === ',' && depth === 0) { parts.push(cur.trim()); cur = ''; } else cur += ch;
+            }
+            if (cur.trim()) parts.push(cur.trim());
+            return {
+                info: parts.filter(p => !/award/i.test(p)).join(', '),
+                awards: parts.filter(p => /award/i.test(p))
+            };
+        },
+
         getAwardBadge(notes) {
             if (notes && notes.toLowerCase().includes('award')) {
                 return `
