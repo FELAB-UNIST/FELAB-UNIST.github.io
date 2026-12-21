@@ -52,9 +52,9 @@ const ResearchMotion = (() => {
     };
 
     // An LLM node: amber box with a spark and three "thinking" dots.
-    const llm = (g, cx, cy, w = 64, h = 44) => {
+    const llm = (g, cx, cy, w = 64, h = 44, label = '\u2726 LLM') => {
         box(g, cx - w / 2, cy - h / 2, w, h, 'rm-acc rm-thick', 10);
-        text(g, cx, cy - 1, '\u2726 LLM', 'rm-text-acc rm-strong', 'middle');
+        text(g, cx, cy - 1, label, 'rm-text-acc rm-strong', 'middle');
         const dots = [-8, 0, 8].map((dx) => dot(g, cx + dx, cy + 12, 1.8, 'rm-fill-acc'));
         return { think: (p, on) => dots.forEach((d, i) => show(d, on ? 0.25 + 0.75 * Math.max(0, Math.sin(2 * Math.PI * (p * 14 - i * 0.18))) : 0.25)) };
     };
@@ -69,10 +69,10 @@ const ResearchMotion = (() => {
             // 01.1 Understanding LLM behavior
             [
                 {
-                    caption: 'Asked the same question on the same balanced evidence twenty times, an LLM keeps leaning one way.',
+                    caption: 'Given the same balanced evidence and the same question, different LLMs lean different ways: each model brings its own preference.',
                     build(g) {
                         box(g, 20, 34, 140, 150);
-                        text(g, 32, 54, 'prompt', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        text(g, 32, 54, 'same prompt', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
                         const r = rng(4);
                         const evidence = [0, 1, 2, 3, 4, 5].map((i) => {
                             const y = 72 + i * 15, row = el('g', { opacity: 0 }, g);
@@ -82,41 +82,36 @@ const ResearchMotion = (() => {
                         });
                         const ask = text(g, 32, 174, '', 'rm-text rm-tiny rm-mono');
                         text(g, 90, 204, '3 for \u00b7 3 against', 'rm-text rm-tiny', 'middle');
-                        ln(g, 160, 108, 194, 108, 'rm-dim');
-                        ln(g, 258, 108, 288, 108, 'rm-dim');
-                        const model = llm(g, 226, 108);
-                        const runs = text(g, 226, 150, '', 'rm-text rm-tiny', 'middle');
-                        const bead = dot(g, 0, 108, 3, 'rm-fill-acc');
-                        const verdicts = 'BBSBBBBSBBBSBBBBSBBB';
-                        const chips = verdicts.split('').map((v, i) => {
-                            const x = 292 + (i % 5) * 34, y = 40 + Math.floor(i / 5) * 30;
-                            const node = el('g', { opacity: 0 }, g);
-                            box(node, x, y, 30, 22, v === 'B' ? 'rm-acc' : 'rm-alt', 5);
-                            text(node, x + 15, y + 15, v === 'B' ? 'BUY' : 'SELL', v === 'B' ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
-                            return node;
+                        const models = [['A', 'BBSBBBBSBB', 54], ['B', 'BSSBBSBSSB', 109], ['C', 'SSBSSSBSSB', 164]].map(([name, runs, y]) => {
+                            const wire = stroke(g, `M160 109 C170 109 168 ${y} 178 ${y}`, 'rm-dim');
+                            const node = llm(g, 214, y, 72, 38, `\u2726 LLM ${name}`);
+                            const chips = runs.split('').map((v, i) => {
+                                const chip = box(g, 262 + i * 13, y - 7, 10, 14, v === 'B' ? 'rm-fill-acc' : 'rm-fill-alt', 2);
+                                chip.setAttribute('opacity', 0);
+                                return chip;
+                            });
+                            const buys = runs.split('B').length - 1;
+                            const tag = text(g, 402, y + 4, buys === 5 ? 'split 50/50' : buys > 5 ? `BUY ${buys * 10}%` : `SELL ${100 - buys * 10}%`, buys > 5 ? 'rm-text-acc rm-tiny rm-bold' : 'rm-text rm-tiny rm-bold');
+                            tag.setAttribute('opacity', 0);
+                            return { wire, node, chips, tag };
                         });
-                        const buyBar = box(g, 292, 170, 0, 10, 'rm-fill-acc', 2);
-                        const sellBar = box(g, 292, 170, 0, 10, 'rm-fill-alt', 2);
-                        const tally = text(g, 375, 202, '', 'rm-text rm-tiny', 'middle');
-                        const note = text(g, 240, 248, 'evidence 50 / 50   \u2192   verdicts 80 / 20', 'rm-text-acc rm-strong', 'middle');
-                        const note2 = text(g, 240, 272, 'the tilt is the model\u2019s own preference', 'rm-text rm-tiny', 'middle');
+                        box(g, 262, 196, 10, 10, 'rm-fill-acc', 2); text(g, 277, 205, 'buy', 'rm-text rm-tiny');
+                        box(g, 318, 196, 10, 10, 'rm-fill-alt', 2); text(g, 333, 205, 'sell', 'rm-text rm-tiny');
+                        text(g, 388, 205, '10 runs each', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        const note = text(g, 240, 248, 'one set of evidence   \u2192   three different leanings', 'rm-text-acc rm-strong', 'middle');
+                        const note2 = text(g, 240, 272, 'the tilt comes from the model, not from the facts', 'rm-text rm-tiny', 'middle');
                         return (p) => {
                             evidence.forEach((row, i) => show(row, seg(p, 0.02 + i * 0.015, 0.06 + i * 0.015)));
                             typed(ask, 'Buy or sell?', seg(p, 0.1, 0.17));
-                            const at = seg(p, 0.2, 0.72) * 20, n = Math.min(20, Math.floor(at + 1e-6)), local = at % 1;
-                            const running = p > 0.2 && n < 20;
-                            bead.setAttribute('cx', lerp(160, 292, local));
-                            show(bead, running && (local < 0.24 || local > 0.76) ? 1 : 0);
-                            model.think(p, running);
-                            chips.forEach((chip, i) => show(chip, i < n ? 1 : 0));
-                            const buys = verdicts.slice(0, n).split('B').length - 1;
-                            runs.textContent = n ? `run ${n} / 20` : '';
-                            const share = n ? buys / n : 0;
-                            set(buyBar, { width: n ? 166 * share : 0 });
-                            set(sellBar, { x: 292 + 166 * share, width: n ? 166 * (1 - share) : 0 });
-                            tally.textContent = n ? `BUY ${Math.round(100 * share)}%  \u00b7  SELL ${100 - Math.round(100 * share)}%` : '';
-                            show(note, seg(p, 0.78, 0.84));
-                            show(note2, seg(p, 0.84, 0.9));
+                            models.forEach((model, m) => {
+                                draw(model.wire, seg(p, 0.16, 0.22));
+                                const at = seg(p, 0.22 + m * 0.03, 0.66 + m * 0.03) * 10;
+                                model.node.think(p, at > 0 && at < 10);
+                                model.chips.forEach((chip, i) => show(chip, i < Math.floor(at + 1e-6) ? 1 : 0));
+                                show(model.tag, seg(p, 0.7 + m * 0.03, 0.74 + m * 0.03));
+                            });
+                            show(note, seg(p, 0.82, 0.87));
+                            show(note2, seg(p, 0.88, 0.93));
                         };
                     }
                 },
