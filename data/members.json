@@ -1285,23 +1285,20 @@
           "google_scholar": "https://scholar.google.com/citations?user=kcZfloQAAAAJ&hl=ko",
           "linkedin": "https://www.linkedin.com/in/kangmin-kim-40410a279/"
         }
-      }
-    ],
-    
-    "ms_students": [
+      },
       {
         "id": "hoyoung-lee",
         "name": "Hoyoung Lee",
         "name_kr": "이호영",
-        "position": "M.S. Student",
-        "program": "M.S. Student in Industrial Engineering",
+        "position": "Ph.D.-M.S. Combined",
+        "program": "Ph.D.-M.S. Combined program in Industrial Engineering",
         "image": "./public/images/members/hylee.jpg",
         "email": "hoyounglee@unist.ac.kr",
         "advisor": "Yongjae Lee",
         "start_date": "2025-01",
         
         "bio_short": "Working on Large Language Models and AI applications in finance",
-        "bio_full": "M.S. Student in Industrial Engineering at UNIST. Research focuses on Large Language Models, Financial NLP, and Trustworthy AI applications in finance.",
+        "bio_full": "Ph.D.-M.S. Combined student in Industrial Engineering at UNIST. Research focuses on Large Language Models, Financial NLP, and Trustworthy AI applications in finance.",
         
         "research_interests": [
           "Large Language Models",
@@ -1312,7 +1309,7 @@
         
         "education": [
           {
-            "degree": "M.S.",
+            "degree": "Ph.D.-M.S. Combined",
             "field": "Industrial Engineering",
             "institution": "UNIST",
             "period": "2025 - Present",
@@ -1364,7 +1361,9 @@
           "linkedin": "https://www.linkedin.com/in/like-zero",
           "google_scholar": "https://scholar.google.com/citations?user=12kx1B4AAAAJ&hl=ko&oi=sra"
         }
-      },
+      }
+    ],
+    "ms_students": [
       
       {
         "id": "sangjin-jin",
