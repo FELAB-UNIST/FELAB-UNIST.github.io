@@ -65,8 +65,12 @@
             </div>
         </div>
 
+        <!-- Section navigation (sticky sidebar on large screens) + list -->
+        <div class="mt-4 lg:flex lg:items-start lg:gap-8">
+        <nav id="publications-section-nav" aria-label="Publication sections"
+             class="hidden lg:block sticky z-20 lg:w-48 lg:flex-shrink-0"></nav>
         <!-- Publications List -->
-        <div id="publication-list" class="mt-4">
+        <div id="publication-list" class="lg:flex-1 lg:min-w-0">
             <!-- Publications will be dynamically inserted here by JavaScript -->
             <div class="text-center py-8">
                 <div class="inline-flex items-center">
@@ -77,6 +81,7 @@
                     Loading publications...
                 </div>
             </div>
+        </div>
         </div>
     </div>
 </section>

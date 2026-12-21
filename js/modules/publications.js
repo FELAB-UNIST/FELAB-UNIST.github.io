@@ -15,6 +15,7 @@ const PublicationsManager = {
         
         await this.loadData();
         this.render();
+        this.renderSectionNav();
         this.initSearch();
         this.initCiteModal();
         this.updateDetailedStats();
@@ -124,6 +125,110 @@ const PublicationsManager = {
         container.innerHTML = html;
     },
     
+    // Section navigation (same look as the profile page sidebar): categories,
+    // with the years of the category being read listed under it. Shown on
+    // large screens only; the stat cards cover category jumps on small ones.
+    renderSectionNav() {
+        const nav = document.getElementById('publications-section-nav');
+        if (!nav) return;
+        if (this.navScrollHandler) {
+            window.removeEventListener('scroll', this.navScrollHandler);
+            window.removeEventListener('resize', this.navScrollHandler);
+            this.navScrollHandler = null;
+        }
+
+        const shortLabels = {
+            'section-book': 'Book in Progress',
+            'section-conference-journal': 'Conference & Journal',
+            'section-workshop': 'Workshop & Bridge',
+            'section-non-refereed': 'Non-Refereed',
+            'section-working': 'Working Papers'
+        };
+        const targets = [];
+        document.querySelectorAll('#publication-list .publication-type-section').forEach((section, group) => {
+            const heading = section.querySelector('h2');
+            if (!heading) return;
+            targets.push({ el: section, label: shortLabels[section.id] || heading.textContent.trim(), sub: false, group });
+            const years = section.querySelectorAll('.publication-year-section');
+            if (years.length < 2) return;
+            years.forEach(yearSection => {
+                const h3 = yearSection.querySelector('h3');
+                if (h3) targets.push({ el: yearSection, label: h3.textContent.trim(), sub: true, group });
+            });
+        });
+        if (targets.length < 2) {
+            nav.innerHTML = '';
+            return;
+        }
+
+        nav.innerHTML = `
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">On this page</p>
+            <ul class="flex flex-col border-l border-gray-200">
+                ${targets.map((target, index) => `
+                    <li data-nav-group="${target.group}" ${target.sub ? 'data-nav-sub hidden' : ''}>
+                        <button type="button" data-nav-index="${index}"
+                            class="profile-nav-item text-left w-full -ml-px border-l-2 border-transparent text-gray-600
+                                   ${target.sub ? 'py-1 pl-7 text-xs' : 'py-1.5 pl-4 text-sm'} hover:text-brand-navy transition-colors">
+                            ${target.label}
+                        </button>
+                    </li>
+                `).join('')}
+            </ul>
+        `;
+
+        const header = document.getElementById('main-header');
+        const stickyTop = () => (header ? header.offsetHeight : 0) + 24;
+        const buttons = [...nav.querySelectorAll('button[data-nav-index]')];
+        const items = buttons.map(button => button.parentElement);
+        const visible = (target) => target.el.offsetParent !== null;
+
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const target = targets[Number(button.dataset.navIndex)].el;
+            const top = target.getBoundingClientRect().top + window.scrollY - stickyTop();
+            window.scrollTo({ top, behavior: 'smooth' });
+        }));
+
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            if (!nav.isConnected) {
+                window.removeEventListener('scroll', this.navScrollHandler);
+                window.removeEventListener('resize', this.navScrollHandler);
+                return;
+            }
+            nav.style.top = `${stickyTop()}px`;
+            const line = stickyTop() + 8;
+            let index = -1;
+            targets.forEach((target, i) => {
+                if (!visible(target)) return;
+                if (index === -1 || target.el.getBoundingClientRect().top <= line) index = i;
+            });
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                for (let i = targets.length - 1; i >= 0; i -= 1) {
+                    if (visible(targets[i])) { index = i; break; }
+                }
+            }
+            const activeGroup = index >= 0 ? targets[index].group : -1;
+            targets.forEach((target, i) => {
+                // Years are listed only under the category being read; anything
+                // the search has filtered out is dropped from the list.
+                items[i].hidden = !visible(target) || (target.sub && target.group !== activeGroup);
+                const isActive = i === index || (!target.sub && target.group === activeGroup);
+                buttons[i].classList.toggle('is-active', isActive);
+            });
+        };
+        this.navScrollHandler = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+        this.updateSectionNav = update;
+        window.addEventListener('scroll', this.navScrollHandler, { passive: true });
+        window.addEventListener('resize', this.navScrollHandler);
+        update();
+    },
+
     renderTypeSection(type, publications) {
         // ID용 slug 생성
         const sectionId = type === 'Non-Refereed Papers' ? 'section-non-refereed' : 
@@ -614,6 +719,7 @@ const PublicationsManager = {
             typeSections.forEach(section => section.style.display = 'block');
             yearSections.forEach(section => section.style.display = 'block');
             this.toggleNoResultsMessage(false);
+            if (this.updateSectionNav) this.updateSectionNav();
             return;
         }
         
@@ -652,6 +758,7 @@ const PublicationsManager = {
         });
         
         this.toggleNoResultsMessage(!hasVisibleItems);
+        if (this.updateSectionNav) this.updateSectionNav();
     },
     
     highlightText(item, query) {

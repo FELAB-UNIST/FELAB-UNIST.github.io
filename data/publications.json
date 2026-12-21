@@ -2437,33 +2437,6 @@
       }
     },
     {
-      "id": "pub_wp_ai_on_a_dial",
-      "year": "working_paper",
-      "authors": "Sahong Park, Suhwan Park, Hoyoung Lee, Gakyung Kwon, Wonbin Ahn, Jaewon Choi, Alejandro Lopez-Lira, Yoon Kim, Chanyeol Choi, Hyeongwoo Kong*, Yongjae Lee*",
-      "author_ids": [
-        "suhwan-park",
-        "hoyoung-lee",
-        "hyeongwoo-kong",
-        "yongjae-lee"
-      ],
-      "venue": "",
-      "title": "Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron",
-      "keywords": [
-        "Finance",
-        "LLMs",
-        "Investment Bias"
-      ],
-      "notes": "submitted",
-      "link": "https://arxiv.org/abs/2608.22852",
-      "type": "Working Papers",
-      "github": null,
-      "citation": {
-        "apa": "Park, S., Park, S., Lee, H., Kwon, G., Ahn, W., Choi, J., Lopez-Lira, A., Kim, Y., Choi, C., Kong, H., & Lee, Y. (2026). Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron. arXiv preprint arXiv:2608.22852.",
-        "bibtex": "@article{park2026your,\n  title={Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron},\n  author={Park, Sahong and Park, Suhwan and Lee, Hoyoung and Kwon, Gakyung and Ahn, Wonbin and Choi, Jaewon and Lopez-Lira, Alejandro and Kim, Yoon and Choi, Chanyeol and Kong, Hyeongwoo and Lee, Yongjae},\n  journal={arXiv preprint arXiv:2608.22852},\n  year={2026}\n}",
-        "scholar_url": null
-      }
-    },
-    {
       "id": "pub_wp_cross_sectional_retrieval",
       "year": "working_paper",
       "authors": "Hyeongmin Lee*, Chanyeol Choi, Jihoon Kwon, Yoon Kim, Alejandro Lopez-Lira, Wonbin Ahn, Yongjae Lee",
