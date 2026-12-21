@@ -314,6 +314,55 @@ const ResearchMotion = (() => {
             // 02.1 Decision-focused learning
             [
                 {
+                    caption: 'A smaller forecast error does not mean a better decision: the model with lower MSE picks the wrong asset.',
+                    build(g) {
+                        text(g, 240, 18, '\u25cb true return   \u25cf predicted', 'rm-text rm-tiny', 'middle');
+                        const truth = [0.75, 0.62, 0.4, 0.25];
+                        const Y = (v) => 222 - v * 170;
+                        const models = [
+                            { x0: 30, name: 'Model A', pred: [0.6, 0.68, 0.42, 0.24], mse: 0.007, pick: 1, good: false, start: 0.18 },
+                            { x0: 262, name: 'Model B', pred: [0.95, 0.82, 0.6, 0.45], mse: 0.04, pick: 0, good: true, start: 0.32 }
+                        ].map((m) => {
+                            const X = (i) => m.x0 + 34 + i * 42;
+                            text(g, m.x0, 44, m.name, 'rm-text rm-strong');
+                            ln(g, m.x0, 226, m.x0 + 188, 226, 'rm-dim');
+                            const cls = m.good ? 'rm-fill-acc' : 'rm-fill';
+                            const items = truth.map((t, i) => {
+                                text(g, X(i), 242, `${i + 1}`, 'rm-text rm-tiny', 'middle');
+                                return {
+                                    real: el('circle', { cx: X(i), cy: Y(t), r: 5.5, class: 'rm-line', opacity: 0 }, g),
+                                    gap: ln(g, X(i), Y(t), X(i), Y(t), m.good ? 'rm-acc' : 'rm-line'),
+                                    guess: dot(g, X(i), Y(t), 5, cls)
+                                };
+                            });
+                            const best = text(g, X(0) - 12, Y(truth[0]) + 4, 'best', 'rm-text rm-tiny', 'end');
+                            return {
+                                ...m, items, best,
+                                frame: box(g, X(m.pick) - 17, 52, 34, 196, m.good ? 'rm-acc rm-thick' : 'rm-line rm-thick', 6),
+                                error: text(g, m.x0, 268, '', 'rm-text rm-tiny'),
+                                verdict: text(g, m.x0, 286, m.good ? 'picks asset 1  \u2713 right' : 'picks asset 2  \u00d7 wrong', m.good ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny')
+                            };
+                        });
+                        return (p) => {
+                            models.forEach((m) => {
+                                const drop = ease(seg(p, m.start, m.start + 0.14));
+                                m.items.forEach((item, i) => {
+                                    show(item.real, seg(p, 0.03 + i * 0.02, 0.09 + i * 0.02));
+                                    const y = lerp(Y(truth[i]), Y(m.pred[i]), drop);
+                                    item.guess.setAttribute('cy', y);
+                                    item.gap.setAttribute('y2', y);
+                                    show(item.guess, seg(p, m.start - 0.02, m.start));
+                                });
+                                show(m.best, seg(p, 0.1, 0.16));
+                                m.error.textContent = `MSE ${(m.mse * ease(seg(p, 0.48, 0.6))).toFixed(3)}  (${m.good ? 'larger' : 'smaller'})`;
+                                show(m.error, seg(p, 0.46, 0.5));
+                                show(m.frame, seg(p, 0.64, 0.7));
+                                show(m.verdict, seg(p, 0.74, 0.82));
+                            });
+                        };
+                    }
+                },
+                {
                     caption: 'Only the part of a prediction error that lies along the feasible set moves the optimal portfolio.',
                     build(g) {
                         const d = [0.857, -0.514], n = [0.514, 0.857], m = [230, 135];
@@ -728,34 +777,55 @@ const ResearchMotion = (() => {
             // 04.1 Individual investor and household analysis
             [
                 {
-                    caption: 'Households are not an average: distinct financial profiles emerge from the data.',
+                    caption: 'Households differ in assets, debt, income, and spending; grouping similar balance sheets reveals distinct profiles.',
                     build(g) {
-                        const r = rng(17);
-                        const centers = [[105, 95], [245, 200], [380, 95]];
-                        const classes = ['rm-fill', 'rm-fill-acc', 'rm-fill-alt'];
-                        const gauss = () => (r() + r() + r() - 1.5) / 1.5;
+                        const r = rng(29);
+                        const kinds = [[0.9, 0.2, 0.5, 0.4], [0.25, 0.9, 0.45, 0.55], [0.45, 0.4, 0.95, 0.9]];
+                        const labels = ['asset-rich, low debt', 'debt-heavy', 'high income, high spending'];
+                        const classes = ['rm-fill', 'rm-fill-acc', 'rm-fill-alt', 'rm-fill'];
                         const homes = [];
-                        for (let i = 0; i < 48; i++) {
-                            const k = i % 3;
-                            homes.push({ k, from: [240 + gauss() * 110, 140 + gauss() * 62], to: [centers[k][0] + gauss() * 95, centers[k][1] + gauss() * 66], node: dot(g, 0, 0, 4) });
+                        for (let i = 0; i < 12; i++) {
+                            const k = i % 3, slot = Math.floor(i / 3);
+                            const node = el('g', { opacity: 0 }, g);
+                            ln(node, -3, 0, 37, 0, 'rm-dim');
+                            const values = kinds[k].map((v) => clamp(v + (r() - 0.5) * 0.24));
+                            const bars = values.map((v, b) => {
+                                const bar = box(node, b * 9, 0, 7, 0, classes[b], 1);
+                                if (b === 3) bar.setAttribute('opacity', 0.45);
+                                return bar;
+                            });
+                            homes.push({
+                                node, bars, values,
+                                from: [44 + (i % 4) * 110 + (Math.floor(i / 4) % 2) * 18, 68 + Math.floor(i / 4) * 58],
+                                to: [42 + k * 150 + (slot % 2) * 52, 96 + Math.floor(slot / 2) * 62]
+                            });
                         }
-                        const mean = el('g', {}, g);
-                        el('path', { d: 'M231 140 h18 M240 131 v18', class: 'rm-acc rm-thick' }, mean);
-                        text(mean, 240, 122, 'average household', 'rm-text-acc rm-tiny', 'middle');
-                        const hulls = centers.map(([x, y], k) => {
+                        const hulls = labels.map((label, k) => {
                             const hull = el('g', { opacity: 0 }, g);
-                            el('ellipse', { cx: x, cy: y, rx: 72, ry: 52, class: 'rm-dim rm-dash' }, hull);
-                            text(hull, x, y + 70, `profile ${'ABC'[k]}`, k === 1 ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
+                            box(hull, 30 + k * 150, 46, 120, 124, 'rm-dim rm-dash', 8);
+                            text(hull, 90 + k * 150, 190, label, k === 1 ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
                             return hull;
                         });
+                        const legend = el('g', {}, g);
+                        ['assets', 'debt', 'income', 'spending'].forEach((name, b) => {
+                            const swatch = box(legend, 58 + b * 100, 262, 9, 9, classes[b], 1);
+                            if (b === 3) swatch.setAttribute('opacity', 0.45);
+                            text(legend, 72 + b * 100, 271, name, 'rm-text rm-tiny');
+                        });
+                        const count = text(g, 240, 228, '12 households, 12 different balance sheets', 'rm-text rm-tiny', 'middle');
                         return (p) => {
-                            const split = ease(seg(p, 0.36, 0.7));
+                            const move = ease(seg(p, 0.46, 0.76));
                             homes.forEach((home, i) => {
-                                show(home.node, seg(p, 0.03 + (i % 16) * 0.012, 0.1 + (i % 16) * 0.012) * 0.9);
-                                set(home.node, { cx: lerp(home.from[0], home.to[0], split), cy: lerp(home.from[1], home.to[1], split), class: split > 0.5 ? classes[home.k] : 'rm-fill' });
+                                show(home.node, seg(p, 0.03 + i * 0.015, 0.08 + i * 0.015));
+                                home.node.setAttribute('transform', `translate(${lerp(home.from[0], home.to[0], move)} ${lerp(home.from[1], home.to[1], move)})`);
+                                const grow = ease(seg(p, 0.08 + i * 0.015, 0.26 + i * 0.015));
+                                home.bars.forEach((bar, b) => {
+                                    const h = 40 * home.values[b] * grow;
+                                    set(bar, { y: -h, height: h });
+                                });
                             });
-                            show(mean, seg(p, 0.14, 0.22) * (1 - seg(p, 0.4, 0.55)));
-                            hulls.forEach((hull, k) => show(hull, seg(p, 0.7 + k * 0.04, 0.78 + k * 0.04)));
+                            show(count, seg(p, 0.3, 0.36) * (1 - seg(p, 0.44, 0.5)));
+                            hulls.forEach((hull, k) => show(hull, seg(p, 0.76 + k * 0.04, 0.84 + k * 0.04)));
                         };
                     }
                 },
@@ -793,6 +863,47 @@ const ResearchMotion = (() => {
             ],
             // 04.2 Personalized investment decision making
             [
+                {
+                    caption: 'Preferences alone can wreck a portfolio, and theory alone gets ignored: personalization has to sit in between.',
+                    build(g) {
+                        const spec = [
+                            { x: 24, title: 'preferences only', mix: [1, 0.16, 0.08, 0.04, 0.04], perf: 0.22, follow: 0.92, verdict: 'portfolio suffers', start: 0.04, best: false },
+                            { x: 334, title: 'theory only', mix: [0.44, 0.4, 0.42, 0.38, 0.4], perf: 0.92, follow: 0.2, verdict: 'advice ignored', start: 0.3, best: false },
+                            { x: 179, title: 'personalized', mix: [0.72, 0.46, 0.36, 0.3, 0.26], perf: 0.82, follow: 0.84, verdict: 'sound and followed', start: 0.58, best: true }
+                        ];
+                        const columns = spec.map((c) => {
+                            const col = el('g', { opacity: 0 }, g);
+                            const accent = c.best;
+                            if (accent) box(col, c.x - 8, 20, 138, 262, 'rm-acc', 8);
+                            text(col, c.x + 61, 42, c.title, accent ? 'rm-text-acc rm-strong' : 'rm-text rm-strong', 'middle');
+                            ln(col, c.x + 8, 122, c.x + 114, 122, 'rm-dim');
+                            const bars = c.mix.map((_, i) => box(col, c.x + 14 + i * 20, 122, 14, 0, i === 0 ? 'rm-fill-alt' : 'rm-fill', 2));
+                            const meters = ['performance', 'investor follows'].map((label, k) => {
+                                const y = 162 + k * 44;
+                                text(col, c.x, y - 9, label, 'rm-text rm-tiny');
+                                ln(col, c.x, y, c.x + 122, y, 'rm-dim rm-heavy');
+                                const value = k ? c.follow : c.perf;
+                                return { value, fill: ln(col, c.x, y, c.x, y, value < 0.4 ? 'rm-line rm-heavy' : 'rm-acc rm-heavy') };
+                            });
+                            const verdict = text(col, c.x + 61, 256, c.verdict, accent ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
+                            return { ...c, col, bars, meters, verdict };
+                        });
+                        return (p) => {
+                            columns.forEach((c) => {
+                                show(c.col, seg(p, c.start, c.start + 0.05));
+                                const grow = ease(seg(p, c.start + 0.03, c.start + 0.14));
+                                c.bars.forEach((bar, i) => {
+                                    const h = 62 * c.mix[i] * grow;
+                                    set(bar, { y: 122 - h, height: h });
+                                });
+                                c.meters.forEach((meter, k) => {
+                                    meter.fill.setAttribute('x2', c.x + 122 * meter.value * ease(seg(p, c.start + 0.1 + k * 0.04, c.start + 0.2 + k * 0.04)));
+                                });
+                                show(c.verdict, seg(p, c.start + 0.2, c.start + 0.25));
+                            });
+                        };
+                    }
+                },
                 {
                     caption: 'Different goals and preferences in, a different diversified portfolio out.',
                     build(g) {
