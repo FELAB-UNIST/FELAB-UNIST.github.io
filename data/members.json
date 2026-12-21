@@ -215,8 +215,16 @@
             },
             {
               "role": "Subcommittee Member (분과위원)",
-              "organization": "Presidential Committee of National AI Strategy (국가인공지능전략위원회)",
-              "period": "Oct 2025 - Present",
+              "organization": "Public AX Subcommittee (공공AX분과)",
+              "group": "Presidential Committee of National AI Strategy (국가인공지능전략위원회)",
+              "period": "2026 - Present",
+              "url": ""
+            },
+            {
+              "role": "Subcommittee Member (분과위원)",
+              "organization": "Education Task Force (교육 TF)",
+              "group": "Presidential Committee of National AI Strategy (국가인공지능전략위원회)",
+              "period": "Oct 2025 - 2026",
               "url": ""
             },
             {
@@ -241,13 +249,15 @@
             },
             {
               "role": "Member (위원)",
-              "organization": "AX Advisory Group, Korea Housing & Urban Guarantee Corporation (주택도시보증공사 AX자문단)",
+              "organization": "AX Advisory Group (AX자문단)",
+              "group": "Korea Housing & Urban Guarantee Corporation (주택도시보증공사)",
               "period": "Mar 2026 - Present",
               "url": ""
             },
             {
               "role": "Member (위원)",
-              "organization": "Wiseman Club, Korea Housing Finance Corporation (한국주택금융공사 와이즈맨 클럽)",
+              "organization": "Wiseman Club (와이즈맨 클럽)",
+              "group": "Korea Housing Finance Corporation (한국주택금융공사)",
               "period": "Dec 2024 - Present",
               "url": ""
             },
@@ -346,14 +356,18 @@
           },
           {
             "role": "Instructor",
-            "course": "IE412 Advanced Investment Science",
-            "semester": "Spring 2019, Spring 2021",
-            "institution": "UNIST"
-          },
-          {
-            "role": "Instructor",
-            "course": "IE412 AI for Finance",
-            "semester": "Spring 2022, Spring 2023, Spring 2024, Spring 2026",
+            "course": "IE412",
+            "titles": [
+              {
+                "title": "AI for Finance",
+                "semester": "Spring 2022, Spring 2023, Spring 2024, Spring 2026"
+              },
+              {
+                "title": "Advanced Investment Science",
+                "note": "former title",
+                "semester": "Spring 2019, Spring 2021"
+              }
+            ],
             "institution": "UNIST"
           },
           {

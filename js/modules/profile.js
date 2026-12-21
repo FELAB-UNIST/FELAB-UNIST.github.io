@@ -517,7 +517,18 @@
                 // Professor profile: one row per course, semesters on the right.
                 section.classList.remove('hidden');
                 content.className = 'space-y-2';
-                content.innerHTML = teachingData.map(teaching => `
+                content.innerHTML = teachingData.map(teaching => teaching.titles ? `
+                    <div class="border-l-4 border-teal-500 pl-4 py-1.5 rounded-r-md hover:bg-teal-50/50 transition-colors text-sm">
+                        ${teaching.titles.map((t, i) => `
+                            <div class="flex items-baseline justify-between gap-4 ${i > 0 ? 'mt-1' : ''}">
+                                <span class="min-w-0 ${i === 0 ? 'font-medium text-brand-navy' : 'text-gray-600'}">
+                                    ${i === 0 ? `${teaching.course} ` : `<span class="invisible font-medium" aria-hidden="true">${teaching.course} </span>`}${t.title}${t.note ? ` <span class="text-xs text-gray-400">(${t.note})</span>` : ''}
+                                </span>
+                                <span class="text-xs text-gray-500 text-right">${t.semester}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : `
                     <div class="flex items-baseline justify-between gap-4 border-l-4 border-teal-500 pl-4 py-1.5 rounded-r-md hover:bg-teal-50/50 transition-colors text-sm">
                         <span class="min-w-0 font-medium text-brand-navy">${teaching.course}</span>
                         <span class="text-xs text-gray-500 text-right">${teaching.semester}</span>
