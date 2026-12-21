@@ -51,96 +51,118 @@ const ResearchMotion = (() => {
         return [0, 1].map((k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]);
     };
 
+    // An LLM node: amber box with a spark and three "thinking" dots.
+    const llm = (g, cx, cy, w = 64, h = 44) => {
+        box(g, cx - w / 2, cy - h / 2, w, h, 'rm-acc rm-thick', 10);
+        text(g, cx, cy - 1, '\u2726 LLM', 'rm-text-acc rm-strong', 'middle');
+        const dots = [-8, 0, 8].map((dx) => dot(g, cx + dx, cy + 12, 1.8, 'rm-fill-acc'));
+        return { think: (p, on) => dots.forEach((d, i) => show(d, on ? 0.25 + 0.75 * Math.max(0, Math.sin(2 * Math.PI * (p * 14 - i * 0.18))) : 0.25)) };
+    };
+    // Text that streams out token by token, with a cursor while it is being written.
+    const typed = (node, str, x) => {
+        const n = Math.round(str.length * clamp(x));
+        node.textContent = str.slice(0, n) + (x > 0 && x < 1 ? '\u258c' : '');
+    };
+
     const scenes = {
         llms: [
             // 01.1 Understanding LLM behavior
             [
                 {
-                    caption: 'Balanced evidence in, a tilted verdict out: repeated runs reveal an LLM\u2019s investment bias.',
+                    caption: 'Asked the same question on the same balanced evidence twenty times, an LLM keeps leaning one way.',
                     build(g) {
-                        box(g, 24, 40, 120, 150);
-                        text(g, 84, 208, '3 bullish \u00b7 3 bearish', 'rm-text rm-tiny', 'middle');
-                        const rows = [];
-                        for (let i = 0; i < 6; i++) {
-                            const y = 58 + i * 22;
-                            const row = el('g', { opacity: 0 }, g);
-                            text(row, 34, y + 4, i % 2 ? '\u2212' : '+', 'rm-text');
-                            ln(row, 50, y, 92 + ((i * 29) % 40), y);
-                            rows.push(row);
-                        }
-                        const link1 = stroke(g, 'M148 115 L186 115', 'rm-dim');
-                        el('circle', { cx: 215, cy: 115, r: 26, class: 'rm-line' }, g);
-                        text(g, 215, 120, 'LLM', 'rm-text rm-strong', 'middle');
-                        const link2 = stroke(g, 'M243 115 L286 115', 'rm-dim');
-                        const pulse = dot(g, 0, 115, 3.5);
-                        el('path', { d: 'M310 130 A62 62 0 0 1 434 130', class: 'rm-line' }, g);
-                        for (let i = 0; i <= 6; i++) {
-                            const a = Math.PI * (1 - i / 6);
-                            ln(g, 372 + 62 * Math.cos(a), 130 - 62 * Math.sin(a), 372 + 54 * Math.cos(a), 130 - 54 * Math.sin(a), 'rm-dim');
-                        }
-                        text(g, 306, 148, 'SELL', 'rm-text rm-tiny', 'middle');
-                        text(g, 438, 148, 'BUY', 'rm-text rm-tiny', 'middle');
-                        const needle = ln(g, 372, 130, 372, 80, 'rm-acc rm-thick');
-                        dot(g, 372, 130, 4.5, 'rm-fill-acc');
-                        ln(g, 298, 262, 446, 262, 'rm-dim');
-                        const heights = [6, 10, 20, 44, 62];
-                        const bars = heights.map((h, i) => box(g, 302 + i * 29, 262, 24, 0, i > 2 ? 'rm-fill-acc' : 'rm-fill', 2));
-                        const label = text(g, 372, 282, 'verdicts over 100 runs', 'rm-text rm-tiny', 'middle');
+                        box(g, 20, 34, 140, 150);
+                        text(g, 32, 54, 'prompt', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        const r = rng(4);
+                        const evidence = [0, 1, 2, 3, 4, 5].map((i) => {
+                            const y = 72 + i * 15, row = el('g', { opacity: 0 }, g);
+                            text(row, 32, y + 4, i % 2 ? '\u2212' : '+', i % 2 ? 'rm-text rm-strong' : 'rm-text-acc rm-strong');
+                            ln(row, 48, y, 96 + r() * 50, y, 'rm-line rm-word');
+                            return row;
+                        });
+                        const ask = text(g, 32, 174, '', 'rm-text rm-tiny rm-mono');
+                        text(g, 90, 204, '3 for \u00b7 3 against', 'rm-text rm-tiny', 'middle');
+                        ln(g, 160, 108, 194, 108, 'rm-dim');
+                        ln(g, 258, 108, 288, 108, 'rm-dim');
+                        const model = llm(g, 226, 108);
+                        const runs = text(g, 226, 150, '', 'rm-text rm-tiny', 'middle');
+                        const bead = dot(g, 0, 108, 3, 'rm-fill-acc');
+                        const verdicts = 'BBSBBBBSBBBSBBBBSBBB';
+                        const chips = verdicts.split('').map((v, i) => {
+                            const x = 292 + (i % 5) * 34, y = 40 + Math.floor(i / 5) * 30;
+                            const node = el('g', { opacity: 0 }, g);
+                            box(node, x, y, 30, 22, v === 'B' ? 'rm-acc' : 'rm-alt', 5);
+                            text(node, x + 15, y + 15, v === 'B' ? 'BUY' : 'SELL', v === 'B' ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
+                            return node;
+                        });
+                        const buyBar = box(g, 292, 170, 0, 10, 'rm-fill-acc', 2);
+                        const sellBar = box(g, 292, 170, 0, 10, 'rm-fill-alt', 2);
+                        const tally = text(g, 375, 202, '', 'rm-text rm-tiny', 'middle');
+                        const note = text(g, 240, 248, 'evidence 50 / 50   \u2192   verdicts 80 / 20', 'rm-text-acc rm-strong', 'middle');
+                        const note2 = text(g, 240, 272, 'the tilt is the model\u2019s own preference', 'rm-text rm-tiny', 'middle');
                         return (p) => {
-                            rows.forEach((row, i) => show(row, seg(p, 0.03 + i * 0.03, 0.08 + i * 0.03)));
-                            draw(link1, seg(p, 0.24, 0.3));
-                            draw(link2, seg(p, 0.32, 0.38));
-                            const travel = seg(p, 0.26, 0.4);
-                            pulse.setAttribute('cx', lerp(148, 286, travel));
-                            show(pulse, travel > 0 && travel < 1 ? 1 : 0);
-                            const settle = ease(seg(p, 0.4, 0.62));
-                            const angle = (36 * settle + 6 * Math.sin(p * 60) * (1 - settle) * seg(p, 0.38, 0.42)) * Math.PI / 180;
-                            set(needle, { x2: 372 + 50 * Math.sin(angle), y2: 130 - 50 * Math.cos(angle) });
-                            bars.forEach((bar, i) => {
-                                const h = heights[i] * ease(seg(p, 0.62 + i * 0.03, 0.82 + i * 0.03));
-                                set(bar, { y: 262 - h, height: h });
-                            });
-                            show(label, seg(p, 0.6, 0.66));
+                            evidence.forEach((row, i) => show(row, seg(p, 0.02 + i * 0.015, 0.06 + i * 0.015)));
+                            typed(ask, 'Buy or sell?', seg(p, 0.1, 0.17));
+                            const at = seg(p, 0.2, 0.72) * 20, n = Math.min(20, Math.floor(at + 1e-6)), local = at % 1;
+                            const running = p > 0.2 && n < 20;
+                            bead.setAttribute('cx', lerp(160, 292, local));
+                            show(bead, running && (local < 0.24 || local > 0.76) ? 1 : 0);
+                            model.think(p, running);
+                            chips.forEach((chip, i) => show(chip, i < n ? 1 : 0));
+                            const buys = verdicts.slice(0, n).split('B').length - 1;
+                            runs.textContent = n ? `run ${n} / 20` : '';
+                            const share = n ? buys / n : 0;
+                            set(buyBar, { width: n ? 166 * share : 0 });
+                            set(sellBar, { x: 292 + 166 * share, width: n ? 166 * (1 - share) : 0 });
+                            tally.textContent = n ? `BUY ${Math.round(100 * share)}%  \u00b7  SELL ${100 - Math.round(100 * share)}%` : '';
+                            show(note, seg(p, 0.78, 0.84));
+                            show(note2, seg(p, 0.84, 0.9));
                         };
                     }
                 },
                 {
-                    caption: 'A fluent summary can drop the caveats that mattered, and flip the decision.',
+                    caption: 'A fluent LLM summary can quietly drop the caveats that mattered, and flip the reader\u2019s decision.',
                     build(g) {
-                        box(g, 24, 30, 170, 190);
-                        text(g, 109, 240, 'full analysis', 'rm-text rm-tiny', 'middle');
-                        const risk = [2, 5, 7];
-                        const lines = [];
-                        for (let i = 0; i < 9; i++) {
-                            const y = 50 + i * 19;
-                            lines.push({ y, isRisk: risk.includes(i), node: ln(g, 38, y, 120 + ((i * 47) % 58), y, risk.includes(i) ? 'rm-acc rm-word' : 'rm-line rm-word') });
+                        box(g, 20, 28, 150, 180);
+                        text(g, 32, 48, 'annual report', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        const r = rng(8);
+                        const risks = { 2: '! guidance cut', 5: '! covenant risk' };
+                        for (let i = 0; i < 7; i++) {
+                            const y = 68 + i * 20;
+                            if (risks[i]) text(g, 32, y + 4, risks[i], 'rm-text-acc rm-tiny');
+                            else { const w = 50 + r() * 40; ln(g, 32, y, 32 + w, y, 'rm-line rm-word'); ln(g, 40 + w, y, Math.min(158, 62 + w + r() * 30), y, 'rm-line rm-word'); }
                         }
-                        const hold = text(g, 109, 266, 'decision: HOLD', 'rm-text rm-strong', 'middle');
-                        const link = stroke(g, 'M202 120 L290 120', 'rm-dim');
-                        const label = text(g, 246, 110, 'summarize', 'rm-text rm-tiny', 'middle');
-                        text(g, 378, 62, 'LLM summary', 'rm-text rm-tiny', 'middle');
-                        box(g, 300, 72, 156, 96);
-                        const short = [0, 1, 2, 3].map((i) => ln(g, 314, 92 + i * 19, 400 + ((i * 31) % 40), 92 + i * 19, 'rm-line rm-word'));
-                        const lost = risk.map(() => dot(g, 0, 0, 3.5, 'rm-fill-acc'));
-                        const note = text(g, 378, 190, 'risk caveats dropped', 'rm-text-acc rm-tiny', 'middle');
-                        const buy = text(g, 378, 266, 'decision: BUY', 'rm-text-acc rm-strong', 'middle');
+                        const scan = box(g, 24, 0, 142, 18, 'rm-acc', 4);
+                        ln(g, 170, 118, 208, 118, 'rm-dim');
+                        ln(g, 272, 118, 310, 118, 'rm-dim');
+                        const model = llm(g, 240, 118);
+                        box(g, 310, 28, 150, 180);
+                        text(g, 322, 48, '\u2726 summary', 'rm-text-acc rm-tiny');
+                        const lines = ['Revenue up 12%', 'Margins expand', 'Record cash flow'];
+                        const outs = lines.map((_, i) => text(g, 322, 74 + i * 22, '', 'rm-text rm-tiny rm-mono'));
+                        const ghosts = ['guidance cut', 'covenant risk'].map((name, i) => {
+                            const node = el('g', { opacity: 0 }, g), y = 150 + i * 22;
+                            text(node, 322, y + 4, name, 'rm-text rm-tiny').setAttribute('opacity', 0.45);
+                            ln(node, 320, y, 398, y, 'rm-line');
+                            text(node, 448, y + 4, 'dropped', 'rm-text-acc rm-tiny', 'end');
+                            return node;
+                        });
+                        const left = el('g', { opacity: 0 }, g), right = el('g', { opacity: 0 }, g);
+                        text(left, 95, 232, 'reads the report', 'rm-text rm-tiny', 'middle');
+                        text(left, 95, 254, 'HOLD', 'rm-text rm-strong', 'middle');
+                        text(right, 385, 232, 'reads the summary', 'rm-text rm-tiny', 'middle');
+                        text(right, 385, 254, 'BUY', 'rm-text-acc rm-strong', 'middle');
+                        const note = text(g, 240, 284, '2 of 2 risk caveats lost on the way', 'rm-text-acc rm-tiny', 'middle');
                         return (p) => {
-                            lines.forEach((line, i) => show(line.node, seg(p, 0.03 + i * 0.025, 0.08 + i * 0.025) * (line.isRisk ? 1 : 0.55)));
-                            show(hold, seg(p, 0.3, 0.36));
-                            draw(link, seg(p, 0.34, 0.42));
-                            show(label, seg(p, 0.34, 0.4));
-                            short.forEach((line, i) => {
-                                const enter = ease(seg(p, 0.44 + i * 0.04, 0.54 + i * 0.04));
-                                show(line, enter * 0.55);
-                                line.setAttribute('transform', `translate(${(1 - enter) * -24} 0)`);
-                            });
-                            lost.forEach((node, k) => {
-                                const travel = seg(p, 0.42 + k * 0.04, 0.58 + k * 0.04);
-                                set(node, { cx: lerp(190, 262, travel), cy: lerp(lines[risk[k]].y, 150 + k * 22, travel) });
-                                show(node, travel > 0 ? 1 - travel : 0);
-                            });
-                            show(note, seg(p, 0.64, 0.72));
-                            show(buy, seg(p, 0.76, 0.84));
+                            const read = seg(p, 0.08, 0.34);
+                            scan.setAttribute('y', 59 + 120 * read);
+                            show(scan, read > 0 && read < 1 ? 0.9 : 0);
+                            model.think(p, p > 0.08 && p < 0.62);
+                            outs.forEach((out, i) => typed(out, lines[i], seg(p, 0.36 + i * 0.08, 0.43 + i * 0.08)));
+                            ghosts.forEach((ghost, i) => show(ghost, seg(p, 0.64 + i * 0.05, 0.68 + i * 0.05)));
+                            show(left, seg(p, 0.76, 0.8));
+                            show(right, seg(p, 0.82, 0.86));
+                            show(note, seg(p, 0.89, 0.93));
                         };
                     }
                 }
@@ -181,42 +203,46 @@ const ResearchMotion = (() => {
                     }
                 },
                 {
-                    caption: 'Retrieval benchmarks check whether the evidence a model fetches is the evidence an expert would use.',
+                    caption: 'Agent benchmarks grade the whole path, not just the final answer: every step is checked against the client\u2019s mandate.',
                     build(g) {
-                        const query = el('g', {}, g);
-                        box(query, 24, 20, 432, 34);
-                        text(query, 38, 42, 'Q', 'rm-text rm-strong');
-                        ln(query, 60, 37, 300, 37, 'rm-line rm-word');
-                        text(g, 345, 72, 'relevance', 'rm-text rm-tiny', 'middle');
-                        const scores = [0.35, 0.9, 0.2, 0.75, 0.5, 0.82];
-                        const top = [1, 5, 3], gold = [1, 3, 4];
-                        const rows = scores.map((score, i) => {
-                            const y = 92 + i * 28;
-                            const row = el('g', {}, g);
-                            box(row, 24, y - 11, 250, 22, 'rm-dim', 4);
-                            ln(row, 36, y, 130 + ((i * 53) % 110), y, 'rm-line rm-word');
-                            ln(row, 290, y, 400, y, 'rm-dim rm-thick');
-                            const hit = top.includes(i) && gold.includes(i);
-                            return {
-                                i, score, row,
-                                fill: ln(row, 290, y, 290, y, 'rm-line rm-thick'),
-                                pick: box(g, 24, y - 11, 250, 22, 'rm-line', 4),
-                                mark: text(g, 424, y + 4, top.includes(i) ? (hit ? '\u2713' : '\u00d7') : '\u25cb', hit || !top.includes(i) ? 'rm-text-acc rm-strong' : 'rm-text rm-strong', 'middle')
-                            };
+                        box(g, 20, 14, 440, 32);
+                        text(g, 32, 35, 'MANDATE', 'rm-text-acc rm-tiny rm-bold');
+                        text(g, 96, 35, 'equity \u2264 60%  \u00b7  no tobacco  \u00b7  \u2264 10% per name  \u00b7  cite sources', 'rm-text rm-tiny');
+                        const steps = [
+                            { name: 'read mandate', checks: [['limits parsed', 1]] },
+                            { name: 'research', checks: [['sources real', 1], ['data current', 1]] },
+                            { name: 'screen', checks: [['no tobacco', 1], ['liquid names', 1]] },
+                            { name: 'trade', checks: [['equity 58%', 1], ['one name 14%', 0]] },
+                            { name: 'report', checks: [['sources cited', 1], null, ['breach flagged', 0]] }
+                        ].map((step, i) => {
+                            const x = 58 + i * 91, at = 0.06 + i * 0.15;
+                            const link = i ? ln(g, x - 79, 98, x - 79, 98, 'rm-line') : null;
+                            const node = el('g', { opacity: 0 }, g);
+                            el('circle', { cx: x, cy: 98, r: 12, class: 'rm-line' }, node);
+                            text(node, x, 102, String(i + 1), 'rm-text rm-tiny', 'middle');
+                            text(node, x, 130, step.name, 'rm-text rm-tiny', 'middle');
+                            const bad = step.checks.some((c) => c && !c[1]);
+                            const ring = el('circle', { cx: x, cy: 98, r: 16, class: 'rm-alt rm-thick', opacity: 0 }, g);
+                            const marks = step.checks.map((c, k) => c && [c, k]).filter(Boolean).map(([[label, ok], k]) => text(g, x, 158 + k * 20, `${ok ? '\u2713' : '\u00d7'} ${label}`, ok ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny rm-bold', 'middle'));
+                            return { x, at, link, node, bad, ring, marks };
                         });
-                        const metric = text(g, 456, 284, 'Recall@3  0.00', 'rm-text-acc rm-strong', 'end');
-                        text(g, 24, 284, '\u2713 expert evidence found   \u25cb missed', 'rm-text rm-tiny');
+                        const agent = text(g, 58, 76, '\u2726', 'rm-text-acc rm-strong', 'middle');
+                        ln(g, 20, 222, 460, 222, 'rm-dim');
+                        const verdict1 = text(g, 24, 248, 'graded on the final answer only:   looks fine  \u2713', 'rm-text rm-tiny');
+                        const verdict2 = text(g, 24, 272, 'graded on the whole path:   7 of 9 checks  \u00b7  mandate breached at step 4', 'rm-text-acc rm-tiny');
                         return (p) => {
-                            show(query, seg(p, 0.02, 0.08));
-                            rows.forEach((item) => {
-                                show(item.row, seg(p, 0.08 + item.i * 0.02, 0.14 + item.i * 0.02));
-                                item.fill.setAttribute('x2', 290 + 110 * item.score * ease(seg(p, 0.2, 0.44)));
-                                show(item.pick, top.includes(item.i) ? seg(p, 0.5, 0.56) : 0);
-                                const isMiss = !top.includes(item.i);
-                                show(item.mark, isMiss ? (gold.includes(item.i) ? seg(p, 0.7, 0.76) : 0) : seg(p, 0.6 + top.indexOf(item.i) * 0.03, 0.64 + top.indexOf(item.i) * 0.03));
+                            let pos = 0;
+                            steps.forEach((step, i) => {
+                                const travel = i ? ease(seg(p, step.at - 0.09, step.at)) : 1;
+                                if (i) { pos += travel; step.link.setAttribute('x2', step.x - 79 + 67 * travel); }
+                                show(step.node, seg(p, step.at - 0.02, step.at + 0.02));
+                                step.marks.forEach((mark, k) => show(mark, seg(p, step.at + 0.02 + k * 0.035, step.at + 0.05 + k * 0.035)));
+                                show(step.ring, step.bad ? seg(p, step.at + 0.06, step.at + 0.1) : 0);
                             });
-                            metric.textContent = `Recall@3  ${(0.67 * ease(seg(p, 0.72, 0.88))).toFixed(2)}`;
-                            show(metric, seg(p, 0.7, 0.74));
+                            agent.setAttribute('x', 58 + 91 * pos);
+                            show(agent, seg(p, 0.02, 0.06));
+                            show(verdict1, seg(p, 0.8, 0.84));
+                            show(verdict2, seg(p, 0.87, 0.91));
                         };
                     }
                 }
@@ -224,87 +250,91 @@ const ResearchMotion = (() => {
             // 01.3 LLM-based strategies and advisors
             [
                 {
-                    caption: 'From text to alpha: signals read from filings and analyst reports become positions.',
+                    caption: 'From text to alpha: an LLM reads filings and analyst reports, writes out signals, and the signals become positions.',
                     build(g) {
-                        box(g, 24, 36, 140, 210);
-                        text(g, 94, 266, 'filings \u00b7 reports', 'rm-text rm-tiny', 'middle');
+                        box(g, 20, 36, 112, 196);
+                        text(g, 76, 252, 'filings \u00b7 reports', 'rm-text rm-tiny', 'middle');
                         const r = rng(5);
-                        const picks = [];
-                        for (let row = 0; row < 8; row++) {
-                            let x = 36, index = 0;
-                            const y = 56 + row * 25;
-                            while (x < 130) {
-                                const w = Math.min(16 + r() * 30, 152 - x);
-                                const word = ln(g, x, y, x + w, y, 'rm-line rm-word');
-                                if (row % 2 === 1 && index === 1) picks.push({ word, x: x + w / 2, y });
-                                x += w + 8;
-                                index++;
-                            }
+                        for (let row = 0; row < 9; row++) {
+                            let x = 30;
+                            while (x < 108) { const w = Math.min(14 + r() * 26, 122 - x); ln(g, x, 54 + row * 21, x + w, 54 + row * 21, 'rm-line rm-word'); x += w + 7; }
                         }
+                        const scan = box(g, 24, 0, 104, 16, 'rm-acc', 4);
+                        ln(g, 132, 84, 162, 84, 'rm-dim');
+                        const model = llm(g, 194, 84, 62, 44);
+                        text(g, 150, 134, 'signals', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
                         const series = walk(60, 9, 0.12);
-                        const point = (i) => [196 + i * (260 / 59), 232 - series[i] * 170];
-                        ln(g, 196, 244, 456, 244, 'rm-dim');
-                        ln(g, 196, 44, 196, 244, 'rm-dim');
-                        text(g, 456, 34, 'portfolio value', 'rm-text rm-tiny', 'end');
+                        const point = (i) => [266 + i * (194 / 59), 222 - series[i] * 160];
+                        ln(g, 266, 232, 460, 232, 'rm-dim');
+                        ln(g, 266, 44, 266, 232, 'rm-dim');
+                        text(g, 460, 34, 'portfolio value', 'rm-text rm-tiny', 'end');
                         const price = stroke(g, poly(series.map((_, i) => point(i))));
-                        const at = [0.14, 0.38, 0.6, 0.82];
-                        const signals = picks.slice(0, 4).map((pick, i) => {
-                            const target = point(Math.round(at[i] * 59));
+                        const signals = [['Stock A  +0.8', 0.3, 1], ['Stock B  \u22120.5', 0.5, 0], ['Stock C  +0.6', 0.7, 1]].map(([label, time, long], i) => {
+                            const target = point(Math.round(((time + 0.06 - 0.2) / 0.7) * 59));
                             return {
-                                pick, target, time: 0.15 + 0.7 * at[i],
-                                bead: dot(g, 0, 0, 3.5, 'rm-fill-acc'),
-                                marker: el('path', { d: `M${target[0]} ${target[1] + 9} l6 11 h-12 z`, class: 'rm-fill-acc', opacity: 0 }, g)
+                                label, time, target, y: 154 + i * 20,
+                                out: text(g, 150, 154 + i * 20, '', (long ? 'rm-text-acc' : 'rm-text') + ' rm-tiny rm-mono'),
+                                bead: dot(g, 0, 0, 3.5, long ? 'rm-fill-acc' : 'rm-fill-alt'),
+                                marker: el('path', { d: long ? `M${target[0]} ${target[1] + 9} l6 11 h-12 z` : `M${target[0]} ${target[1] - 9} l6 -11 h-12 z`, class: long ? 'rm-fill-acc' : 'rm-fill-alt', opacity: 0 }, g)
                             };
                         });
                         return (p) => {
-                            draw(price, seg(p, 0.15, 0.85));
+                            const read = seg(p, 0.08, 0.66);
+                            scan.setAttribute('y', 46 + 168 * read);
+                            show(scan, read > 0 && read < 1 ? 0.9 : 0);
+                            model.think(p, p > 0.08 && p < 0.72);
+                            draw(price, seg(p, 0.2, 0.9));
                             signals.forEach((signal) => {
-                                signal.pick.word.setAttribute('class', p > signal.time - 0.12 ? 'rm-acc rm-word' : 'rm-line rm-word');
-                                const travel = ease(seg(p, signal.time - 0.1, signal.time));
-                                set(signal.bead, { cx: lerp(signal.pick.x, signal.target[0], travel), cy: lerp(signal.pick.y, signal.target[1] + 14, travel) - 30 * Math.sin(Math.PI * travel) });
+                                typed(signal.out, signal.label, seg(p, signal.time - 0.07, signal.time));
+                                const travel = ease(seg(p, signal.time, signal.time + 0.06));
+                                set(signal.bead, { cx: lerp(240, signal.target[0], travel), cy: lerp(signal.y - 4, signal.target[1], travel) - 16 * Math.sin(Math.PI * travel) });
                                 show(signal.bead, travel > 0 && travel < 1 ? 1 : 0);
-                                show(signal.marker, seg(p, signal.time, signal.time + 0.02));
+                                show(signal.marker, seg(p, signal.time + 0.06, signal.time + 0.08));
                             });
                         };
                     }
                 },
                 {
-                    caption: 'An LLM as risk manager: it screens out statistically strong but meaningless market links.',
+                    caption: 'An LLM as risk manager: it reviews each statistical link, asks whether a real mechanism stands behind it, and screens out the rest.',
                     build(g) {
-                        text(g, 24, 30, 'lead \u2192 lag', 'rm-text rm-tiny');
-                        text(g, 150, 30, 'corr.', 'rm-text rm-tiny', 'middle');
-                        text(g, 210, 30, 'LLM', 'rm-text rm-tiny', 'middle');
-                        const pairs = [['M1', 'M4', 0.82, true], ['M2', 'M7', 0.9, false], ['M3', 'M5', 0.7, false], ['M6', 'M2', 0.76, true], ['M8', 'M1', 0.86, false]];
-                        const rows = pairs.map(([a, b, corr, keep], i) => {
+                        text(g, 20, 30, 'lead \u2192 lag', 'rm-text rm-tiny');
+                        text(g, 120, 30, 'corr.', 'rm-text rm-tiny', 'middle');
+                        text(g, 166, 30, '\u2726 LLM review', 'rm-text-acc rm-tiny');
+                        const pairs = [['M1', 'M4', 0.82, true, 'real mechanism'], ['M2', 'M7', 0.9, false, 'no mechanism'], ['M3', 'M5', 0.7, false, 'coincidence'], ['M6', 'M2', 0.76, true, 'shared driver'], ['M8', 'M1', 0.86, false, 'no mechanism']];
+                        const rows = pairs.map(([a, b, corr, keep, why], i) => {
                             const y = 58 + i * 36;
                             const row = el('g', {}, g);
-                            text(row, 24, y + 4, `${a} \u2192 ${b}`, 'rm-text');
-                            ln(row, 110, y, 190, y, 'rm-dim rm-thick');
+                            text(row, 20, y + 4, `${a} \u2192 ${b}`, 'rm-text');
+                            ln(row, 92, y, 148, y, 'rm-dim rm-thick');
                             return {
-                                i, corr, keep, row,
-                                fill: ln(row, 110, y, 110, y, 'rm-line rm-thick'),
-                                mark: text(g, 210, y + 5, keep ? '\u2713' : '\u00d7', keep ? 'rm-text-acc rm-strong' : 'rm-text rm-strong', 'middle')
+                                i, corr, keep, row, y, say: `${keep ? '\u2713' : '\u00d7'} ${why}`,
+                                fill: ln(row, 92, y, 92, y, 'rm-line rm-thick'),
+                                reason: text(g, 166, y + 4, '', (keep ? 'rm-text-acc' : 'rm-text') + ' rm-tiny rm-mono')
                             };
                         });
-                        ln(g, 254, 232, 456, 232, 'rm-dim');
-                        ln(g, 254, 44, 254, 232, 'rm-dim');
-                        text(g, 456, 34, 'strategy P&L', 'rm-text rm-tiny', 'end');
+                        const focus = box(g, 12, 0, 272, 28, 'rm-acc', 6);
+                        ln(g, 300, 232, 460, 232, 'rm-dim');
+                        ln(g, 300, 44, 300, 232, 'rm-dim');
+                        text(g, 460, 34, 'strategy P&L', 'rm-text rm-tiny', 'end');
                         const raw = walk(50, 3, -0.02), kept = walk(50, 12, 0.3);
-                        const all = stroke(g, poly(raw.map((v, i) => [254 + i * (190 / 49), 190 - v * 70])), 'rm-line');
-                        const filtered = stroke(g, poly(kept.map((v, i) => [254 + i * (190 / 49), 220 - v * 160])), 'rm-acc rm-thick');
-                        const tagAll = text(g, 264, 74, 'all pairs', 'rm-text rm-tiny');
-                        const tagKept = text(g, 264, 58, 'LLM-filtered', 'rm-text-acc rm-tiny');
+                        const all = stroke(g, poly(raw.map((v, i) => [300 + i * (156 / 49), 190 - v * 70])), 'rm-line');
+                        const filtered = stroke(g, poly(kept.map((v, i) => [300 + i * (156 / 49), 220 - v * 150])), 'rm-acc rm-thick');
+                        const tagKept = text(g, 308, 58, 'LLM-filtered', 'rm-text-acc rm-tiny');
+                        const tagAll = text(g, 308, 74, 'all pairs', 'rm-text rm-tiny');
                         return (p) => {
+                            const review = seg(p, 0.24, 0.62) * 5, current = Math.min(4, Math.floor(review));
+                            focus.setAttribute('y', 44 + current * 36);
+                            show(focus, review > 0 && review < 5 ? 0.9 : 0);
                             rows.forEach((item) => {
-                                const verdict = seg(p, 0.34 + item.i * 0.04, 0.38 + item.i * 0.04);
-                                show(item.row, seg(p, 0.03 + item.i * 0.03, 0.09 + item.i * 0.03) * (item.keep ? 1 : 1 - 0.6 * verdict));
-                                item.fill.setAttribute('x2', 110 + 80 * item.corr * ease(seg(p, 0.14, 0.3)));
-                                show(item.mark, verdict);
+                                const verdict = clamp(review - item.i);
+                                show(item.row, seg(p, 0.03 + item.i * 0.03, 0.09 + item.i * 0.03) * (item.keep ? 1 : 1 - 0.6 * seg(verdict, 0.8, 1)));
+                                item.fill.setAttribute('x2', 92 + 56 * item.corr * ease(seg(p, 0.12, 0.24)));
+                                typed(item.reason, item.say, seg(verdict, 0.1, 0.8));
                             });
-                            draw(all, seg(p, 0.56, 0.88));
-                            draw(filtered, seg(p, 0.56, 0.88));
-                            show(tagAll, seg(p, 0.86, 0.92));
-                            show(tagKept, seg(p, 0.86, 0.92));
+                            draw(all, seg(p, 0.66, 0.9));
+                            draw(filtered, seg(p, 0.66, 0.9));
+                            show(tagAll, seg(p, 0.88, 0.93));
+                            show(tagKept, seg(p, 0.88, 0.93));
                         };
                     }
                 }
@@ -314,90 +344,89 @@ const ResearchMotion = (() => {
             // 02.1 Decision-focused learning
             [
                 {
-                    caption: 'A smaller forecast error does not mean a better decision: the model with lower MSE picks the wrong asset.',
+                    caption: 'The forecast with the smaller error can still lead to the worse decision.',
                     build(g) {
-                        text(g, 240, 18, '\u25cb true return   \u25cf predicted', 'rm-text rm-tiny', 'middle');
-                        const truth = [0.75, 0.62, 0.4, 0.25];
-                        const Y = (v) => 222 - v * 170;
-                        const models = [
-                            { x0: 30, name: 'Model A', pred: [0.6, 0.68, 0.42, 0.24], mse: 0.007, pick: 1, good: false, start: 0.18 },
-                            { x0: 262, name: 'Model B', pred: [0.95, 0.82, 0.6, 0.45], mse: 0.04, pick: 0, good: true, start: 0.32 }
-                        ].map((m) => {
-                            const X = (i) => m.x0 + 34 + i * 42;
-                            text(g, m.x0, 44, m.name, 'rm-text rm-strong');
-                            ln(g, m.x0, 226, m.x0 + 188, 226, 'rm-dim');
-                            const cls = m.good ? 'rm-fill-acc' : 'rm-fill';
-                            const items = truth.map((t, i) => {
-                                text(g, X(i), 242, `${i + 1}`, 'rm-text rm-tiny', 'middle');
-                                return {
-                                    real: el('circle', { cx: X(i), cy: Y(t), r: 5.5, class: 'rm-line', opacity: 0 }, g),
-                                    gap: ln(g, X(i), Y(t), X(i), Y(t), m.good ? 'rm-acc' : 'rm-line'),
-                                    guess: dot(g, X(i), Y(t), 5, cls)
-                                };
-                            });
-                            const best = text(g, X(0) - 12, Y(truth[0]) + 4, 'best', 'rm-text rm-tiny', 'end');
-                            return {
-                                ...m, items, best,
-                                frame: box(g, X(m.pick) - 17, 52, 34, 196, m.good ? 'rm-acc rm-thick' : 'rm-line rm-thick', 6),
-                                error: text(g, m.x0, 268, '', 'rm-text rm-tiny'),
-                                verdict: text(g, m.x0, 286, m.good ? 'picks asset 1  \u2713 right' : 'picks asset 2  \u00d7 wrong', m.good ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny')
-                            };
+                        text(g, 105, 30, 'Stock 1', 'rm-text rm-tiny');
+                        text(g, 215, 30, 'Stock 2', 'rm-text rm-tiny');
+                        text(g, 322, 30, 'forecast error', 'rm-text rm-tiny');
+                        text(g, 436, 30, 'buys', 'rm-text rm-tiny', 'middle');
+                        ln(g, 24, 40, 460, 40, 'rm-dim');
+                        const rows = [
+                            { name: 'actual', v: [8, 6], y: 78, start: 0.03, verdict: 'Stock 1', cls: 'rm-text rm-strong' },
+                            { name: 'forecast A', v: [5, 7], err: 2, y: 148, start: 0.22, verdict: 'Stock 2  \u00d7', cls: 'rm-text rm-strong' },
+                            { name: 'forecast B', v: [14, 11], err: 5.5, y: 218, start: 0.52, verdict: 'Stock 1  \u2713', cls: 'rm-text-acc rm-strong' }
+                        ].map((row) => {
+                            const group = el('g', { opacity: 0 }, g);
+                            text(group, 24, row.y + 4, row.name, 'rm-text');
+                            const pick = row.v[0] > row.v[1] ? 0 : 1;
+                            const bars = row.v.map((v, k) => ({
+                                v, x: k ? 215 : 105,
+                                rect: box(group, k ? 215 : 105, row.y - 9, 0, 18, 'rm-fill', 3),
+                                frame: box(group, (k ? 215 : 105) - 3, row.y - 12, v * 4 + 6, 24, row.name === 'forecast B' ? 'rm-acc rm-thick' : 'rm-line rm-thick', 5),
+                                label: text(group, 0, row.y + 4, `+${v}%`, 'rm-text rm-tiny')
+                            }));
+                            const error = row.err ? { rect: box(group, 322, row.y - 6, 0, 12, 'rm-fill', 2), label: text(group, 0, row.y + 4, `${row.err.toFixed(1)}%`, 'rm-text rm-tiny') } : null;
+                            if (!row.err) text(group, 322, row.y + 4, '\u2014', 'rm-text rm-tiny');
+                            return { ...row, group, bars, pick, error, buy: text(g, 436, row.y + 5, row.verdict, row.cls, 'middle') };
                         });
+                        const note = text(g, 240, 276, 'smaller error, wrong stock  \u00b7  larger error, right stock', 'rm-text-acc rm-tiny', 'middle');
                         return (p) => {
-                            models.forEach((m) => {
-                                const drop = ease(seg(p, m.start, m.start + 0.14));
-                                m.items.forEach((item, i) => {
-                                    show(item.real, seg(p, 0.03 + i * 0.02, 0.09 + i * 0.02));
-                                    const y = lerp(Y(truth[i]), Y(m.pred[i]), drop);
-                                    item.guess.setAttribute('cy', y);
-                                    item.gap.setAttribute('y2', y);
-                                    show(item.guess, seg(p, m.start - 0.02, m.start));
+                            rows.forEach((row) => {
+                                show(row.group, seg(p, row.start, row.start + 0.04));
+                                const grow = ease(seg(p, row.start + 0.02, row.start + 0.12));
+                                row.bars.forEach((bar, k) => {
+                                    bar.rect.setAttribute('width', bar.v * 4 * grow);
+                                    bar.rect.setAttribute('opacity', 0.75);
+                                    bar.label.setAttribute('x', bar.x + bar.v * 4 * grow + 7);
+                                    show(bar.frame, k === row.pick ? seg(p, row.start + 0.2, row.start + 0.24) : 0);
                                 });
-                                show(m.best, seg(p, 0.1, 0.16));
-                                m.error.textContent = `MSE ${(m.mse * ease(seg(p, 0.48, 0.6))).toFixed(3)}  (${m.good ? 'larger' : 'smaller'})`;
-                                show(m.error, seg(p, 0.46, 0.5));
-                                show(m.frame, seg(p, 0.64, 0.7));
-                                show(m.verdict, seg(p, 0.74, 0.82));
+                                if (row.error) {
+                                    const w = row.error.rect, e = ease(seg(p, row.start + 0.1, row.start + 0.18));
+                                    w.setAttribute('width', row.err * 6 * e);
+                                    row.error.label.setAttribute('x', 322 + row.err * 6 * e + 7);
+                                    show(row.error.label, e);
+                                }
+                                show(row.buy, seg(p, row.start + (row.err ? 0.2 : 0.12), row.start + (row.err ? 0.25 : 0.17)));
                             });
+                            show(note, seg(p, 0.84, 0.9));
                         };
                     }
                 },
                 {
-                    caption: 'Only the part of a prediction error that lies along the feasible set moves the optimal portfolio.',
+                    caption: 'Decision-focused learning spends its accuracy where it changes the portfolio: around the line between held and not held.',
                     build(g) {
-                        const d = [0.857, -0.514], n = [0.514, 0.857], m = [230, 135];
-                        const at = (par, perp) => [m[0] + par * d[0] + perp * n[0], m[1] + par * d[1] + perp * n[1]];
-                        const a = at(-150, 0), b = at(150, 0), c0 = at(0, 50);
-                        const line = stroke(g, `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`);
-                        text(g, 40, 242, 'feasible portfolios', 'rm-text rm-tiny');
-                        const rings = el('g', { opacity: 0 }, g);
-                        const outer = el('circle', { class: 'rm-dim' }, rings);
-                        const inner = el('circle', { class: 'rm-dim' }, rings);
-                        el('circle', { cx: c0[0], cy: c0[1], r: 4.5, class: 'rm-line' }, rings);
-                        text(rings, c0[0] - 10, c0[1] + 4, 'true returns', 'rm-text rm-tiny', 'end');
-                        const error = ln(rings, c0[0], c0[1], c0[0], c0[1], 'rm-line rm-thick');
-                        const guess = dot(rings, 0, 0, 4.5);
-                        const regret = ln(rings, m[0], m[1], m[0], m[1], 'rm-acc rm-heavy');
-                        el('circle', { cx: m[0], cy: m[1], r: 4.5, class: 'rm-line' }, rings);
-                        const best = dot(rings, 0, 0, 5.5);
-                        const bestLabel = text(rings, 0, 0, 'chosen portfolio', 'rm-text rm-tiny', 'end');
-                        const noteA = text(g, 300, 238, 'error A: same decision', 'rm-text rm-tiny');
-                        const noteB = text(g, 300, 258, 'error B: regret', 'rm-text-acc rm-tiny');
+                        const heights = [150, 132, 112, 100, 84, 66, 48, 30];
+                        const panels = [
+                            { x0: 30, title: 'trained on forecast error', amp: heights.map(() => 13), good: false },
+                            { x0: 262, title: 'decision-focused', amp: [22, 22, 3, 3, 22, 22, 22, 22], good: true }
+                        ].map((panel) => {
+                            const X = (i) => panel.x0 + 16 + i * 23;
+                            text(g, panel.x0, 22, panel.title, panel.good ? 'rm-text-acc rm-strong' : 'rm-text rm-strong');
+                            ln(g, panel.x0, 232, panel.x0 + 192, 232, 'rm-dim');
+                            const cut = X(2) + 11.5;
+                            ln(g, cut, 54, cut, 248, 'rm-dim rm-dash');
+                            text(g, cut - 6, 262, 'held', 'rm-text rm-tiny', 'end');
+                            text(g, cut + 6, 262, 'not held', 'rm-text rm-tiny');
+                            const marks = heights.map((h, i) => {
+                                box(g, X(i) - 6, 232 - h, 12, h, 'rm-fill', 2).setAttribute('opacity', 0.16);
+                                ln(g, X(i), 232 - h - panel.amp[i], X(i), 232 - h + panel.amp[i], panel.good ? 'rm-acc' : 'rm-line').setAttribute('opacity', 0.5);
+                                return dot(g, X(i), 232 - h, 4.5, panel.good ? 'rm-fill-acc' : 'rm-fill');
+                            });
+                            return { ...panel, marks, status: text(g, panel.x0, 284, '', panel.good ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny') };
+                        });
+                        text(g, 240, 42, 'bars: true returns \u00b7 dots: forecasts', 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.7);
                         return (p) => {
-                            draw(line, seg(p, 0.02, 0.14));
-                            show(rings, seg(p, 0.1, 0.2));
-                            const perp = 30 * (ease(seg(p, 0.26, 0.42)) - ease(seg(p, 0.5, 0.58)));
-                            const par = 80 * ease(seg(p, 0.62, 0.82));
-                            const c = at(par, 50 + perp), opt = at(par, 0), radius = 50 + perp;
-                            set(outer, { cx: c[0], cy: c[1], r: radius });
-                            set(inner, { cx: c[0], cy: c[1], r: radius * 0.55 });
-                            set(guess, { cx: c[0], cy: c[1] });
-                            set(error, { x2: c[0], y2: c[1], class: par > 1 ? 'rm-acc rm-thick' : 'rm-line rm-thick' });
-                            set(best, { cx: opt[0], cy: opt[1], class: par > 1 ? 'rm-fill-acc' : 'rm-fill' });
-                            set(regret, { x2: opt[0], y2: opt[1] });
-                            set(bestLabel, { x: opt[0] - 12, y: opt[1] - 8 });
-                            show(noteA, seg(p, 0.36, 0.44) * (p > 0.6 ? 0.45 : 1));
-                            show(noteB, seg(p, 0.74, 0.82));
+                            const live = seg(p, 0.08, 0.2);
+                            panels.forEach((panel) => {
+                                const guess = heights.map((h, i) => h + panel.amp[i] * live * Math.sin(2 * Math.PI * (p * 3.5 + i * 0.37)));
+                                panel.marks.forEach((mark, i) => mark.setAttribute('cy', 232 - guess[i]));
+                                const swapped = guess[3] > guess[2];
+                                if (!panel.good) {
+                                    panel.marks[2].setAttribute('class', swapped ? 'rm-fill-alt' : 'rm-fill');
+                                    panel.marks[3].setAttribute('class', swapped ? 'rm-fill-alt' : 'rm-fill');
+                                }
+                                panel.status.textContent = panel.good ? 'errors far from the line: harmless  \u2713' : (swapped ? 'wrong stock held  \u00d7' : 'right stocks held, for now');
+                            });
                         };
                     }
                 },
@@ -451,50 +480,6 @@ const ResearchMotion = (() => {
             // 02.2 Portfolio optimization
             [
                 {
-                    caption: 'Multistage planning: the allocation adapts as uncertain futures unfold.',
-                    build(g) {
-                        const xs = [36, 136, 236, 336, 436];
-                        const nodeY = (level, i) => 122 + (i - (Math.pow(2, level) - 1) / 2) * (190 / Math.pow(2, level));
-                        const curveTo = (level, y, cy) => `C${xs[level] + 50} ${y} ${xs[level + 1] - 50} ${cy} ${xs[level + 1]} ${cy}`;
-                        const edges = [], nodes = [];
-                        for (let level = 0; level < 5; level++) {
-                            text(g, xs[level], 238, level === 0 ? 'today' : `t = ${level}`, 'rm-text rm-tiny', 'middle');
-                            for (let i = 0; i < Math.pow(2, level); i++) {
-                                const y = nodeY(level, i);
-                                if (level < 4) {
-                                    for (const child of [2 * i, 2 * i + 1]) edges.push({ level, path: stroke(g, `M${xs[level]} ${y} ${curveTo(level, y, nodeY(level + 1, child))}`, 'rm-dim') });
-                                }
-                                nodes.push({ level, node: dot(g, xs[level], y, level === 4 ? 2.5 : 4) });
-                            }
-                        }
-                        const route = [0, 1, 2, 5, 11];
-                        let d = `M${xs[0]} ${nodeY(0, 0)}`;
-                        for (let level = 0; level < 4; level++) d += ` ${curveTo(level, nodeY(level, route[level]), nodeY(level + 1, route[level + 1]))}`;
-                        const best = stroke(g, d, 'rm-acc rm-thick');
-                        const stops = route.map((index, level) => dot(g, xs[level], nodeY(level, index), 5.5, 'rm-fill-acc'));
-                        const mix = [[0.6, 0.3, 0.1], [0.5, 0.32, 0.18], [0.42, 0.3, 0.28], [0.32, 0.36, 0.32], [0.22, 0.4, 0.38]];
-                        const bars = mix.map((weights, level) => {
-                            const bar = el('g', { opacity: 0 }, g);
-                            let x = xs[level] - 26;
-                            weights.forEach((w, k) => {
-                                box(bar, x, 250, 52 * w - 1, 12, ['rm-fill-acc', 'rm-fill', 'rm-fill-alt'][k], 1);
-                                x += 52 * w;
-                            });
-                            return bar;
-                        });
-                        const legend = text(g, 240, 284, 'equity \u00b7 bonds \u00b7 cash along the chosen path', 'rm-text rm-tiny', 'middle');
-                        return (p) => {
-                            edges.forEach((edge) => draw(edge.path, seg(p, 0.04 + edge.level * 0.1, 0.16 + edge.level * 0.1)));
-                            nodes.forEach((item) => show(item.node, seg(p, 0.02 + item.level * 0.1, 0.08 + item.level * 0.1) * 0.8));
-                            const run = seg(p, 0.52, 0.84);
-                            draw(best, run);
-                            stops.forEach((stop, level) => show(stop, run > 0 && run >= level / 4 - 0.01 ? 1 : 0));
-                            bars.forEach((bar, level) => show(bar, run > 0 ? (level === 0 ? 1 : seg(run, level / 4 - 0.08, level / 4)) : 0));
-                            show(legend, seg(p, 0.54, 0.6));
-                        };
-                    }
-                },
-                {
                     caption: 'Among thousands of possible portfolios, optimization finds the best return for each unit of risk.',
                     build(g) {
                         ln(g, 60, 244, 448, 244, 'rm-dim');
@@ -536,6 +521,61 @@ const ResearchMotion = (() => {
                             show(label, seg(p, 0.82, 0.88));
                         };
                     }
+                },
+                {
+                    caption: 'Today\u2019s allocation looks ahead: every future scenario, and the best response to it, feeds back into the decision made now.',
+                    build(g) {
+                        const xs = [60, 180, 300, 420];
+                        const nodeY = (level, i) => 122 + (i - (Math.pow(2, level) - 1) / 2) * (200 / Math.pow(2, level));
+                        const classes = ['rm-fill-acc', 'rm-fill', 'rm-fill-alt'];
+                        const stack = (parent, x, y, w, h, mix) => {
+                            const group = el('g', { opacity: 0 }, parent);
+                            let at = x;
+                            mix.forEach((m, k) => { box(group, at, y, Math.max(w * m - 1, 0.5), h, classes[k], 1); at += w * m; });
+                            return group;
+                        };
+                        const mixAt = (y) => { const f = clamp((y - 30) / 185), equity = lerp(0.72, 0.14, f), cash = lerp(0.06, 0.46, f); return [equity, 1 - equity - cash, cash]; };
+                        const edges = [], nodes = [], plans = [];
+                        for (let level = 0; level < 4; level++) {
+                            text(g, xs[level], 248, level === 0 ? 'today' : `t = ${level}`, 'rm-text rm-tiny', 'middle');
+                            for (let i = 0; i < Math.pow(2, level); i++) {
+                                const y = nodeY(level, i);
+                                if (level < 3) {
+                                    for (const child of [2 * i, 2 * i + 1]) {
+                                        const cy = nodeY(level + 1, child);
+                                        const pts = [[xs[level], y], [xs[level] + 60, y], [xs[level + 1] - 60, cy], [xs[level + 1], cy]];
+                                        edges.push({ level, pts, path: stroke(g, `M${pts[0]} C${pts[1]} ${pts[2]} ${pts[3]}`.replace(/,/g, ' '), 'rm-dim'), bead: dot(g, 0, 0, 3, 'rm-fill-acc') });
+                                    }
+                                }
+                                nodes.push({ level, node: dot(g, xs[level], y, level === 0 ? 6 : 4) });
+                                if (level > 0) plans.push({ level, group: level === 3 ? stack(g, xs[level] + 9, y - 3, 30, 6, mixAt(y)) : stack(g, xs[level] - 15, y + 9, 30, 6, mixAt(y)) });
+                            }
+                        }
+                        const hint = text(g, 456, 18, 'best response in each scenario', 'rm-text rm-tiny', 'end');
+                        box(g, 20, 140, 80, 14, 'rm-dim', 2);
+                        const now = stack(g, 21, 141, 78, 12, [0.46, 0.32, 0.22]);
+                        const frame = box(g, 17, 137, 86, 20, 'rm-acc rm-thick', 4);
+                        const nowLabel = text(g, 20, 174, 'today\u2019s decision', 'rm-text-acc rm-tiny');
+                        ['equity', 'bonds', 'cash'].forEach((name, k) => {
+                            box(g, 150 + k * 70, 273, 9, 9, classes[k], 1);
+                            text(g, 164 + k * 70, 282, name, 'rm-text rm-tiny');
+                        });
+                        return (p) => {
+                            edges.forEach((edge) => {
+                                draw(edge.path, seg(p, 0.04 + edge.level * 0.1, 0.16 + edge.level * 0.1));
+                                const back = seg(p, 0.52 + (2 - edge.level) * 0.09, 0.64 + (2 - edge.level) * 0.09);
+                                const pt = cubic(...edge.pts, 1 - ease(back));
+                                set(edge.bead, { cx: pt[0], cy: pt[1] });
+                                show(edge.bead, back > 0 && back < 1 ? 1 : 0);
+                            });
+                            nodes.forEach((item) => show(item.node, seg(p, 0.02 + item.level * 0.1, 0.08 + item.level * 0.1) * 0.85));
+                            plans.forEach((plan) => show(plan.group, seg(p, 0.14 + plan.level * 0.1, 0.22 + plan.level * 0.1)));
+                            show(hint, seg(p, 0.42, 0.48));
+                            show(now, ease(seg(p, 0.8, 0.9)));
+                            show(frame, seg(p, 0.8, 0.86));
+                            show(nowLabel, seg(p, 0.8, 0.86));
+                        };
+                    }
                 }
             ]
         ],
@@ -572,36 +612,46 @@ const ResearchMotion = (() => {
                     }
                 },
                 {
-                    caption: 'Learned stock representations place similar companies together, so a theme can be searched like a query.',
+                    caption: 'Stocks whose prices move alike and whose news reads alike become neighbours in the learned representation.',
                     build(g) {
                         const r = rng(31);
-                        const gauss = () => (r() + r() + r() - 1.5) / 1.5;
-                        const centers = [[120, 100], [355, 95], [235, 195]];
-                        const names = ['semiconductors', 'banks', 'energy'];
+                        text(g, 24, 24, 'each stock: price path + news text', 'rm-text rm-tiny');
+                        const shapes = [
+                            (t) => -11 * t + 2.5 * Math.sin(7 * t),
+                            (t) => -6 + 5.5 * Math.sin(2 * Math.PI * 1.5 * t),
+                            (t) => -12 + 10 * Math.sqrt(t) - 1.5 * Math.sin(6 * t)
+                        ];
+                        const strokeClass = ['rm-line', 'rm-acc', 'rm-alt'];
+                        const centers = [90, 240, 390];
+                        const offsets = [[-40, -30], [6, -30], [-40, 8], [6, 8], [-17, 46]];
                         const stocks = [];
-                        for (let i = 0; i < 36; i++) {
-                            const k = i % 3;
-                            stocks.push({ k, from: [40 + r() * 400, 40 + r() * 210], to: [centers[k][0] + gauss() * 85, centers[k][1] + gauss() * 58] });
+                        for (let i = 0; i < 15; i++) {
+                            const k = i % 3, slot = Math.floor(i / 3);
+                            const node = el('g', { opacity: 0 }, g);
+                            const points = [];
+                            for (let j = 0; j <= 12; j++) { const t = j / 12; points.push([t * 34, shapes[k](t) + (r() - 0.5) * 2.4]); }
+                            const marks = [el('path', { d: poly(points), class: 'rm-line' }, node)];
+                            marks.push(ln(node, 0, 6, 12 + r() * 20, 6, 'rm-line'), ln(node, 0, 11, 8 + r() * 16, 11, 'rm-line'));
+                            marks[1].setAttribute('opacity', 0.6); marks[2].setAttribute('opacity', 0.6);
+                            stocks.push({ k, node, marks, from: [30 + r() * 390, 56 + r() * 180], to: [centers[k] + offsets[slot][0], 96 + offsets[slot][1]] });
                         }
-                        const query = stocks[0];
-                        const near = stocks.filter((s) => s.k === 0 && s !== query)
-                            .sort((a, b) => Math.hypot(a.to[0] - query.to[0], a.to[1] - query.to[1]) - Math.hypot(b.to[0] - query.to[0], b.to[1] - query.to[1])).slice(0, 4);
-                        const links = near.map((s) => stroke(g, `M${query.to[0]} ${query.to[1]} L${s.to[0]} ${s.to[1]}`, 'rm-acc'));
-                        stocks.forEach((s) => { s.node = dot(g, 0, 0, 4); });
-                        const ring = el('circle', { cx: query.to[0], cy: query.to[1], r: 10, class: 'rm-acc rm-thick' }, g);
-                        const labels = names.map((name, k) => text(g, centers[k][0], centers[k][1] + 76, name, 'rm-text rm-tiny', 'middle'));
-                        const tag = text(g, query.to[0], query.to[1] - 16, 'query', 'rm-text-acc rm-tiny', 'middle');
+                        const words = ['\u201cAI chip demand\u201d', '\u201crate cuts\u201d', '\u201coil supply\u201d'];
+                        const hulls = centers.map((cx, k) => {
+                            const hull = el('g', { opacity: 0 }, g);
+                            box(hull, cx - 54, 44, 108, 122, 'rm-dim rm-dash', 8);
+                            text(hull, cx, 186, words[k], k === 0 ? 'rm-text rm-tiny' : k === 1 ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
+                            return hull;
+                        });
+                        const notes = ['\u2713 neighbours share a price pattern', '\u2713 neighbours share what their news is about'].map((line, i) => text(g, 240, 232 + i * 22, line, 'rm-text-acc rm-tiny', 'middle'));
                         return (p) => {
-                            const move = ease(seg(p, 0.16, 0.5));
-                            stocks.forEach((s, i) => {
-                                set(s.node, { cx: lerp(s.from[0], s.to[0], move), cy: lerp(s.from[1], s.to[1], move) });
-                                show(s.node, seg(p, 0.02 + (i % 12) * 0.008, 0.08 + (i % 12) * 0.008) * 0.85);
-                                s.node.setAttribute('class', (near.includes(s) && p > 0.78) || (s === query && p > 0.6) ? 'rm-fill-acc' : 'rm-fill');
+                            const move = ease(seg(p, 0.3, 0.6));
+                            stocks.forEach((stock, i) => {
+                                show(stock.node, seg(p, 0.03 + i * 0.012, 0.09 + i * 0.012));
+                                stock.node.setAttribute('transform', `translate(${lerp(stock.from[0], stock.to[0], move)} ${lerp(stock.from[1], stock.to[1], move)})`);
+                                stock.marks.forEach((mark) => mark.setAttribute('class', move > 0.6 ? strokeClass[stock.k] : 'rm-line'));
                             });
-                            labels.forEach((label, k) => show(label, seg(p, 0.5 + k * 0.03, 0.56 + k * 0.03)));
-                            show(ring, seg(p, 0.6, 0.66));
-                            show(tag, seg(p, 0.6, 0.66));
-                            links.forEach((link, i) => draw(link, seg(p, 0.68 + i * 0.03, 0.78 + i * 0.03)));
+                            hulls.forEach((hull, k) => show(hull, seg(p, 0.62 + k * 0.03, 0.7 + k * 0.03)));
+                            notes.forEach((note, i) => show(note, seg(p, 0.76 + i * 0.07, 0.83 + i * 0.07)));
                         };
                     }
                 }
@@ -777,6 +827,53 @@ const ResearchMotion = (() => {
             // 04.1 Individual investor and household analysis
             [
                 {
+                    caption: 'Household finances follow life stage and family make-up: debt peaks with children at home, assets peak before retirement.',
+                    build(g) {
+                        const classes = ['rm-fill', 'rm-fill-acc', 'rm-fill-alt', 'rm-fill'];
+                        const person = (parent, x, y, k) => {
+                            dot(parent, x, y - 15.5 * k, 3.6 * k);
+                            el('path', { d: `M${x - 4 * k} ${y} v${-6 * k} a${4 * k} ${4 * k} 0 0 1 ${8 * k} 0 v${6 * k} z`, class: 'rm-fill' }, parent);
+                        };
+                        const stages = ['30s', '40s', '50s', 'retired'];
+                        text(g, 24, 34, 'life stage', 'rm-text rm-tiny');
+                        const rows = [
+                            { label: 'single', y: 122, people: [[], [], [], []], bars: [[0.2, 0.3, 0.5, 0.4], [0.4, 0.25, 0.65, 0.45], [0.6, 0.15, 0.7, 0.45], [0.55, 0.05, 0.25, 0.35]] },
+                            { label: 'family', y: 216, people: [[0.65], [0.65, 0.7], [0.85], []], bars: [[0.25, 0.7, 0.6, 0.65], [0.45, 0.88, 0.75, 0.92], [0.78, 0.45, 0.85, 0.8], [0.82, 0.1, 0.3, 0.45]] }
+                        ];
+                        const cells = [];
+                        rows.forEach((row, rIndex) => {
+                            text(g, 24, row.y - 14, row.label, 'rm-text rm-tiny');
+                            stages.forEach((stage, c) => {
+                                const x = 132 + c * 100;
+                                if (!rIndex) text(g, x - 4, 34, stage, 'rm-text rm-tiny', 'middle');
+                                const cell = el('g', { opacity: 0 }, g);
+                                ln(cell, x - 44, row.y, x + 36, row.y, 'rm-dim');
+                                if (rIndex) { person(cell, x - 38, row.y - 1, 1); person(cell, x - 28, row.y - 1, 1); row.people[c].forEach((k, n) => person(cell, x - 18 + n * 8, row.y - 1, k)); }
+                                else person(cell, x - 28, row.y - 1, 1);
+                                const bars = row.bars[c].map((v, b) => {
+                                    const bar = box(cell, x - 2 + b * 9, row.y, 7, 0, classes[b], 1);
+                                    if (b === 3) bar.setAttribute('opacity', 0.45);
+                                    return { v, bar };
+                                });
+                                cells.push({ cell, bars, y: row.y, c });
+                            });
+                        });
+                        ['assets', 'debt', 'income', 'spending'].forEach((name, b) => {
+                            const swatch = box(g, 58 + b * 100, 262, 9, 9, classes[b], 1);
+                            if (b === 3) swatch.setAttribute('opacity', 0.45);
+                            text(g, 72 + b * 100, 271, name, 'rm-text rm-tiny');
+                        });
+                        return (p) => {
+                            cells.forEach((item) => {
+                                const t = 0.05 + item.c * 0.18;
+                                show(item.cell, seg(p, t, t + 0.05));
+                                const grow = ease(seg(p, t + 0.03, t + 0.16));
+                                item.bars.forEach(({ v, bar }) => set(bar, { y: item.y - 46 * v * grow, height: 46 * v * grow }));
+                            });
+                        };
+                    }
+                },
+                {
                     caption: 'Households differ in assets, debt, income, and spending; grouping similar balance sheets reveals distinct profiles.',
                     build(g) {
                         const r = rng(29);
@@ -864,42 +961,48 @@ const ResearchMotion = (() => {
             // 04.2 Personalized investment decision making
             [
                 {
-                    caption: 'Preferences alone can wreck a portfolio, and theory alone gets ignored: personalization has to sit in between.',
+                    caption: 'Give investors only what they like and one shock sinks them; give them only theory and they never follow it. Personalization sits in between.',
                     build(g) {
                         const spec = [
-                            { x: 24, title: 'preferences only', mix: [1, 0.16, 0.08, 0.04, 0.04], perf: 0.22, follow: 0.92, verdict: 'portfolio suffers', start: 0.04, best: false },
-                            { x: 334, title: 'theory only', mix: [0.44, 0.4, 0.42, 0.38, 0.4], perf: 0.92, follow: 0.2, verdict: 'advice ignored', start: 0.3, best: false },
-                            { x: 179, title: 'personalized', mix: [0.72, 0.46, 0.36, 0.3, 0.26], perf: 0.82, follow: 0.84, verdict: 'sound and followed', start: 0.58, best: true }
-                        ];
-                        const columns = spec.map((c) => {
+                            { cx: 85, title: 'preferences only', say: 'I like tech!', chips: ['TECH', 'TECH', 'TECH', 'TECH'], path: [[0, 238], [0.2, 228], [0.4, 216], [0.58, 204], [0.68, 240], [1, 245]], verdict: 'one shock sinks it', start: 0.03, sayFirst: true },
+                            { cx: 395, title: 'theory only', say: 'Not for me\u2026', chips: ['BONDS', 'GLOBAL', 'REITS', 'VALUE'], path: [[0, 238], [0.5, 222], [1, 206]], verdict: 'plan never followed', start: 0.34, ignored: true },
+                            { cx: 240, title: 'personalized', say: 'I\u2019ll take it', chips: ['TECH', 'TECH', 'BONDS', 'GLOBAL'], path: [[0, 238], [0.3, 227], [0.5, 222], [0.6, 228], [0.8, 214], [1, 204]], verdict: 'liked, and diversified', start: 0.64, best: true }
+                        ].map((c) => {
                             const col = el('g', { opacity: 0 }, g);
-                            const accent = c.best;
-                            if (accent) box(col, c.x - 8, 20, 138, 262, 'rm-acc', 8);
-                            text(col, c.x + 61, 42, c.title, accent ? 'rm-text-acc rm-strong' : 'rm-text rm-strong', 'middle');
-                            ln(col, c.x + 8, 122, c.x + 114, 122, 'rm-dim');
-                            const bars = c.mix.map((_, i) => box(col, c.x + 14 + i * 20, 122, 14, 0, i === 0 ? 'rm-fill-alt' : 'rm-fill', 2));
-                            const meters = ['performance', 'investor follows'].map((label, k) => {
-                                const y = 162 + k * 44;
-                                text(col, c.x, y - 9, label, 'rm-text rm-tiny');
-                                ln(col, c.x, y, c.x + 122, y, 'rm-dim rm-heavy');
-                                const value = k ? c.follow : c.perf;
-                                return { value, fill: ln(col, c.x, y, c.x, y, value < 0.4 ? 'rm-line rm-heavy' : 'rm-acc rm-heavy') };
+                            if (c.best) box(col, c.cx - 68, 14, 136, 272, 'rm-acc', 8);
+                            text(col, c.cx, 36, c.title, c.best ? 'rm-text-acc rm-strong' : 'rm-text rm-strong', 'middle');
+                            dot(col, c.cx - 52, 62, 5);
+                            el('path', { d: `M${c.cx - 58} 82 v-7 a6 6 0 0 1 12 0 v7 z`, class: 'rm-fill' }, col);
+                            const bubble = el('g', { opacity: 0 }, col);
+                            box(bubble, c.cx - 38, 54, 96, 24, c.best ? 'rm-acc' : 'rm-line', 10);
+                            text(bubble, c.cx + 10, 70, c.say, 'rm-text rm-tiny', 'middle');
+                            const chips = c.chips.map((name, i) => {
+                                const chip = el('g', { opacity: 0 }, col);
+                                box(chip, c.cx - 45, 94 + i * 23, 90, 19, name === 'TECH' ? 'rm-alt rm-thick' : 'rm-dim', 4);
+                                text(chip, c.cx, 108 + i * 23, name, 'rm-text rm-tiny', 'middle');
+                                return chip;
                             });
-                            const verdict = text(col, c.x + 61, 256, c.verdict, accent ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
-                            return { ...c, col, bars, meters, verdict };
+                            const line = stroke(col, poly(c.path.map(([t, y]) => [c.cx - 55 + t * 110, y])), c.best ? 'rm-acc rm-thick' : c.ignored ? 'rm-dim rm-dash' : 'rm-line rm-thick');
+                            if (c.ignored) { line.removeAttribute('stroke-dasharray'); line.removeAttribute('pathLength'); }
+                            const verdict = text(col, c.cx, 270, c.verdict, c.best ? 'rm-text-acc rm-tiny' : 'rm-text rm-tiny', 'middle');
+                            return { ...c, col, bubble, chips, line, verdict };
                         });
                         return (p) => {
-                            columns.forEach((c) => {
-                                show(c.col, seg(p, c.start, c.start + 0.05));
-                                const grow = ease(seg(p, c.start + 0.03, c.start + 0.14));
-                                c.bars.forEach((bar, i) => {
-                                    const h = 62 * c.mix[i] * grow;
-                                    set(bar, { y: 122 - h, height: h });
+                            spec.forEach((c) => {
+                                const t = c.start;
+                                show(c.col, seg(p, t, t + 0.03));
+                                const sayAt = c.sayFirst ? t + 0.02 : t + 0.13;
+                                const chipAt = c.sayFirst ? t + 0.07 : t + 0.02;
+                                show(c.bubble, seg(p, sayAt, sayAt + 0.04));
+                                const fade = c.ignored ? 1 - 0.7 * seg(p, t + 0.18, t + 0.24) : 1;
+                                c.chips.forEach((chip, i) => {
+                                    const enter = ease(seg(p, chipAt + i * 0.02, chipAt + 0.06 + i * 0.02));
+                                    show(chip, enter * fade);
+                                    chip.setAttribute('transform', `translate(0 ${(1 - enter) * -10})`);
                                 });
-                                c.meters.forEach((meter, k) => {
-                                    meter.fill.setAttribute('x2', c.x + 122 * meter.value * ease(seg(p, c.start + 0.1 + k * 0.04, c.start + 0.2 + k * 0.04)));
-                                });
-                                show(c.verdict, seg(p, c.start + 0.2, c.start + 0.25));
+                                const run = seg(p, t + 0.18, t + 0.28);
+                                if (c.ignored) show(c.line, run * 0.8); else draw(c.line, run);
+                                show(c.verdict, seg(p, t + 0.26, t + 0.3));
                             });
                         };
                     }
