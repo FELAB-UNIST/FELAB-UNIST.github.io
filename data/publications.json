@@ -2565,32 +2565,6 @@
         "scholar_url": "https://scholar.google.com/scholar?cluster=10666944650353888385&hl=ko&as_sdt=0,5"
       },
       "event_date": "2026-09-13"
-    },
-    {
-      "id": "pub_wp_gr_fraud",
-      "year": "working_paper",
-      "authors": "Inwoo Tae, Kangmin Kim, Hyeongwoo Kong*, Yongjae Lee**",
-      "author_ids": [
-        "inwoo-tae",
-        "kangmin-kim",
-        "yongjae-lee"
-      ],
-      "venue": "",
-      "title": "Group-Robust Reweighting for Fraud Detection across Financial Domains",
-      "keywords": [
-        "Finance",
-        "Fraud Detection",
-        "Robust Learning"
-      ],
-      "notes": "",
-      "link": "",
-      "type": "Working Papers",
-      "github": null,
-      "citation": {
-        "apa": null,
-        "bibtex": null,
-        "scholar_url": null
-      }
     }
   ]
 }
