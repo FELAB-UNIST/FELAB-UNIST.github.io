@@ -4,7 +4,7 @@
       "id": "pub_2027_aaai_cpr",
       "year": 2027,
       "event_date": "2027-02-16",
-      "authors": "Junhyeong Lee†, Sangjin Jin†, Yongjae Lee*",
+      "authors": "Junhyeong Lee†, Sangjin Jin†, Yongjae Lee**",
       "author_ids": [
         "junhyeong-lee",
         "sangjin-jin",
@@ -30,7 +30,7 @@
       "id": "pub_2027_wsdm_track",
       "year": 2027,
       "event_date": "2027-02-15",
-      "authors": "Seonkyu Lim*, Inwoo Tae*, Gwangui Hong*, Jaehoon Lee, Jeongwhan Choi, Taehoon Kim†, Min-Soo Kim†, Yongjae Lee†",
+      "authors": "Seonkyu Lim†, Inwoo Tae†, Gwangui Hong†, Jaehoon Lee, Jeongwhan Choi, Taehoon Kim*, Min-Soo Kim*, Yongjae Lee**",
       "author_ids": [
         "inwoo-tae",
         "yongjae-lee"
@@ -57,7 +57,7 @@
       "id": "pub_2026_icaif_hindsight_foresight",
       "year": 2026,
       "event_date": "2026-11-14",
-      "authors": "Sangjin Jin*, Junhyeong Lee*, Daehee Han*, Kangmin Kim, Suhwan Park, Seonghun Jeong, Daekyung Park, Lukasz Szpruch, Zhangyang Wang, Chanyeol Choi, Youngjun Kwak†, Yongjae Lee†",
+      "authors": "Sangjin Jin†, Junhyeong Lee†, Daehee Han†, Kangmin Kim, Suhwan Park, Seonghun Jeong, Daekyung Park, Lukasz Szpruch, Zhangyang Wang, Chanyeol Choi, Youngjun Kwak*, Yongjae Lee**",
       "author_ids": [
         "sangjin-jin",
         "junhyeong-lee",
@@ -89,7 +89,7 @@
       "id": "pub_2026_emnlp_summary_fidelity",
       "year": 2026,
       "event_date": "2026-10-24",
-      "authors": "Hoyoung Lee, Suhwan Park, Seunghan Lee, Jun Seo, Jaehoon Lee, Sungdong Yoo, Minjae Kim, Cheolwon Na, Atlas Wang, V. Zach Golkhou, Minkyu Kim, Sotirios Sabanis, Alejandro Lopez-Lira, Dhagash Mehta, Soonyoung Lee, Chanyeol Choi, Wonbin Ahn*, Yongjae Lee*",
+      "authors": "Hoyoung Lee, Suhwan Park, Seunghan Lee, Jun Seo, Jaehoon Lee, Sungdong Yoo, Minjae Kim, Cheolwon Na, Atlas Wang, V. Zach Golkhou, Minkyu Kim, Sotirios Sabanis, Alejandro Lopez-Lira, Dhagash Mehta, Soonyoung Lee, Chanyeol Choi, Wonbin Ahn*, Yongjae Lee**",
       "author_ids": [
         "hoyoung-lee",
         "suhwan-park",
@@ -119,7 +119,7 @@
       "id": "pub_2026_emnlp_fund2persona",
       "year": 2026,
       "event_date": "2026-10-24",
-      "authors": "Suhwan Park†, Hoyoung Lee†, Atlas Wang, Alejandro Lopez-Lira, Young Cha, Chanyeol Choi, Jaewon Choi*, Yongjae Lee*",
+      "authors": "Suhwan Park†, Hoyoung Lee†, Atlas Wang, Alejandro Lopez-Lira, Young Cha, Chanyeol Choi, Jaewon Choi*, Yongjae Lee**",
       "author_ids": [
         "suhwan-park",
         "hoyoung-lee",
@@ -149,7 +149,7 @@
       "id": "pub_2026_emnlp_text_to_alpha",
       "year": 2026,
       "event_date": "2026-10-24",
-      "authors": "Chanyeol Choi, Yoon Kim, Yu Yu, Young Cha, V. Zach Golkhou, Igor Halperin, Georgios Papaioannou, Minkyu Kim, Atlas Wang, Jihoon Kwon, Minjae Kim, Alejandro Lopez-Lira, Yongjae Lee",
+      "authors": "Chanyeol Choi, Yoon Kim, Yu Yu, Young Cha, V. Zach Golkhou, Igor Halperin, Georgios Papaioannou, Minkyu Kim, Atlas Wang, Jihoon Kwon, Minjae Kim, Alejandro Lopez-Lira, Yongjae Lee*",
       "author_ids": [
         "yongjae-lee"
       ],
@@ -203,7 +203,7 @@
       "id": "pub_2026_cikm_seq2synth",
       "year": 2026,
       "event_date": "2026-11-07",
-      "authors": "Kiwan Kwon†, Kangmin Kim†, Hojin Lee, Yeseong Jung, Hyeongwoo Kong, Vamsi Krishna Potluru, Saerom Park*, Yongjae Lee*",
+      "authors": "Kiwan Kwon†, Kangmin Kim†, Hojin Lee, Yeseong Jung, Hyeongwoo Kong, Vamsi Krishna Potluru, Saerom Park*, Yongjae Lee**",
       "author_ids": [
         "kangmin-kim",
         "hyeongwoo-kong",
@@ -231,7 +231,7 @@
       "id": "pub_2026_cikm_retrieval_conformal",
       "year": 2026,
       "event_date": "2026-11-07",
-      "authors": "Sangjin Jin, Kangmin Kim, Junhyeong Lee, Yongjae Lee*",
+      "authors": "Sangjin Jin, Kangmin Kim, Junhyeong Lee, Yongjae Lee**",
       "author_ids": [
         "sangjin-jin",
         "kangmin-kim",
@@ -260,7 +260,7 @@
       "id": "pub_2026_cikm_reliability_reranking",
       "year": 2026,
       "event_date": "2026-11-07",
-      "authors": "Inwoo Tae, Yongjae Lee*",
+      "authors": "Inwoo Tae, Yongjae Lee**",
       "author_ids": [
         "inwoo-tae",
         "yongjae-lee"
@@ -287,7 +287,7 @@
       "id": "pub_2026_kdd_datasets_fintexts",
       "year": 2026,
       "event_date": "2026-08-09",
-      "authors": "Jaehoon Lee†, Suhwan Park†, Taeyoon Lim, Seunghan Lee, Jun Seo, Dongwan Kang, Hwanil Choi, Minjae Kim, Sungdong Yoo, Soonyoung Lee, Yongjae Lee, Wonbin Ahn",
+      "authors": "Jaehoon Lee†, Suhwan Park†, Taeyoon Lim, Seunghan Lee, Jun Seo, Dongwan Kang, Hwanil Choi, Minjae Kim, Sungdong Yoo, Soonyoung Lee, Yongjae Lee, Wonbin Ahn*",
       "author_ids": [
         "suhwan-park",
         "yongjae-lee"
@@ -315,7 +315,7 @@
       "id": "pub_2026_icml_dfl_tangent",
       "year": 2026,
       "event_date": "2026-07-06",
-      "authors": "Junhyeong Lee, Sangjin Jin, Yongjae Lee*",
+      "authors": "Junhyeong Lee, Sangjin Jin, Yongjae Lee**",
       "author_ids": [
         "junhyeong-lee",
         "sangjin-jin",
@@ -343,7 +343,7 @@
       "id": "pub_2026_icml_sparse_tangent_portfolio",
       "year": 2026,
       "event_date": "2026-07-06",
-      "authors": "Haeun Jeon†, Seunghoon Choi†, Hyunglip Bae, Yongjae Lee**, Woo Chang Kim*",
+      "authors": "Haeun Jeon†, Seunghoon Choi†, Hyunglip Bae, Yongjae Lee*, Woo Chang Kim*",
       "author_ids": [
         "yongjae-lee"
       ],
@@ -399,7 +399,7 @@
       "id": "pub_2026_acl_industry_llm_risk_manager",
       "year": 2026,
       "event_date": "2026-07-02",
-      "authors": "Sumin Kim, Minjae Kim, Jihoon Kwon, Yoon Kim, Nicole Kagan, Joo Won Lee, Oscar Levy, Alejandro Lopez-Lira, Yongjae Lee**, Chanyeol Choi*",
+      "authors": "Sumin Kim, Minjae Kim, Jihoon Kwon, Yoon Kim, Nicole Kagan, Joo Won Lee, Oscar Levy, Alejandro Lopez-Lira, Yongjae Lee*, Chanyeol Choi*",
       "author_ids": [
         "yongjae-lee"
       ],
@@ -425,7 +425,7 @@
       "id": "pub_2027_aaai_workshop_mandate_bench",
       "year": 2027,
       "event_date": "2027-02-22",
-      "authors": "Suyeol Yun†, Hoyoung Lee†, Jack Haverty, Yunju Cho, Ivan Leo, Janie Gu, Chanyeol Choi*, Yongjae Lee*",
+      "authors": "Suyeol Yun†, Hoyoung Lee†, Jack Haverty, Yunju Cho, Ivan Leo, Janie Gu, Chanyeol Choi*, Yongjae Lee**",
       "author_ids": [
         "hoyoung-lee",
         "yongjae-lee"
@@ -451,7 +451,7 @@
       "id": "pub_2027_aaai_workshop_finautorubric",
       "year": 2027,
       "event_date": "2027-02-22",
-      "authors": "Hoyoung Lee†, Suyeol Yun†, Jack Haverty, Yunju Cho, Meesong Kim, Daekyung Park, Sumin Kim, Jihoon Kwon, Jasmine Jia Geng, Andrew Chin, Yin Luo, Edward Tong, Yu Yu, Zach Golkhou, Minkyu Kim, Igor Halperin, Young Cha, Alejandro Lopez-Lira, Chanyeol Choi*, Yongjae Lee*",
+      "authors": "Hoyoung Lee†, Suyeol Yun†, Jack Haverty, Yunju Cho, Meesong Kim, Daekyung Park, Sumin Kim, Jihoon Kwon, Jasmine Jia Geng, Andrew Chin, Yin Luo, Edward Tong, Yu Yu, Zach Golkhou, Minkyu Kim, Igor Halperin, Young Cha, Alejandro Lopez-Lira, Chanyeol Choi*, Yongjae Lee**",
       "author_ids": [
         "hoyoung-lee",
         "yongjae-lee"
@@ -477,7 +477,7 @@
       "id": "pub_2026_icaif_workshop_llm_advice",
       "year": 2026,
       "event_date": "2026-11-14",
-      "authors": "Yu Jeong Lee, Sujin Jung, Jaeho Jo, Junyoung Kwon, Sangjin Jin, Yongjae Lee",
+      "authors": "Yu Jeong Lee, Sujin Jung, Jaeho Jo, Junyoung Kwon, Sangjin Jin, Yongjae Lee**",
       "author_ids": [
         "sujin-jung",
         "jaeho-jo",
@@ -585,7 +585,7 @@
       "id": "pub_2025_icaif_workshop_timeseries",
       "year": 2025,
       "event_date": "2025-11-15",
-      "authors": "Sangjin Jin†, Suhwan Park†, Kangmin Kim, Inwoo Tae, Juchan Kim, Hoyoung Lee, Junhyeong Lee, Yongjae Lee*",
+      "authors": "Sangjin Jin†, Suhwan Park†, Kangmin Kim, Inwoo Tae, Juchan Kim, Hoyoung Lee, Junhyeong Lee, Yongjae Lee**",
       "author_ids": [
         "sangjin-jin",
         "suhwan-park",
@@ -2020,7 +2020,7 @@
     {
       "id": "pub_2024_aaai_workshop_tgn",
       "year": 2024,
-      "authors": "Yejin Kim†, Youngbin Lee†, Jingwei Yuan, Annika Lee, Yongjae Lee*",
+      "authors": "Yejin Kim†, Youngbin Lee†, Jingwei Yuan, Annika Lee, Yongjae Lee**",
       "author_ids": [
         "youngbin-lee",
         "yejin-kim",
@@ -2044,7 +2044,7 @@
     {
       "id": "pub_2024_aaai_workshop_anomaly",
       "year": 2024,
-      "authors": "Yejin Kim†, Youngbin Lee†, Minyoung Choe, Sungju Oh, Yongjae Lee*",
+      "authors": "Yejin Kim†, Youngbin Lee†, Minyoung Choe, Sungju Oh, Yongjae Lee**",
       "author_ids": [
         "youngbin-lee",
         "yejin-kim",
@@ -2069,7 +2069,7 @@
     {
       "id": "pub_2023_icaif_workshop_contrastive",
       "year": 2023,
-      "authors": "Youngbin Lee, Yejin Kim, Joohwan Hong*, Yongjae Lee*",
+      "authors": "Youngbin Lee†, Yejin Kim†, Joohwan Hong*, Yongjae Lee**",
       "author_ids": [
         "youngbin-lee",
         "yejin-kim",
@@ -2372,7 +2372,7 @@
     {
       "id": "pub_wp_cross_sectional_retrieval",
       "year": "working_paper",
-      "authors": "Hyeongmin Lee, Chanyeol Choi, Jihoon Kwon, Yoon Kim, Alejandro Lopez-Lira, Wonbin Ahn, Yongjae Lee",
+      "authors": "Hyeongmin Lee*, Chanyeol Choi, Jihoon Kwon, Yoon Kim, Alejandro Lopez-Lira, Wonbin Ahn, Yongjae Lee",
       "author_ids": [
         "yongjae-lee"
       ],
