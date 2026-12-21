@@ -336,4 +336,9 @@
 .research-motion .rm-fill-acc { fill: #F5B041; stroke: none; }
 .research-motion .rm-fill-alt { fill: #7FB2FF; stroke: none; }
 .research-motion .rm-band { fill: rgba(255,255,255,.12); stroke: rgba(255,255,255,.3); stroke-width: 1; }
+/* Two-card rows keep the panel height of three-card rows; the drawing is centred in the wider panel. */
+@media (min-width: 901px) {
+    .research-motion-row[data-count="2"] .research-motion { container-type: inline-size; }
+    .research-motion-row[data-count="2"] .research-motion svg { height: calc((200cqw - 1.25rem) / 3 * 0.625); }
+}
 @media (max-width: 900px) { .research-motion-row[data-count] { grid-template-columns: 1fr; } .research-motion-caption { min-height: 0; } }
