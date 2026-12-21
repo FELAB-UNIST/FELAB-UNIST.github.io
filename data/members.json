@@ -299,7 +299,8 @@
           {
             "title": "Best Poster Award",
             "organization": "7th ACM International Conference on AI in Finance (ICAIF'26)",
-            "year": "November 2026"
+            "year": "November 2026",
+            "paper": "From Hindsight to Foresight: Adapting Reusable Reasoning Structures from Recurring Financial Events"
           },
           {
             "title": "Outstanding Faculty Award for International Visibility (UNITE Award)",
@@ -321,7 +322,8 @@
           {
             "title": "Best Poster Award",
             "organization": "4th ACM International Conference on AI in Finance (ICAIF'23)",
-            "year": "November 2023"
+            "year": "November 2023",
+            "paper": "LLMs Analyzing Analysts: Do BERT and GPT Extract More Value from Financial Analyst Reports?"
           },
           {
             "title": "Outstanding Faculty Award (in Education)",
