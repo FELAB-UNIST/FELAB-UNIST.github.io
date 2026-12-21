@@ -192,6 +192,7 @@ const ResearchManager = {
                     </div>
                     <p class="research-theme-description">${this.escape(theme.description)}</p>
                 </div>
+                <figure class="research-motion" data-theme="${this.escapeAttribute(theme.id)}"></figure>
                 <div class="research-subtheme-list">
                     ${theme.subthemes.map((subtheme, index) => `
                         <article class="research-subtheme-card">
@@ -204,6 +205,7 @@ const ResearchManager = {
                 </div>
             </section>
         `).join('');
+        if (typeof ResearchMotion !== 'undefined') ResearchMotion.mountAll(root);
     },
 
     renderReviews() {
