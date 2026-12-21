@@ -13,6 +13,7 @@
     },
     {
       "id": "kakaobank-multi-agent-debate-2026",
+      "overview_figure": true,
       "status": "ongoing",
       "title_kr": "Multi-Agent Debate 기반 금융 의사결정 예측 및 신뢰도 개선 연구",
       "title_en": "Multi-Agent Debate-based Financial Decision Prediction and Reliability Improvement",
@@ -24,6 +25,7 @@
     },
     {
       "id": "lg-ai-llm-market-2025",
+      "overview_figure": true,
       "status": "ongoing",
       "title_kr": "EXAONE-BI 고도화를 위한 투자 성향 맞춤형 LLM 및 Market Representation 공동연구",
       "title_en": "Developing Investment-Style-Customized LLM and Market Representation for EXAONE-BI",
@@ -57,6 +59,7 @@
     },
     {
       "id": "hanwha-life-portfolio-2026",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "AI 기반 퇴직연금 포트폴리오 산학협력연구",
       "title_en": "AI-based Retirement Pension Portfolio Research",
@@ -80,6 +83,7 @@
     },
     {
       "id": "seed-2025",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "개인투자자의 다양한 투자 선호를 고려한 개인 맞춤형 자산관리 모형 개발",
       "title_en": "Development and Evaluation of a Synthetic Data Generation Model for Credit Information",
@@ -92,6 +96,7 @@
     },
     {
       "id": "credit-synthetic-data-2024",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "신용정보 합성데이터 생성 모형 개발 및 평가",
       "title_en": "Development and Evaluation of a Synthetic Data Generation Model for Credit Information",
@@ -103,6 +108,7 @@
     },
     {
       "id": "dynamic-embedding-tae-2024",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "(태인우) 금융 텍스트 데이터의 시간적 변화를 포착하는 동적 임베딩 기법 개발 및 분석",
       "title_en": "Dynamic Embedding Techniques for Capturing Temporal Changes in Financial Text Data",
@@ -115,6 +121,7 @@
     },
     {
       "id": "aml-ai-system-2024",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "자금세탁 등 의심거래 분석 시스템 인공지능(AI) 적용방안 연구",
       "title_en": "Study on the Application of Artificial Intelligence (AI) in Suspicious Transaction Monitoring Systems for Money Laundering",
@@ -126,6 +133,7 @@
     },
     {
       "id": "household-finance-ai-2022",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "가계 금융활동 분석을 위한 인공지능 모델 및 맞춤형 생애주기 자산관리 최적화 모형 개발",
       "title_en": "Development of AI Models for Household Financial Activity Analysis and Personalized Life-cycle Asset Management Optimization",
@@ -138,6 +146,7 @@
     },
     {
       "id": "kb-trading-classification-2024",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "개인고객 투자성향 및 종목섹터 분류 모델",
       "title_en": "Classification Models for Trading Styles of Individual Investors and Sectors of Stocks",
@@ -149,6 +158,7 @@
     },
     {
       "id": "policy-mortgage-xai-2023",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "설명가능 인공지능기법을 활용한 정책모기지 정보제공 기능 개선 방안 검토",
       "title_en": "Review of Policy Mortgage Information Service Improvement Using Explainable AI Techniques",
@@ -160,6 +170,7 @@
     },
     {
       "id": "news-keyword-extraction-2023",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "AI 기반 뉴스 연관 키워드 추출 모형 개발",
       "title_en": "Development of AI-based News Related Keyword Extraction Model",
@@ -172,6 +183,7 @@
     },
     {
       "id": "direct-indexing-ncsoft-2022",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "다이렉트 인덱싱을 위한 인공지능 기반 맞춤형 지수 추종 모형 개발",
       "title_en": "Development of AI-based Customized Index Tracking Model for Direct Indexing",
@@ -184,6 +196,7 @@
     },
     {
       "id": "financial-health-hwang-2022",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "(황윤태) 가계 금융 건강지수를 통한 맞춤형 자산관리 프로세스",
       "title_en": "Personalized Asset Management Process through Household Financial Health Index",
@@ -196,6 +209,7 @@
     },
     {
       "id": "crypto-nft-bithumb-2022",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "암호화폐 시계열 클러스터링 분석 및 NFT 상품 추천 시스템 연구",
       "title_en": "Time-series Clustering Analysis of Cryptocurrencies and Development of Recommendation System for Non-Fungible Tokens",
@@ -207,6 +221,7 @@
     },
     {
       "id": "energy-demand-keei-2021",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "에너지 수요 전망을 위한 딥러닝 모형개발 연구",
       "title_en": "Development of Deep Learning Model for Energy Demand Forecasting",
@@ -219,6 +234,7 @@
     },
     {
       "id": "market-simulator-ncsoft-2021",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "생성 모델 기반의 시장 지표 시뮬레이터 개발",
       "title_en": "Development of Market Indicator Simulator based on Generative Models",
@@ -231,6 +247,7 @@
     },
     {
       "id": "individual-investor-nrf-2021",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "빅 데이터 기반 개인투자자 투자 유형 분석: 행동경제학을 중심으로",
       "title_en": "Big data analysis of individual investor's trading patterns: focused on the behavioral economics",
@@ -243,6 +260,7 @@
     },
     {
       "id": "medical-expenditure-ai-2021",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "인공지능 기반 생애주기 의료비 관리",
       "title_en": "AI-driven lifetime medical expenditure management",
@@ -255,6 +273,7 @@
     },
     {
       "id": "mobile-clinic-kaist-2020",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "이동식 감염병원 최적 의사 결정 모델링",
       "title_en": "Optimal Decision Making System for Mobility Clinic Module",
@@ -267,6 +286,7 @@
     },
     {
       "id": "disaster-recovery-kdata-2020",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "가구 재무건강 측정 인공지능 모델을 통한 효율적인 긴급 재난 지원 체계 연구",
       "title_en": "A Research on Efficient Disaster Recovery based on an Artificial Intelligence Model for Household Financial Health Check",
@@ -279,6 +299,7 @@
     },
     {
       "id": "maritime-logistics-upa-2019",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "항만물류 경제인덱스: 도입효과 분석 및 기초모델 개발",
       "title_en": "Maritime Logistics Index: Introduction Effect Analysis and Basic Model Development",
@@ -291,6 +312,7 @@
     },
     {
       "id": "wealth-management-fintech-2019",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "자산관리 FinTech 핵심기술: 개인의 생애주기 자산관리를 위한 대형 추계적 최적화 방법론 개발 및 활용 연구",
       "title_en": "Core Technology for Wealth Management FinTech: Development of Large-scale Stochastic Programming Frameworks for Personalized Life-time Financial Planning",
@@ -303,6 +325,7 @@
     },
     {
       "id": "financial-engineering-theory-2018",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "데이터 경제 시대의 금융공학 이론 및 기법 연구",
       "title_en": "A Research on the Finance Engineering Theory and Methodologies in the Era of Data Economy",
@@ -315,6 +338,7 @@
     },
     {
       "id": "individual-investment-activation-2016",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "증권시장 장기침체 방지를 위한 개인투자 활성화 방안에 대한 연구",
       "title_en": "Individual investment activation plan research to avoid long-term stock market stagnation",
