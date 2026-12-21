@@ -216,14 +216,14 @@
             {
               "role": "Subcommittee Member (분과위원)",
               "organization": "Public AX Subcommittee (공공AX분과)",
-              "group": "Presidential Committee of National AI Strategy (국가인공지능전략위원회)",
+              "group": "Presidential Committee of National AI Strategy (대통령직속 국가인공지능전략위원회)",
               "period": "Apr 2026 - Present",
               "url": ""
             },
             {
               "role": "Subcommittee Member (분과위원)",
               "organization": "Education Task Force (교육 TF)",
-              "group": "Presidential Committee of National AI Strategy (국가인공지능전략위원회)",
+              "group": "Presidential Committee of National AI Strategy (대통령직속 국가인공지능전략위원회)",
               "period": "Oct 2025 - Mar 2026",
               "url": ""
             },
@@ -645,7 +645,7 @@
               },
               {
                 "type": "Invited",
-                "event": "Presidential Committee of National AI Strategy (국가인공지능전략위원회), Seoul, Korea",
+                "event": "Presidential Committee of National AI Strategy (대통령직속 국가인공지능전략위원회), Seoul, Korea",
                 "date": "December 2025",
                 "links": [
                   {
