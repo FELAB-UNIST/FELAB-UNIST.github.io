@@ -2,6 +2,7 @@
   "projects": [
     {
       "id": "kftc-aml-network-2026-aug",
+      "overview_figure": true,
       "status": "ongoing",
       "title_kr": "AI 기반 지급결제 네트워크 분석을 활용한 자금세탁 의심거래 탐지 고도화 연구",
       "title_en": "Enhancing Suspicious Money Laundering Transaction Detection Using AI-based Payment Network Analysis",
@@ -37,6 +38,7 @@
     },
     {
       "id": "kcis-synthetic-data-automation-2026",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "합성데이터 생성 자동화 모델 고도화",
       "title_en": "Advanced Automation Model for Synthetic Data Generation",
@@ -48,6 +50,7 @@
     },
     {
       "id": "kftc-aml-network-2026",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "AI 기반 지급결제 네트워크 분석을 활용한 자금세탁 의심거래 탐지고도화 연구",
       "title_en": "Enhancing Suspicious Money Laundering Transaction Detection Using AI-based Payment Network Analysis",
@@ -71,6 +74,7 @@
     },
     {
       "id": "jeonse-fraud-2025",
+      "overview_figure": true,
       "status": "completed",
       "title_kr": "전세사기 사전탐지 모델 연구",
       "title_en": "Research on Pre-detection Model for Jeonse (Lease) Fraud",
