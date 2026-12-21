@@ -16,6 +16,7 @@ const PublicationsManager = {
         await this.loadData();
         this.render();
         this.renderSectionNav();
+        this.renderSectionStrip();
         this.initSearch();
         this.initCiteModal();
         this.updateDetailedStats();
@@ -267,6 +268,97 @@ const PublicationsManager = {
         this.updateSectionNav = update;
         window.addEventListener('scroll', this.navScrollHandler, { passive: true });
         window.addEventListener('resize', this.navScrollHandler);
+        update();
+    },
+
+    // Small screens: a horizontal strip of categories that stays under the header,
+    // like the section strip on member profiles.
+    renderSectionStrip() {
+        const strip = document.getElementById('publications-section-strip');
+        if (!strip) return;
+        if (this.stripScrollHandler) {
+            window.removeEventListener('scroll', this.stripScrollHandler);
+            window.removeEventListener('resize', this.stripScrollHandler);
+            this.stripScrollHandler = null;
+        }
+        const labels = {
+            'section-book': 'Book',
+            'section-conference-journal': 'Conference & Journal',
+            'section-workshop': 'Workshop & Bridge',
+            'section-non-refereed': 'Non-Refereed',
+            'section-working': 'Working Papers'
+        };
+        const sections = [...document.querySelectorAll('#publication-list .publication-type-section')]
+            .filter(section => section.querySelector('h2'));
+        if (sections.length < 2) {
+            strip.classList.add('hidden');
+            return;
+        }
+        strip.innerHTML = `
+            <ul class="flex gap-2">
+                ${sections.map((section, index) => `
+                    <li>
+                        <button type="button" data-strip-index="${index}"
+                            class="profile-nav-item whitespace-nowrap text-sm rounded-full px-3 py-1 bg-gray-100 text-gray-600 transition-colors">
+                            ${labels[section.id] || section.querySelector('h2').textContent.trim()}
+                        </button>
+                    </li>
+                `).join('')}
+            </ul>
+        `;
+        strip.classList.remove('hidden');
+
+        const header = document.getElementById('main-header');
+        const headerHeight = () => (header ? header.offsetHeight : 0);
+        const offset = () => headerHeight() + strip.offsetHeight + 12;
+        const buttons = [...strip.querySelectorAll('button[data-strip-index]')];
+        const shown = (section) => section.offsetParent !== null;
+
+        buttons.forEach((button, index) => button.addEventListener('click', () => {
+            const top = sections[index].getBoundingClientRect().top + window.scrollY - offset();
+            window.scrollTo({ top, behavior: 'smooth' });
+        }));
+
+        let activeIndex = -1;
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            if (!strip.isConnected) {
+                window.removeEventListener('scroll', this.stripScrollHandler);
+                window.removeEventListener('resize', this.stripScrollHandler);
+                return;
+            }
+            strip.style.top = `${headerHeight()}px`;
+            // Search can hide whole categories: hide their chips too.
+            buttons.forEach((button, i) => { button.parentElement.hidden = !shown(sections[i]); });
+            const line = offset() + 8;
+            let index = -1;
+            sections.forEach((section, i) => {
+                if (shown(section) && section.getBoundingClientRect().top <= line) index = i;
+            });
+            if (index === activeIndex) return;
+            activeIndex = index;
+            buttons.forEach((button, i) => button.classList.toggle('is-active', i === index));
+            const button = buttons[index];
+            if (button && strip.offsetParent !== null) {
+                strip.scrollTo({ left: button.offsetLeft - (strip.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
+            }
+        };
+        this.stripScrollHandler = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+        // Search re-filters the list and then refreshes the sidebar: refresh the strip with it.
+        const refreshSidebar = this.updateSectionNav;
+        this.updateSectionNav = () => {
+            if (refreshSidebar) refreshSidebar();
+            activeIndex = -2;
+            update();
+        };
+        window.addEventListener('scroll', this.stripScrollHandler, { passive: true });
+        window.addEventListener('resize', this.stripScrollHandler);
         update();
     },
 
