@@ -14,6 +14,7 @@ const ProjectsManager = {
         this.render();
         this.initSearch();
         this.initFilters();
+        this.initOverview();
         this.updateStatistics();
         this.initialized = true;
     },
@@ -181,8 +182,74 @@ const ProjectsManager = {
                         ${keywordsHtml}
                     </div>
                 ` : ''}
+
+                ${project.overview_figure ? this.createOverviewHTML(project) : ''}
             </div>
         `;
+    },
+
+    createOverviewHTML(project) {
+        return `
+            <div class="project-overview mt-4 pt-4 border-t border-gray-100">
+                <button type="button" class="overview-toggle inline-flex items-center gap-1.5 text-sm font-medium text-brand-accent hover:underline" aria-expanded="false">
+                    <svg class="overview-chevron w-4 h-4 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                    <span class="overview-toggle-label">Overview 펼치기</span>
+                </button>
+                <div class="overview-panel hidden mt-4">
+                    <div class="flex justify-end gap-2 mb-3">
+                        <button type="button" class="overview-lang px-3 py-1 text-xs font-medium bg-brand-accent text-white rounded-lg transition-all" data-lang="ko">한국어</button>
+                        <button type="button" class="overview-lang px-3 py-1 text-xs font-medium bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-all" data-lang="en">English</button>
+                    </div>
+                    <img class="overview-image w-full h-auto rounded-lg border border-gray-200"
+                         data-base="/public/images/projects/${project.id}"
+                         alt="${project.title_kr} overview">
+                </div>
+            </div>
+        `;
+    },
+
+    initOverview() {
+        const container = document.getElementById('project-list');
+        if (!container || container.dataset.overviewBound) return;
+        container.dataset.overviewBound = 'true';
+
+        container.addEventListener('click', (e) => {
+            const toggle = e.target.closest('.overview-toggle');
+            if (toggle) {
+                const wrapper = toggle.closest('.project-overview');
+                const panel = wrapper.querySelector('.overview-panel');
+                const image = wrapper.querySelector('.overview-image');
+                const isOpen = panel.classList.toggle('hidden') === false;
+
+                // Load the Korean version by default on first open
+                if (isOpen && !image.getAttribute('src')) {
+                    image.src = `${image.dataset.base}_ko.webp`;
+                }
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                toggle.querySelector('.overview-chevron').classList.toggle('rotate-180', isOpen);
+                toggle.querySelector('.overview-toggle-label').textContent = isOpen ? 'Overview 접기' : 'Overview 펼치기';
+                return;
+            }
+
+            const langBtn = e.target.closest('.overview-lang');
+            if (langBtn) {
+                const wrapper = langBtn.closest('.project-overview');
+                const image = wrapper.querySelector('.overview-image');
+                const lang = langBtn.dataset.lang;
+
+                wrapper.querySelectorAll('.overview-lang').forEach(b => {
+                    b.classList.remove('bg-brand-accent', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                langBtn.classList.add('bg-brand-accent', 'text-white');
+                langBtn.classList.remove('bg-gray-200', 'text-gray-700');
+
+                image.src = `${image.dataset.base}_${lang}.webp`;
+                image.alt = lang === 'en' ? 'Project overview (English)' : 'Project overview (Korean)';
+            }
+        });
     },
     
     formatParticipants(participants) {
