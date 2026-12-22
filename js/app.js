@@ -50,7 +50,7 @@ const App = {
     // in-page anchor and must be left alone: routing it would 404 and fall back
     // to home, which resets the scroll position.
     pages: ['home', 'members', 'publications', 'research', 'projects',
-            'activities', 'journal-club', 'news', 'join-us'],
+            'activities', 'journal-club', 'news', 'join-us', 'guide'],
 
     isPageHash(hash) {
         return this.pages.includes(hash);
@@ -207,7 +207,8 @@ const App = {
                     'projects': 'Research Projects',
                     'journal-club': 'Journal Club',
                     'news': 'News & Announcements',
-                    'join-us': 'Contact Us'
+                    'join-us': 'Contact Us',
+                    'guide': 'Research & Writing Guide'
                 };
                 document.title = `${titles[page] || page} | UNIST Financial Engineering Lab`;
             }
@@ -348,6 +349,12 @@ const App = {
             case 'news':
                 if (typeof NewsManager !== 'undefined') {
                     NewsManager.init();
+                }
+                break;
+
+            case 'guide':
+                if (typeof GuideManager !== 'undefined') {
+                    GuideManager.init();
                 }
                 break;
         }
