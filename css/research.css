@@ -327,10 +327,10 @@
 /* Two-card rows use the same card width as three-card rows, centred. */
 .research-motion-row[data-count="2"] { grid-template-columns: repeat(2, calc((100% - 2.5rem) / 3)); justify-content: center; }
 .research-motion-row[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.research-motion { display: flex; flex-direction: column; margin: 0; border-radius: .75rem; overflow: hidden; --rm-ink: #1E293B; --rm-dim: #B6C2D3; --rm-acc: #2563EB; --rm-alt: #E8912D; border: 1px solid #DCE5F2; background: #F3F7FE; box-shadow: 0 6px 18px rgba(11,18,32,.05); }
+.research-motion { display: flex; flex-direction: column; margin: 0; border-radius: .75rem; overflow: hidden; --rm-ink: #0F1B33; --rm-dim: #8199BD; --rm-acc: #1D4ED8; --rm-alt: #E07B12; border: 1px solid #C9D8F0; background: #DCE8FC; box-shadow: 0 6px 18px rgba(11,18,32,.05); }
 .research-motion svg { display: block; width: 72%; height: auto; margin: .35rem auto 0; }
 .home-research-card.research-motion svg { width: 100%; margin: 0; }
-.research-motion figcaption { position: relative; flex: 1; display: flex; flex-direction: column; gap: .4rem; padding: .9rem 1.1rem 1rem; border-top: 1px solid #E2E9F4; background: #fff; color: #475569; }
+.research-motion figcaption { position: relative; flex: 1; display: flex; flex-direction: column; gap: .4rem; padding: .9rem 1.1rem 1rem; border-top: 1px solid #C9D8F0; background: #fff; color: #475569; }
 .research-motion-title { margin: 0; padding-right: 5rem; display: flex; gap: .55rem; align-items: baseline; color: var(--brand-navy); font-size: .875rem; line-height: 1.4; }
 .research-motion-title span { color: var(--rm-acc); font-size: .75rem; font-weight: 700; flex: none; }
 .research-motion-title strong { font-weight: 600; }
@@ -340,26 +340,26 @@
 .research-motion-dot[aria-current="true"] { background: var(--rm-acc); transform: scale(1.25); }
 .research-motion-toggle { margin-left: .25rem; width: 24px; height: 24px; padding: 0; border: 1px solid #CBD5E1; border-radius: 50%; background: transparent; color: #475569; font-size: .5rem; line-height: 1; cursor: pointer; }
 .research-motion-toggle:hover { border-color: var(--rm-acc); }
-.research-motion text { font-size: 13px; font-weight: 500; }
+.research-motion text { font-size: 13px; font-weight: 600; }
 .research-motion .rm-text { fill: var(--rm-ink); }
 .research-motion .rm-text-acc { fill: var(--rm-acc); }
 .research-motion .rm-tiny { font-size: 11.5px; }
 .research-motion .rm-strong { font-size: 14px; font-weight: 700; }
 .research-motion .rm-bold { font-weight: 700; }
 .research-motion .rm-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
-.research-motion .rm-line { fill: none; stroke: #334155; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.research-motion .rm-line { fill: none; stroke: #1E2B45; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .research-motion .rm-dim { fill: none; stroke: var(--rm-dim); stroke-width: 1.25; }
-.research-motion .rm-acc { fill: none; stroke: var(--rm-acc); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.research-motion .rm-alt { fill: none; stroke: var(--rm-alt); stroke-width: 1.5; stroke-linecap: round; }
-.research-motion .rm-word { stroke-width: 3; opacity: .55; }
+.research-motion .rm-acc { fill: none; stroke: var(--rm-acc); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.research-motion .rm-alt { fill: none; stroke: var(--rm-alt); stroke-width: 1.9; stroke-linecap: round; }
+.research-motion .rm-word { stroke-width: 3; opacity: .7; }
 .research-motion .rm-acc.rm-word { opacity: 1; }
 .research-motion .rm-thick { stroke-width: 2.5; }
 .research-motion .rm-heavy { stroke-width: 5; }
 .research-motion .rm-dash { stroke-dasharray: 4 5; }
-.research-motion .rm-fill { fill: #334155; stroke: none; }
+.research-motion .rm-fill { fill: #1E2B45; stroke: none; }
 .research-motion .rm-fill-acc { fill: var(--rm-acc); stroke: none; }
 .research-motion .rm-fill-alt { fill: var(--rm-alt); stroke: none; }
-.research-motion .rm-band { fill: rgba(37,99,235,.09); stroke: #B9CBEA; stroke-width: 1; }
+.research-motion .rm-band { fill: rgba(37,99,235,.13); stroke: #9DB6E3; stroke-width: 1; }
 @media (min-width: 901px) {
     .research-motion-title { min-height: 2.8em; }
     .research-motion-caption { min-height: 6em; }

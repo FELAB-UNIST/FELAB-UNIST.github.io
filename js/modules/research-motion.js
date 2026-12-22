@@ -72,7 +72,7 @@ const ResearchMotion = (() => {
                     caption: 'Given the same balanced evidence and the same question, different LLMs lean different ways: each model brings its own preference.',
                     build(g) {
                         box(g, 20, 34, 140, 150);
-                        text(g, 32, 54, 'same prompt', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        text(g, 32, 54, 'same prompt', 'rm-text rm-tiny').setAttribute('opacity', 0.85);
                         const r = rng(4);
                         const evidence = [0, 1, 2, 3, 4, 5].map((i) => {
                             const y = 72 + i * 15, row = el('g', { opacity: 0 }, g);
@@ -97,7 +97,7 @@ const ResearchMotion = (() => {
                         });
                         box(g, 262, 196, 10, 10, 'rm-fill-acc', 2); text(g, 277, 205, 'buy', 'rm-text rm-tiny');
                         box(g, 318, 196, 10, 10, 'rm-fill-alt', 2); text(g, 333, 205, 'sell', 'rm-text rm-tiny');
-                        text(g, 388, 205, '10 runs each', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        text(g, 388, 205, '10 runs each', 'rm-text rm-tiny').setAttribute('opacity', 0.85);
                         const note = text(g, 240, 248, 'one set of evidence   \u2192   three different leanings', 'rm-text-acc rm-strong', 'middle');
                         const note2 = text(g, 240, 272, 'the tilt comes from the model, not from the facts', 'rm-text rm-tiny', 'middle');
                         return (p) => {
@@ -122,7 +122,7 @@ const ResearchMotion = (() => {
                         const context = ['one-off contract', 'after asset sale', 'payments delayed'];
                         const rowY = (i) => 76 + i * 44;
                         box(g, 20, 28, 150, 180);
-                        text(g, 32, 48, 'annual report', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        text(g, 32, 48, 'annual report', 'rm-text rm-tiny').setAttribute('opacity', 0.85);
                         facts.forEach((fact, i) => {
                             text(g, 32, rowY(i), fact, 'rm-text rm-tiny');
                             text(g, 32, rowY(i) + 16, `\u21b3 ${context[i]}`, 'rm-text-acc rm-tiny');
@@ -138,7 +138,7 @@ const ResearchMotion = (() => {
                         // The context line that should sit under each fact: shown as missing.
                         const ghosts = context.map((name, i) => {
                             const node = el('g', { opacity: 0 }, g), y = rowY(i) + 16;
-                            text(node, 322, y, `\u21b3 ${name}`, 'rm-text rm-tiny').setAttribute('opacity', 0.4);
+                            text(node, 322, y, `\u21b3 ${name}`, 'rm-text rm-tiny').setAttribute('opacity', 0.6);
                             ln(node, 320, y - 4, 322 + 7 * (name.length + 2), y - 4, 'rm-acc');
                             return node;
                         });
@@ -228,7 +228,7 @@ const ResearchMotion = (() => {
                         const report = el('g', { opacity: 0 }, g);
                         box(report, end[0], 110, 30, 40, 'rm-line', 4);
                         [0, 1, 2, 3].forEach((i) => ln(report, end[0] + 6, 120 + i * 7, end[0] + (i === 3 ? 16 : 24), 120 + i * 7, 'rm-line'));
-                        [[46, 'agent'], [150, 'find evidence'], [290, 'reason \u00b7 calculate'], [431, 'report']].forEach(([x, label]) => text(g, x, 224, label, 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.7));
+                        [[46, 'agent'], [150, 'find evidence'], [290, 'reason \u00b7 calculate'], [431, 'report']].forEach(([x, label]) => text(g, x, 224, label, 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.85));
                         ln(g, 20, 236, 460, 236, 'rm-dim');
                         const verdict1 = text(g, 24, 256, 'graded on the final answer only:   looks fine  \u2713', 'rm-text rm-tiny');
                         const verdict2 = text(g, 24, 278, 'graded on every branch:   6 of 8 checks  \u00b7  stale news reached the report', 'rm-text-acc rm-tiny');
@@ -270,7 +270,7 @@ const ResearchMotion = (() => {
                         const scan = box(g, 24, 0, 104, 16, 'rm-acc', 4);
                         ln(g, 132, 84, 162, 84, 'rm-dim');
                         const model = llm(g, 194, 84, 62, 44);
-                        text(g, 150, 134, 'signals', 'rm-text rm-tiny').setAttribute('opacity', 0.7);
+                        text(g, 150, 134, 'signals', 'rm-text rm-tiny').setAttribute('opacity', 0.85);
                         const series = walk(60, 9, 0.12);
                         const point = (i) => [266 + i * (194 / 59), 222 - series[i] * 160];
                         ln(g, 266, 232, 460, 232, 'rm-dim');
@@ -355,7 +355,7 @@ const ResearchMotion = (() => {
                     caption: 'What matters in the end is which stock gets bought. A forecast that is closer on the numbers can still pick the wrong one.',
                     build(g) {
                         text(g, 240, 22, 'task: buy the stock that will rise more', 'rm-text rm-tiny', 'middle');
-                        text(g, 240, 64, 'grey bars: what really happens  \u00b7  lines: the forecast', 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.7);
+                        text(g, 240, 64, 'grey bars: what really happens  \u00b7  lines: the forecast', 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.85);
                         const truth = [8, 6], base = 206, k = 9;
                         const panels = [
                             { x0: 30, title: 'forecast A', pred: [5, 7], err: '2.0%', start: 0.16, good: false },
