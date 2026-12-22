@@ -51,7 +51,6 @@ const HomeManager = {
                         <time class="home-row-date" datetime="${this.escape(news.date)}">${this.formatDate(news.date)}</time>
                         <span class="home-row-body">
                             <strong>${this.escape(news.title)}</strong>
-                            <span>${this.escape(news.summary)}</span>
                         </span>
                         <span class="home-row-tag">${categories[news.category] || 'News'}</span>
                     </a>
