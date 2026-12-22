@@ -280,36 +280,11 @@ const App = {
         
         switch(page) {
             case 'home':
-                // Initialize news carousel for home page
-                const initCarousel = () => {
-                    console.log('Attempting to initialize carousel...');
-                    
-                    if (typeof NewsCarousel === 'undefined') {
-                        console.error('NewsCarousel module not loaded!');
-                        return;
-                    }
-                    
-                    const carouselElement = document.getElementById('news-carousel');
-                    if (carouselElement) {
-                        console.log('Found carousel, resetting and initializing...');
-                        NewsCarousel.reset();
-                        
-                        Promise.resolve().then(() => {
-                            NewsCarousel.init().then(() => {
-                                console.log('Carousel initialized successfully');
-                            }).catch(err => {
-                                console.error('Carousel init failed:', err);
-                            });
-                        });
-                    } else {
-                        console.log('Carousel element not found, retrying in 500ms...');
-                        setTimeout(initCarousel, 500);
-                    }
-                };
-                
-                setTimeout(initCarousel, 300);
+                if (typeof HomeManager !== 'undefined') {
+                    HomeManager.init();
+                }
                 break;
-                
+
             case 'publications':
                 if (typeof PublicationsManager !== 'undefined') {
                     PublicationsManager.init();

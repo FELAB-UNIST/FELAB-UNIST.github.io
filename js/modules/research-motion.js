@@ -1129,6 +1129,7 @@ const ResearchMotion = (() => {
         panel.update = panel.scenes[panel.index].build(panel.group);
         panel.caption.textContent = panel.scenes[panel.index].caption;
         panel.dots.forEach((item, i) => item.setAttribute('aria-current', i === panel.index ? 'true' : 'false'));
+        (panel.steps || []).forEach((item, i) => item.setAttribute('aria-current', i === panel.scenes[panel.index].sub ? 'true' : 'false'));
         render(panel);
     };
 
@@ -1147,9 +1148,29 @@ const ResearchMotion = (() => {
     };
 
     const mount = (figure, order) => {
-        const list = (scenes[figure.dataset.theme] || [])[Number(figure.dataset.sub)];
-        if (!list) { figure.remove(); return; }
-        figure.innerHTML = `
+        // data-sub="all" (home page): one card per research area that plays
+        // every subtheme's scenes in turn and lists the subthemes as steps.
+        const themeMode = figure.dataset.sub === 'all';
+        const groups = scenes[figure.dataset.theme] || [];
+        const list = themeMode
+            ? groups.flatMap((group, sub) => group.map((scene) => ({ ...scene, sub })))
+            : groups[Number(figure.dataset.sub)];
+        if (!list || !list.length) { figure.remove(); return; }
+        let subTitles = [];
+        if (themeMode) { try { subTitles = JSON.parse(figure.dataset.subs || '[]'); } catch (error) { subTitles = []; } }
+        figure.innerHTML = themeMode ? `
+            <svg viewBox="0 0 480 300" role="img" aria-label="Animated illustration"><g class="research-motion-layer"></g></svg>
+            <figcaption>
+                <p class="research-motion-title"><span></span><strong></strong></p>
+                <p class="research-motion-statement"></p>
+                <ol class="research-motion-steps">
+                    ${groups.map((_, i) => `<li><button type="button" class="research-motion-step"></button></li>`).join('')}
+                </ol>
+                <p class="research-motion-caption" hidden></p>
+                <span class="research-motion-controls">
+                    <button type="button" class="research-motion-toggle" aria-label="Pause animation">&#10074;&#10074;</button>
+                </span>
+            </figcaption>` : `
             <svg viewBox="0 0 480 300" role="img" aria-label="Animated illustration"><g class="research-motion-layer"></g></svg>
             <figcaption>
                 <p class="research-motion-title"><span></span><strong></strong></p>
@@ -1165,8 +1186,16 @@ const ResearchMotion = (() => {
             figure, scenes: list, index: 0, elapsed: 0, paused: reduced, visible: false,
             layer: figure.querySelector('.research-motion-layer'),
             caption: figure.querySelector('.research-motion-caption'),
-            dots: [...figure.querySelectorAll('.research-motion-dot')]
+            dots: [...figure.querySelectorAll('.research-motion-dot')],
+            steps: [...figure.querySelectorAll('.research-motion-step')]
         };
+        if (themeMode) {
+            figure.querySelector('.research-motion-statement').textContent = figure.dataset.statement || '';
+            panel.steps.forEach((step, i) => {
+                step.textContent = subTitles[i] || `Topic ${i + 1}`;
+                step.addEventListener('click', () => setScene(panel, list.findIndex((scene) => scene.sub === i)));
+            });
+        }
         const toggle = figure.querySelector('.research-motion-toggle');
         const syncToggle = () => {
             toggle.innerHTML = panel.paused ? '&#9654;' : '&#10074;&#10074;';
