@@ -603,10 +603,10 @@ const ResearchManager = {
                     <span><i class="dot external"></i>External</span>
                 </div>
             </div>
+            <p class="research-network-note">Journal and conference publications only; workshop, working, bridge, and non-refereed papers are excluded. Frequent coauthors sit closer together. Select any node for details.</p>
             <div class="research-network-grid">
                 <div class="research-network-canvas">
                     <svg viewBox="${this.networkViewBox()}" role="img" aria-label="Interactive coauthor network"></svg>
-                    <div class="research-network-note">This network counts journal and conference publications only; workshop, working, bridge, and non-refereed papers are excluded. Frequent coauthors are placed closer together; select any node for details.</div>
                 </div>
                 <aside class="research-network-detail" aria-live="polite"></aside>
             </div>
@@ -631,6 +631,7 @@ const ResearchManager = {
             this.selectedAuthor = node.dataset.authorId;
             this.showAllPapers = false;
             this.updateNetwork();
+            this.revealNetworkDetail(root);
         });
 
         root.querySelector('svg').addEventListener('keydown', (event) => {
@@ -641,6 +642,7 @@ const ResearchManager = {
             this.selectedAuthor = node.dataset.authorId;
             this.showAllPapers = false;
             this.updateNetwork();
+            this.revealNetworkDetail(root);
         });
 
         // SVG has no z-index: paint order is document order, so a hovered node and
@@ -658,6 +660,13 @@ const ResearchManager = {
             const toggle = event.target.closest('button[data-show-all-papers]');
             if (toggle) {
                 this.showAllPapers = !this.showAllPapers;
+                this.updateNetwork();
+                return;
+            }
+            const person = event.target.closest('button[data-select-author]');
+            if (person) {
+                this.selectedAuthor = person.dataset.selectAuthor;
+                this.showAllPapers = false;
                 this.updateNetwork();
                 return;
             }
@@ -711,7 +720,11 @@ const ResearchManager = {
             return `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" class="${className}" stroke-width="${width}"></line>`;
         }).join('');
 
-        const nodesMarkup = this.graph.nodes.map((node) => {
+        // Paint order is document order: draw the selected node last so its
+        // label is never covered by a neighbour.
+        const paintOrder = [...this.graph.nodes].sort((a, b) =>
+            Number(selectedNode && a.id === selectedNode.id) - Number(selectedNode && b.id === selectedNode.id));
+        const nodesMarkup = paintOrder.map((node) => {
             const active = activeIds.has(node.id);
             const chosen = selectedNode && selectedNode.id === node.id;
             const filteredCount = node.papers.filter((paper) => this.area === 'all' || paper.category === this.area).length;
@@ -832,6 +845,7 @@ const ResearchManager = {
                 this.selectedAuthor = drag.node.id;
                 this.showAllPapers = false;
                 this.updateNetwork();
+                this.revealNetworkDetail(root);
             }
         };
         svg.addEventListener('pointerup', endDrag);
@@ -961,6 +975,16 @@ const ResearchManager = {
             .filter((paper) => this.area === 'all' || paper.category === this.area)
             .sort((a, b) => String(b.year).localeCompare(String(a.year)));
         const displayedPapers = this.showAllPapers ? selectedPapers : selectedPapers.slice(0, 6);
+        const nodeById = new Map(this.graph.nodes.map((item) => [item.id, item]));
+        const frequent = this.graph.links
+            .filter((link) => link.from === node.id || link.to === node.id)
+            .map((link) => ({
+                person: nodeById.get(link.from === node.id ? link.to : link.from),
+                count: link.papers.filter((paper) => this.area === 'all' || paper.category === this.area).length
+            }))
+            .filter((item) => item.person && item.count > 0)
+            .sort((a, b) => b.count - a.count || a.person.name.localeCompare(b.person.name))
+            .slice(0, 5);
         const collaborators = new Set(this.graph.links
             .filter((link) => link.from === node.id || link.to === node.id)
             .flatMap((link) => [link.from, link.to])
@@ -980,6 +1004,18 @@ const ResearchManager = {
                 <span>Research connections</span>
                 <div>${node.areas.map((id) => `<button type="button" data-area="${id}">${this.escape(this.categoryLabels[id])}</button>`).join('')}</div>
             </div>
+            ${frequent.length ? `
+                <div class="research-detail-frequent">
+                    <span>Frequent coauthors</span>
+                    <ul>${frequent.map(({ person, count }) => `
+                        <li><button type="button" data-select-author="${this.escapeAttribute(person.id)}">
+                            <i class="dot ${this.escapeAttribute(person.type)}"></i>
+                            <b>${this.escape(person.name)}</b>
+                            <small>${count} ${count === 1 ? 'paper' : 'papers'}</small>
+                        </button></li>
+                    `).join('')}</ul>
+                </div>
+            ` : ''}
         `;
 
         root.querySelector('.research-network-papers').innerHTML = `
@@ -1001,6 +1037,19 @@ const ResearchManager = {
                 ` : ''}
             </div>
         `;
+    },
+
+    // On stacked layouts the detail sits below the graph, out of view; bring it
+    // up after a node is picked so the change is visible.
+    revealNetworkDetail(root) {
+        if (!window.matchMedia('(max-width: 900px)').matches) return;
+        const detail = root.querySelector('.research-network-detail');
+        if (!detail) return;
+        const header = document.getElementById('main-header');
+        const offset = (header ? header.offsetHeight : 80) + 12;
+        const top = detail.getBoundingClientRect().top;
+        if (top < window.innerHeight * 0.6 && top >= offset) return;
+        window.scrollTo({ top: top + window.scrollY - offset, behavior: 'smooth' });
     },
 
     // "The 41st Annual AAAI Conference on ... (AAAI 2027)" -> "AAAI 2027";
