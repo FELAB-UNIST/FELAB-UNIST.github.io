@@ -51,7 +51,7 @@ const ResearchMotion = (() => {
         return [0, 1].map((k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]);
     };
 
-    // An LLM node: amber box with a spark and three "thinking" dots.
+    // An LLM node: accent box with a spark and three "thinking" dots.
     const llm = (g, cx, cy, w = 64, h = 44, label = '\u2726 LLM') => {
         box(g, cx - w / 2, cy - h / 2, w, h, 'rm-acc rm-thick', 10);
         text(g, cx, cy - 1, label, 'rm-text-acc rm-strong', 'middle');
