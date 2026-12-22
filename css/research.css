@@ -324,8 +324,8 @@
 
 /* Motion graphics: one card per subtheme, side by side */
 .research-motion-row { display: grid; gap: 1.25rem; margin: 0 0 2.75rem; }
-/* Two-card rows use the same card width as three-card rows and leave the rest empty. */
-.research-motion-row[data-count="2"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Two-card rows use the same card width as three-card rows, centred. */
+.research-motion-row[data-count="2"] { grid-template-columns: repeat(2, calc((100% - 2.5rem) / 3)); justify-content: center; }
 .research-motion-row[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .research-motion { display: flex; flex-direction: column; margin: 0; border-radius: .75rem; overflow: hidden; background: #16233F; box-shadow: 0 14px 32px rgba(11,18,32,.14); }
 .research-motion svg { display: block; width: 72%; height: auto; margin: .35rem auto 0; }
