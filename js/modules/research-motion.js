@@ -1187,6 +1187,43 @@ const ResearchMotion = (() => {
         else panel.visible = true;
     };
 
+    // Captions differ in length from scene to scene. Reserve room for the
+    // longest one so a card keeps the same height through the whole loop:
+    // side-by-side cards share one height, stacked cards (phones) each keep their own.
+    const fitCaptions = () => {
+        const live = panels.filter((panel) => panel.figure.isConnected);
+        const heights = live.map((panel) => {
+            const shown = panel.caption.textContent;
+            panel.caption.style.minHeight = '';
+            let tallest = 0;
+            panel.scenes.forEach((scene) => {
+                panel.caption.textContent = scene.caption;
+                tallest = Math.max(tallest, Math.ceil(panel.caption.getBoundingClientRect().height));
+            });
+            panel.caption.textContent = shown;
+            return tallest;
+        });
+        const shared = window.matchMedia('(min-width: 901px)').matches ? Math.max(0, ...heights) : 0;
+        live.forEach((panel, i) => { panel.caption.style.minHeight = `${shared || heights[i]}px`; });
+    };
+    let fitTimer = null;
+    let fitBound = false;
+    const scheduleFit = () => {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(fitCaptions, 120);
+    };
+    // Refit whenever a card's width changes (window resize, rotation, layout
+    // breakpoints). The fit only changes heights, so it cannot retrigger itself.
+    const widths = new WeakMap();
+    const sizeObserver = 'ResizeObserver' in window ? new ResizeObserver((entries) => {
+        let changed = false;
+        entries.forEach((entry) => {
+            const width = Math.round(entry.contentRect.width);
+            if (widths.get(entry.target) !== width) { widths.set(entry.target, width); changed = true; }
+        });
+        if (changed) scheduleFit();
+    }) : null;
+
     return {
         mountAll(root) {
             if (!observer && 'IntersectionObserver' in window) {
@@ -1195,6 +1232,13 @@ const ResearchMotion = (() => {
                 }), { rootMargin: '80px' });
             }
             root.querySelectorAll('.research-motion').forEach(mount);
+            fitCaptions();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCaptions);
+            if (sizeObserver) root.querySelectorAll('.research-motion').forEach((figure) => sizeObserver.observe(figure));
+            if (!fitBound) {
+                fitBound = true;
+                window.addEventListener('resize', scheduleFit);
+            }
             if (!frame && panels.length) { last = performance.now(); frame = requestAnimationFrame(tick); }
         }
     };
