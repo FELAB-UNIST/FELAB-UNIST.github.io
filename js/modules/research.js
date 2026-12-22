@@ -610,6 +610,7 @@ const ResearchManager = {
                 </div>
                 <aside class="research-network-detail" aria-live="polite"></aside>
             </div>
+            <div class="research-network-papers" aria-live="polite"></div>
         `;
 
         root.querySelector('.research-network-filters').addEventListener('click', (event) => {
@@ -653,7 +654,7 @@ const ResearchManager = {
         root.querySelector('svg').addEventListener('mouseover', raise);
         root.querySelector('svg').addEventListener('focusin', raise);
 
-        root.querySelector('.research-network-detail').addEventListener('click', (event) => {
+        const onDetailClick = (event) => {
             const toggle = event.target.closest('button[data-show-all-papers]');
             if (toggle) {
                 this.showAllPapers = !this.showAllPapers;
@@ -665,7 +666,9 @@ const ResearchManager = {
             this.area = button.dataset.area;
             this.showAllPapers = false;
             this.updateNetwork();
-        });
+        };
+        root.querySelector('.research-network-detail').addEventListener('click', onDetailClick);
+        root.querySelector('.research-network-papers').addEventListener('click', onDetailClick);
 
         this.startNetworkMotion(root);
         this.updateNetwork();
@@ -957,16 +960,18 @@ const ResearchManager = {
         const selectedPapers = node.papers
             .filter((paper) => this.area === 'all' || paper.category === this.area)
             .sort((a, b) => String(b.year).localeCompare(String(a.year)));
-        const displayedPapers = this.showAllPapers ? selectedPapers : selectedPapers.slice(0, 5);
+        const displayedPapers = this.showAllPapers ? selectedPapers : selectedPapers.slice(0, 6);
         const collaborators = new Set(this.graph.links
             .filter((link) => link.from === node.id || link.to === node.id)
             .flatMap((link) => [link.from, link.to])
             .filter((id) => id !== node.id)).size;
 
         root.querySelector('.research-network-detail').innerHTML = `
-            <p class="research-detail-kicker">Selected collaborator</p>
-            <h3>${this.escape(node.name)}</h3>
-            <p class="research-detail-affiliation">${this.escape(node.affiliation)}</p>
+            <div class="research-detail-head">
+                <p class="research-detail-kicker">Selected collaborator</p>
+                <h3>${this.escape(node.name)}</h3>
+                <p class="research-detail-affiliation">${this.escape(node.affiliation)}</p>
+            </div>
             <div class="research-detail-stats">
                 <div><strong>${selectedPapers.length}</strong><span>${this.area === 'all' ? 'total publications' : 'papers in this area'}</span></div>
                 <div><strong>${collaborators}</strong><span>direct coauthors</span></div>
@@ -975,8 +980,11 @@ const ResearchManager = {
                 <span>Research connections</span>
                 <div>${node.areas.map((id) => `<button type="button" data-area="${id}">${this.escape(this.categoryLabels[id])}</button>`).join('')}</div>
             </div>
+        `;
+
+        root.querySelector('.research-network-papers').innerHTML = `
             <div class="research-detail-papers">
-                <span>${this.escape(this.area === 'all' ? 'Publications' : this.categoryLabels[this.area])}</span>
+                <span>${this.escape(this.area === 'all' ? 'Publications' : this.categoryLabels[this.area])} · ${this.escape(node.name)}</span>
                 <ul>${displayedPapers.map((paper) => `
                     <li>
                         <small>${this.escape(paper.year)} · ${this.escape(this.categoryLabels[paper.category])}</small>
@@ -985,7 +993,7 @@ const ResearchManager = {
                             : this.escape(paper.title)}
                     </li>
                 `).join('')}</ul>
-                ${selectedPapers.length > 5 ? `
+                ${selectedPapers.length > 6 ? `
                     <button type="button" class="research-detail-toggle" data-show-all-papers aria-expanded="${this.showAllPapers}">
                         ${this.showAllPapers ? 'Show fewer publications' : `Show all ${selectedPapers.length} publications`}
                     </button>
