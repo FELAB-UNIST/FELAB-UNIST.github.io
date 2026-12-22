@@ -991,6 +991,7 @@ const ResearchManager = {
                         ${paper.link
                             ? `<a href="${this.escapeAttribute(paper.link)}" target="_blank" rel="noopener noreferrer">${this.escape(paper.title)}</a>`
                             : this.escape(paper.title)}
+                        ${paper.venue ? `<em>${this.escape(this.shortVenue(paper.venue))}</em>` : ''}
                     </li>
                 `).join('')}</ul>
                 ${selectedPapers.length > 6 ? `
@@ -1000,6 +1001,16 @@ const ResearchManager = {
                 ` : ''}
             </div>
         `;
+    },
+
+    // "The 41st Annual AAAI Conference on ... (AAAI 2027)" -> "AAAI 2027";
+    // journals keep their full name, minus a trailing non-English gloss.
+    shortVenue(venue) {
+        const text = String(venue || '').trim();
+        const match = text.match(/\(([^()]+)\)\s*$/);
+        if (!match) return text;
+        if (/^[A-Za-z][A-Za-z&\- ]*\s\d{4}$/.test(match[1].trim())) return match[1].trim();
+        return /[^\x00-\x7F]/.test(match[1]) ? text.slice(0, match.index).trim() : text;
     },
 
     escape(value) {

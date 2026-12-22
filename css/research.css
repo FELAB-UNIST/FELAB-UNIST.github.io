@@ -237,6 +237,7 @@
 .research-detail-papers li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 5px; height: 5px; border-radius: 50%; background: var(--research-teal); }
 .research-detail-papers li small { display: block; margin-bottom: .25rem; color: var(--research-mute); font-family: 'Inter', 'Noto Sans KR', sans-serif; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .research-detail-papers li a:hover { color: var(--research-blue); }
+.research-detail-papers li em { display: block; margin-top: .3rem; color: var(--research-soft); font-family: 'Inter', 'Noto Sans KR', sans-serif; font-size: .75rem; font-style: italic; line-height: 1.4; }
 .research-detail-toggle { display: block; width: auto; min-width: 260px; margin: 1rem auto 0; padding: .65rem .8rem; border: 1px solid var(--research-line); border-radius: .5rem; background: white; color: var(--research-blue); font-size: .75rem; font-weight: 600; cursor: pointer; }
 .research-detail-toggle:hover { border-color: var(--research-blue); background: #F4F7FF; }
 .research-network-state { min-height: 260px; display: flex; align-items: center; justify-content: center; gap: .75rem; color: var(--research-soft); font-size: .875rem; }
