@@ -324,10 +324,12 @@
 
 /* Motion graphics: one card per subtheme, side by side */
 .research-motion-row { display: grid; gap: 1.25rem; margin: 0 0 2.75rem; }
-.research-motion-row[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Two-card rows use the same card width as three-card rows and leave the rest empty. */
+.research-motion-row[data-count="2"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .research-motion-row[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .research-motion { display: flex; flex-direction: column; margin: 0; border-radius: .75rem; overflow: hidden; background: #16233F; box-shadow: 0 14px 32px rgba(11,18,32,.14); }
-.research-motion svg { display: block; width: 100%; height: auto; }
+.research-motion svg { display: block; width: 72%; height: auto; margin: .35rem auto 0; }
+.home-research-card.research-motion svg { width: 100%; margin: 0; }
 .research-motion figcaption { position: relative; flex: 1; display: flex; flex-direction: column; gap: .4rem; padding: .9rem 1.1rem 1rem; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.78); }
 .research-motion-title { margin: 0; padding-right: 5rem; display: flex; gap: .55rem; align-items: baseline; color: white; font-size: .875rem; line-height: 1.4; }
 .research-motion-title span { color: #F5B041; font-size: .75rem; font-weight: 700; flex: none; }
@@ -358,11 +360,8 @@
 .research-motion .rm-fill-acc { fill: #F5B041; stroke: none; }
 .research-motion .rm-fill-alt { fill: #7FB2FF; stroke: none; }
 .research-motion .rm-band { fill: rgba(255,255,255,.12); stroke: rgba(255,255,255,.3); stroke-width: 1; }
-/* Two-card rows keep the panel height of three-card rows; the drawing is centred in the wider panel. */
 @media (min-width: 901px) {
-    .research-motion-row[data-count="2"] .research-motion { container-type: inline-size; }
-    .research-motion-row[data-count="2"] .research-motion svg { height: calc((200cqw - 1.25rem) / 3 * 0.625); }
     .research-motion-title { min-height: 2.8em; }
     .research-motion-caption { min-height: 6em; }
 }
-@media (max-width: 900px) { .research-motion-row[data-count] { grid-template-columns: 1fr; } .research-motion-caption { min-height: 0; } }
+@media (max-width: 900px) { .research-motion-row[data-count] { grid-template-columns: 1fr; } .research-motion svg { width: 80%; } .research-motion-caption { min-height: 0; } }

@@ -521,16 +521,20 @@ details.talk-links > summary::-webkit-details-marker { display: none; }
 .home-row-wrap .home-row-body > span { white-space: normal; max-width: 52rem; }
 .home-row-tag { padding: .15rem .6rem; border-radius: 999px; background: rgba(37, 99, 235, .1); color: var(--brand-accent); font-size: .75rem; font-weight: 600; white-space: nowrap; }
 
-.home-research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-.home-research-card .research-motion-title { min-height: 0; padding-right: 2.5rem; font-size: 1rem; }
-.home-research-card .research-motion-statement { margin: 0; color: rgba(255,255,255,.78); font-size: .875rem; line-height: 1.5; }
-.research-motion-steps { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 0; padding: 0; list-style: none; }
-.research-motion-step { padding: .3rem .7rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: transparent; color: rgba(255,255,255,.7); font-size: .75rem; font-weight: 500; line-height: 1.35; text-align: left; cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.home-research-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.home-research-card figcaption { gap: .35rem; padding: .75rem .9rem .9rem; }
+.home-research-card .research-motion-title { min-height: 0; padding-right: 2rem; font-size: .9375rem; }
+@media (max-width: 1023.98px) { .home-research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.home-research-card .research-motion-statement { margin: 0; color: rgba(255,255,255,.72); font-size: .78125rem; line-height: 1.45; }
+.research-motion-steps { display: flex; flex-wrap: wrap; gap: .3rem; margin: .35rem 0 0; padding: 0; list-style: none; }
+.research-motion-step { padding: .2rem .55rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: transparent; color: rgba(255,255,255,.7); font-size: .6875rem; font-weight: 500; line-height: 1.35; text-align: left; cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
 .research-motion-step:hover { border-color: rgba(255,255,255,.55); color: #fff; }
 .research-motion-step[aria-current="true"] { border-color: #F5B041; background: rgba(245,176,65,.14); color: #F5B041; }
 
 @media (max-width: 767.98px) {
-    .home-research-grid { grid-template-columns: 1fr; }
+    /* Phones: one swipeable row instead of four stacked cards. */
+    .home-research-grid { display: flex; gap: .75rem; margin-right: -1rem; padding: 0 1rem .5rem 0; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .home-research-grid > .home-research-card { flex: 0 0 78%; scroll-snap-align: start; }
     .home-block-head h2 { font-size: 1.25rem; }
     .home-row { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; padding: .9rem 0; }
     .home-row-date { grid-column: 1; grid-row: 1; }
