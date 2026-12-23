@@ -1,6 +1,120 @@
 {
   "activities": [
     {
+        "id": "neurips-2026-atlanta",
+        "date": "2026-12-13",
+        "title": "2026 NeurIPS (Atlanta)",
+        "title_kr": "2026 NeurIPS (애틀랜타 🇺🇸)",
+        "location": "Atlanta, United States",
+        "type": "conference",
+        "featured": false,
+        "thumbnail": "./public/images/activities/neurips-2026-atlanta-cpr-poster.jpg",
+        "summary": "12월 11일부터 14일까지 미국 애틀랜타에 다녀왔습니다. 12월 13일 NeurIPS 2026 ML×OR 워크숍에서 의사결정 결과를 유지하면서 예측 정확도를 개선하는 CPR 연구를 포스터로 발표했습니다.",
+        "content": {
+            "overview": "글: 이준형<br><br>NeurIPS 2026이 열린 도시 중 하나인 미국 애틀랜타에 다녀왔습니다. 이번 출장의 주목적은 제가 연구하는 ML for Optimization 분야의 연구자들이 모이는 두 번째 ML×OR 워크숍에 참석하는 것이었습니다.",
+            "sections": [
+                {
+                    "type": "text",
+                    "title": "12/11 - 애틀랜타 도착과 연구 교류",
+                    "content": "도착한 날에는 학회장으로 향해 지난해 ICAIF에서 만난 스토니브룩대학교의 Haohan Xu와 커피를 마시며 금융 분야의 머신러닝 연구에 대해 이야기를 나눴습니다.\n\n이후 Kai Wang 교수님을 만나 앞으로 함께 연구해 볼 만한 주제와 진로에 대해 이야기를 나눴습니다."
+                },
+                {
+                    "type": "gallery",
+                    "title": "12/11 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-venue.jpg",
+                            "caption": "애틀랜타 NeurIPS 2026 학회장 입구"
+                        },
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-venue-booth.jpg",
+                            "caption": "학회장 전시 부스"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "12/12 - 애틀랜타 시내와 발표 준비",
+                    "content": "이날은 Agenthon이 열렸습니다. 시차와 AAAI 최종 원고 일정이 겹쳐 학회장에는 오래 머물지 못했습니다.\n\n저녁에는 애틀랜타에 사는 친구와 시내를 둘러본 뒤, 다음 날 포스터 발표와 최종 원고를 준비했습니다."
+                },
+                {
+                    "type": "gallery",
+                    "title": "12/12 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-city.jpg",
+                            "caption": "해 질 무렵 애틀랜타 시내"
+                        },
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-city-interior.jpg",
+                            "caption": "애틀랜타 시내에서 본 실내 풍경"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "12/13 - ML×OR 워크숍과 CPR 포스터 발표",
+                    "content": "이날은 ML×OR 워크숍이 열렸습니다. 초청 강연과 포스터 세션이 하루 동안 이어졌고, 의사결정 중심 학습(Decision-Focused Learning, DFL)에 관한 연구도 여럿 발표됐습니다. 워크숍의 출장 지원을 받아 현장 운영도 도왔습니다.\n\n포스터 세션에서는 이미 학습된 DFL 모델이 내리는 결정을 유지하면서 예측 정확도를 개선하는 Cone-constrained Prediction Recovery(CPR)를 소개했습니다. ICML에서 발표한 PEAR 연구를 알고 찾아온 연구자들과 CPR의 아이디어와 한계에 대해서도 이야기를 나눴습니다.\n\n📘: <strong>Recovering Predictions without Regretting Decisions: Cone-constrained Prediction Recovery for Decision-Focused Learning</strong> <a href=\"https://openreview.net/forum?id=PJcII1h5Kl\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brand-accent hover:underline\">(논문 링크)</a>\n\n👥: Junhyeong Lee, Sangjin Jin, Yongjae Lee"
+                },
+                {
+                    "type": "gallery",
+                    "title": "ML×OR 워크숍 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-workshop.jpg",
+                            "caption": "ML×OR 워크숍 초청 강연"
+                        }
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "title": "CPR 포스터 발표",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-cpr-poster.jpg",
+                            "caption": "ML×OR 워크숍에서 CPR 연구를 발표하는 이준형"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "",
+                    "content": "발표를 마친 뒤에는 Haohan과 조지아텍에서 운영연구를 공부하는 연구자와 함께 부대찌개와 족발을 먹으며 하루를 마무리했습니다."
+                },
+                {
+                    "type": "gallery",
+                    "title": "12/13 저녁 사진",
+                    "images": [
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-dinner-venue.jpg",
+                            "caption": "저녁 식사를 한 애틀랜타 한식당"
+                        },
+                        {
+                            "url": "./public/images/activities/neurips-2026-atlanta-dinner.jpg",
+                            "caption": "워크숍을 마치고 연구자들과 함께한 저녁 식사"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "title": "12/14 - 귀국",
+                    "content": "이른 아침 공항으로 출발해 한국으로 돌아왔습니다."
+                },
+                {
+                    "type": "text",
+                    "title": "학회 후기",
+                    "content": "비슷한 문제에 몰두하는 연구자들과 논문의 아이디어와 한계까지 깊이 이야기할 수 있어서 즐거웠습니다. 특히 DFL을 연구하는 동료들이 많아졌다는 점이 인상 깊었고, 앞으로도 이 워크숍에 다시 참석하고 싶습니다. 좋은 기회를 주신 교수님께 감사드립니다!"
+                }
+            ]
+        },
+        "links": [
+            {
+                "text": "NeurIPS 2026 ML×OR 워크숍 공식 프로그램",
+                "url": "https://mlxor-2026.github.io/#schedule"
+            }
+        ]
+    },
+    {
         "id": "neurips-2026-sydney",
         "date": "2026-12-10",
         "title": "2026 NeurIPS (Sydney)",
