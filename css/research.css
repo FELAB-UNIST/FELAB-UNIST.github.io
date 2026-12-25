@@ -408,13 +408,20 @@
 .research-motion .rm-card.is-used { stroke: var(--rm-acc); stroke-width: 3.5; }
 .research-motion .rm-soft { fill: none; stroke: #A9BFE4; stroke-width: 1.5; stroke-linejoin: round; }
 .research-motion .rm-agent { fill: #fff; stroke: #8FB0EE; stroke-width: 1.5; transition: fill .3s; }
-.research-motion .rm-agent.is-busy { fill: var(--rm-acc); stroke: var(--rm-acc); }
-.research-motion .rm-fill-inv { fill: #fff; stroke: none; }
+.research-motion .rm-agent.is-busy { stroke: var(--rm-acc); stroke-width: 3; }
 .research-motion .rm-text-alt { fill: #B45309; }
 .research-motion .rm-flag { fill: rgba(224,123,18,.28); stroke: var(--rm-alt); stroke-width: 2.25; }
 .research-motion .rm-flag.is-solid { fill: #FFF3E2; }
 .research-motion .rm-scan { fill: none; stroke: var(--rm-ink); stroke-width: 2; }
 .research-overview text.rm-small { font-size: 12.5px; font-weight: 600; }
-.research-overview text.rm-call { font-size: 14px; font-weight: 600; }
 .research-overview[data-layout="tall"] text.rm-small { font-size: 12px; }
-.research-overview[data-layout="tall"] text.rm-call { font-size: 12px; }
+.research-motion .rm-doc { fill: #fff; stroke: #9DB3D8; stroke-width: 1.1; }
+.research-motion .rm-doc.is-kept { fill: var(--rm-acc); stroke: var(--rm-acc); }
+.research-motion .rm-doc.is-open { fill: #F8FAFF; stroke: #7F9CD0; }
+.research-motion .rm-doc-lines { fill: none; stroke: #9DB3D8; stroke-width: 1.2; }
+.research-motion .rm-doc-lines.is-kept { stroke: #fff; }
+.research-motion .rm-doc-text { stroke: #A9B8D2; stroke-width: 3.5; stroke-linecap: round; }
+.research-motion .rm-mark { fill: #BFD4FB; }
+.research-motion .rm-lens { fill: rgba(37,99,235,.14); stroke: var(--rm-acc); stroke-width: 3; }
+.research-motion .rm-fact { fill: var(--rm-acc); stroke: var(--rm-acc); stroke-width: 1.5; }
+.research-motion .rm-fact.is-model { fill: #fff; }

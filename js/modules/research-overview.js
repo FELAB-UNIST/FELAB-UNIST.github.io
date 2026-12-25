@@ -1,8 +1,8 @@
 // The big picture on the Research page, drawn as three nested layers:
 //   core   market and investor models are the input of optimization and
 //          recommender systems, which make the decision;
-//   AI     agents wrap that core: they read the models, call the methods as tools,
-//          and also decide;
+//   AI     agents wrap that core with a research process of their own: plan, search,
+//          read, connect, argue, look again, decide;
 //   outer  the AI layer is itself wrapped by understanding its bias and evaluating it.
 // The layers light up from the inside out. Uses the helpers of research-motion.js.
 const ResearchOverview = (() => {
@@ -11,51 +11,55 @@ const ResearchOverview = (() => {
     const PHASES = [
         { at: 0, name: 'Model', caption: 'It starts with models of two moving things: the market, seen through prices, text, tables and graphs, and the investors, who differ and change with life.' },
         { at: 5, name: 'Decide', caption: 'Both models are the input to a decision. Optimization finds the best trade-off for the investor\u2019s risk; the recommender ranks by preference and investment performance together.' },
-        { at: 11.5, name: 'AI', caption: 'AI agents wrap around the process. They read the models, run the optimizer and the recommender as tools, pass results on, and make a decision of their own.' },
-        { at: 19, name: 'Understand bias', caption: 'But the AI has leanings. Given the same evidence, models tilt different ways, and a fluent summary can drop the context that would change the decision.' },
-        { at: 24.5, name: 'Evaluate', caption: 'Knowing the bias tells us what to test: more than accuracy, and every step instead of the final answer. What fails goes back to the agents.' }
+        { at: 11.5, name: 'AI', caption: 'AI agents run a research process of their own. They plan, search and read documents, connect the evidence with the models, argue, look again when something is missing, and then decide.' },
+        { at: 23.5, name: 'Understand bias', caption: 'But the AI has leanings. Given the same evidence, models tilt different ways, and a fluent summary can drop the context that would change the decision.' },
+        { at: 29, name: 'Evaluate', caption: 'Knowing the bias tells us what to test: more than accuracy, and every step instead of the final answer. What fails goes back to the agents.' }
     ];
-    const TOTAL = 35, REST = 34;
+    const TOTAL = 39.5, REST = 38.5;
+    // The bias and evaluation scenes are timed from the end of the AI phase.
+    const LATER = 4.5;
 
     const LAYOUTS = {
         wide: {
-            view: [1240, 768],
-            outer: [12, 12, 1216, 744], ai: [44, 64, 1152, 480], core: [72, 190, 1096, 344],
-            outerTitle: [36, 47], aiTitle: [64, 94],
-            agents: [[88, 106, 388, 60], [548, 106, 300, 60], [920, 106, 232, 60]],
-            market: [88, 204, 388, 158], investors: [88, 372, 388, 138],
-            optimize: [548, 204, 300, 138], recommend: [548, 352, 300, 158],
-            decision: [920, 204, 232, 306],
-            toMethods: ['M476 283 H512 V431', 'M476 441 H512 V273', 'M512 273 H548', 'M512 431 H548'],
-            toDecision: ['M848 273 H884 V357 H920', 'M848 431 H884 V357 H920'],
-            learn: 'M1036 510 V523 H282 V510', learnLabel: [698, 518],
-            lane: ['M476 136 H548', 'M848 136 H920'],
-            exchange: ['M262 166 V204', 'M302 204 V166', 'M678 166 V204', 'M718 204 V166'],
-            verdict: 'M1036 166 V204',
-            headings: [[62, 574], [650, 574]],
-            panels: [[60, 586, 280, 156], [352, 586, 260, 156], [648, 586, 262, 156], [922, 586, 258, 156]],
-            probe: 'M44 330 H28 V664 H60', between: 'M612 664 H648', back: 'M1180 664 H1212 V38 H1036 V106'
+            view: [1240, 808],
+            outer: [12, 12, 1216, 784], ai: [44, 62, 1152, 532], core: [72, 276, 1096, 308],
+            outerTitle: [36, 46], aiTitle: [64, 92],
+            plan: [88, 106, 178, 146], search: [282, 106, 236, 146], read: [534, 106, 216, 146], connect: [766, 106, 176, 146], argue: [958, 106, 194, 146],
+            market: [88, 290, 388, 134], investors: [88, 434, 388, 126],
+            optimize: [548, 290, 300, 122], recommend: [548, 422, 300, 138],
+            decision: [920, 290, 232, 270],
+            toMethods: ['M476 357 H512 V491', 'M476 497 H512 V351', 'M512 351 H548', 'M512 491 H548'],
+            toDecision: ['M848 351 H884 V425 H920', 'M848 491 H884 V425 H920'],
+            learn: 'M1036 560 V573 H282 V560', learnLabel: [698, 568],
+            lane: ['M266 179 H282', 'M518 179 H534', 'M750 179 H766', 'M942 179 H958'],
+            again: 'M1010 106 V88 H400 V106', againLabel: [705, 82],
+            exchange: ['M300 290 V252', 'M340 290 V252', 'M790 252 V290', 'M826 290 V252'],
+            verdict: 'M1036 252 V290',
+            headings: [[62, 624], [650, 624]],
+            panels: [[60, 636, 280, 148], [352, 636, 260, 148], [648, 636, 262, 148], [922, 636, 258, 148]],
+            probe: 'M44 330 H28 V710 H60', between: 'M612 710 H648', back: 'M1180 710 H1212 V38 H1110 V106'
         },
         // Phones: one column, taller than the screen, followed by a camera.
         tall: {
-            view: [360, 1664],
-            outer: [4, 4, 352, 1656], ai: [16, 38, 328, 954], core: null,
+            view: [360, 1852],
+            outer: [4, 4, 352, 1844], ai: [16, 38, 328, 1142], core: null,
             outerTitle: [18, 28], aiTitle: [28, 62],
-            agents: [[28, 72, 304, 52], [28, 416, 304, 52], [28, 764, 304, 52]],
-            market: [28, 136, 304, 132], investors: [28, 276, 304, 122],
-            optimize: [28, 480, 304, 122], recommend: [28, 610, 304, 136],
-            decision: [28, 828, 304, 150],
-            toMethods: ['M28 202 H22 V678 H28', 'M28 337 H22 V541 H28'],
-            toDecision: ['M332 541 H338 V903 H332', 'M332 678 H338 V903 H332'],
+            plan: [28, 72, 144, 114], search: [180, 72, 152, 114], read: [28, 198, 144, 116], connect: [180, 198, 152, 116], argue: [28, 326, 304, 96],
+            market: [28, 440, 304, 132], investors: [28, 580, 304, 122],
+            optimize: [28, 726, 304, 122], recommend: [28, 856, 304, 136],
+            decision: [28, 1016, 304, 150],
+            toMethods: ['M28 506 H22 V787 H28', 'M28 641 H22 V924 H28'],
+            toDecision: ['M332 787 H338 V1091 H332', 'M332 924 H338 V1091 H332'],
             learn: '', learnLabel: null,
-            lane: ['M180 398 V416', 'M180 746 V764'],
-            exchange: ['M170 124 V136', 'M190 136 V124', 'M170 468 V480', 'M190 480 V468'],
-            verdict: 'M180 816 V828',
-            headings: [[22, 1018], [22, 1346]],
-            panels: [[20, 1028, 320, 140], [20, 1178, 320, 140], [20, 1356, 320, 140], [20, 1506, 320, 140]],
-            probe: 'M16 900 H10 V1098 H20', between: 'M326 1318 V1356', back: 'M340 1576 H350 V790 H332',
+            lane: ['M172 129 H180', 'M256 186 V192 H100 V198', 'M172 256 H180', 'M256 314 V326'],
+            again: 'M332 360 H338 V129 H332', againLabel: null,
+            exchange: ['M170 440 V422', 'M190 440 V422'],
+            verdict: 'M332 400 H341 V1130 H332',
+            headings: [[22, 1206], [22, 1534]],
+            panels: [[20, 1216, 320, 140], [20, 1366, 320, 140], [20, 1544, 320, 140], [20, 1694, 320, 140]],
+            probe: 'M16 1100 H10 V1286 H20', between: 'M326 1506 V1544', back: 'M340 1764 H350 V380 H332',
             // [second, top of a 360x480 window]; null shows the whole picture.
-            camera: [[0, 0], [5, 446], [8.6, 520], [11.5, 30], [14, 400], [16.6, 556], [19, 980], [24.5, 1184], [29.4, 556], [31.6, null]]
+            camera: [[0, null], [0.7, 428], [5, 706], [11.5, 30], [22.6, 706], [23.5, 1168], [29, 1372], [33.9, 706], [36.4, null]]
         }
     };
 
@@ -68,9 +72,9 @@ const ResearchOverview = (() => {
     ];
     const LIKES = [0.95, 0.8, 0.55, 0.35];
     const BIASED = [82, 7, 7, 4];
-    // When each agent acts, and which part of the core it is working with.
-    const ACTS = { market: [12, 13.2], investors: [13.2, 14.4], optimize: [14.6, 15.7], recommend: [15.7, 16.8], decision: [17, 18.4] };
-    const REVISE = 29.8;
+    // When the agents draw on each part of the core.
+    const ACTS = { market: [13.4, 14.6], investors: [13.4, 14.6], optimize: [18.2, 19.2], recommend: [18.2, 19.2], decision: [22.6, 23.5] };
+    const REVISE = 34.3;
 
     const person = (g, x, y, scale) => {
         const node = el('g', { transform: `translate(${x} ${y}) scale(${scale})`, class: 'rm-line' }, g);
@@ -116,7 +120,7 @@ const ResearchOverview = (() => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Market', 'prices \u00b7 text \u00b7 tables \u00b7 graphs');
         const left = x + 12, now = x + w * 0.45, right = x + w * 0.6;
-        const mid = (y + 60 + y + h - 30) / 2, amp = (h - 96) / 2;
+        const mid = (y + 58 + y + h - 28) / 2, amp = (h - 86) / 2;
         // Volatility comes in spells, so calm and rough stretches scroll by.
         const rough = (u) => 0.35 + 1.5 * Math.exp(-Math.pow((((u % 7) + 7) % 7) - 3.5, 2) * 1.2);
         const price = (u, j) => 0.5 * Math.sin(u * 0.8 + j * 2) + 0.2 * Math.sin(u * 2.1 + 1 + j)
@@ -332,32 +336,167 @@ const ResearchOverview = (() => {
                 fill(columns[0], live(optimal, 0), ease(seg(s, 9, 10)));
                 fill(columns[1], live(picked, 2), ease(seg(s, 9.6, 10.6)));
                 const fixed = ease(seg(s, REVISE, REVISE + 1.2));
-                fill(columns[2], live(BIASED.map((v, i) => lerp(v, checked[i], fixed)), 4), ease(seg(s, 17.6, 18.6)));
-                columns[2].parts[0].setAttribute('class', s > 19.4 && fixed < 0.7 ? 'rm-fill-alt' : 'rm-w0');
+                fill(columns[2], live(BIASED.map((v, i) => lerp(v, checked[i], fixed)), 4), ease(seg(s, 22.5, 23.4)));
+                columns[2].parts[0].setAttribute('class', s > 23.9 && fixed < 0.7 ? 'rm-fill-alt' : 'rm-w0');
                 draw(columns[2].mark, seg(s, REVISE + 1.2, REVISE + 1.6));
             }
         };
     };
 
-    // One agent: a name, "thinking" dots, and the call it is making, typed out live.
-    const agent = (g, [x, y, w, h], name, calls) => {
+    // ---- The agents' own research process, one station per step. ----
+    // `busy` lists the seconds in which a station is at work.
+    const station = (g, [x, y, w, h], title, busy) => {
         const node = el('g', {}, g);
-        const plate = box(node, x, y, w, h, 'rm-agent', 12);
-        const label = text(node, x + 14, y + h * 0.4, `\u2726 ${name}`, 'rm-text-acc rm-big');
-        const thinking = range(3, (i) => dot(node, x + w - 34 + i * 9, y + h * 0.3, 2.6, 'rm-fill-acc'));
-        const line = text(node, x + 14, y + h * 0.8, '', 'rm-text rm-mono rm-call');
+        const plate = box(node, x, y, w, h, 'rm-agent', 10);
+        const name = text(node, x + 12, y + 22, title, 'rm-text-acc rm-big');
+        const spark = text(node, x + w - 12, y + 22, '\u2726', 'rm-text-acc rm-big', 'end');
+        node.beat = (s, clock) => {
+            const on = busy.some(([from, to]) => s >= from && s < to);
+            plate.setAttribute('class', on ? 'rm-agent is-busy' : 'rm-agent');
+            name.setAttribute('class', `${on ? 'rm-text-acc' : 'rm-text'} rm-big`);
+            show(spark, on ? 0.55 + 0.45 * Math.sin(clock * 8) : 0);
+        };
+        return node;
+    };
+
+    // Plan: the agents write their own to-do list, and add to it on the way.
+    const plan = (g, rect) => {
+        const [x, y, w, h] = rect, node = station(g, rect, 'Plan', [[11.8, 13.2], [19.2, 19.8]]);
+        const gap = (h - 34) / 4;
+        const items = [['read the filings', 12, 16.4], ['check the news', 12.3, 17.8], ['test the idea', 12.6, 22.2], ['why is cash up?', 19.2, 21.6]].map(([label, from, done], i) => {
+            const cy = y + 34 + gap * (i + 0.4), row = el('g', {}, node);
+            box(row, x + 12, cy - 6, 12, 12, 'rm-news', 3);
+            return { row, line: text(row, x + 31, cy + 4, '', i === 3 ? 'rm-text-acc rm-small' : 'rm-text rm-small'), label, from, done, tick: stroke(node, `M${x + 14} ${cy} l3 4 l7 -9`, 'rm-acc rm-thick') };
+        });
+        return (s, clock) => {
+            node.beat(s, clock);
+            items.forEach(({ row, line, label, from, done, tick }) => {
+                show(row, seg(s, from, from + 0.15));
+                line.textContent = label.slice(0, Math.round(label.length * seg(s, from, from + 0.6)));
+                draw(tick, seg(s, done, done + 0.3));
+            });
+        };
+    };
+
+    // Search: a library of documents; the lens goes through it and keeps what matters.
+    const search = (g, rect) => {
+        const [x, y, w, h] = rect, node = station(g, rect, 'Search', [[13.2, 15.2], [19.7, 20.6]]);
+        const cols = Math.floor((w - 20) / 19), rows = 3, dx = (w - 24) / cols, dy = (h - 58) / rows;
+        const spot = (i) => [x + 12 + dx * ((i % cols) + 0.5), y + 32 + dy * (Math.floor(i / cols) + 0.5)];
+        const docs = range(cols * rows, (i) => {
+            const [cx, cy] = spot(i);
+            const page = box(node, cx - 6, cy - 8, 12, 16, 'rm-doc', 2);
+            const lines = el('path', { d: `M${cx - 3} ${cy - 3.5} h6 M${cx - 3} ${cy} h6 M${cx - 3} ${cy + 3.5} h4`, class: 'rm-doc-lines' }, node);
+            return { page, lines };
+        });
+        text(node, x + 12, y + h - 9, w > 200 ? 'filings \u00b7 news \u00b7 calls \u00b7 data' : 'filings \u00b7 news \u00b7 calls', 'rm-text rm-small');
+        const at = (c, r0) => r0 * cols + Math.min(cols - 1, Math.round(c * (cols - 1)));
+        // [document, time of the visit, worth keeping?]
+        const visits = [[at(0.1, 0), 13.3], [at(0.35, 1), 13.6, true], [at(0.2, 2), 13.9], [at(0.6, 2), 14.2], [at(0.8, 0), 14.5, true], [at(0.55, 1), 14.9], [at(0.9, 2), 19.9], [at(0.7, 1), 20.3, true]];
+        const lens = el('g', {}, node);
+        el('circle', { r: 12, class: 'rm-lens' }, lens);
+        ln(lens, 9, 9, 17, 17, 'rm-acc rm-heavy');
+        return (s, clock) => {
+            node.beat(s, clock);
+            docs.forEach(({ page, lines }, i) => {
+                const visit = visits.find(([index]) => index === i), seen = visit && s > visit[1] + 0.12;
+                page.setAttribute('class', seen && visit[2] ? 'rm-doc is-kept' : 'rm-doc');
+                lines.setAttribute('class', seen && visit[2] ? 'rm-doc-lines is-kept' : 'rm-doc-lines');
+                const faint = seen && !visit[2] ? 0.3 : 1;
+                show(page, faint); show(lines, faint);
+            });
+            let next = visits.findIndex(([, time]) => s < time);
+            if (next < 0) next = visits.length;
+            const [ax, ay] = spot(visits[Math.max(0, next - 1)][0]);
+            const [bx, by] = next < visits.length ? spot(visits[next][0]) : [ax, ay];
+            const t = next < visits.length ? ease(seg(s, visits[next][1] - 0.28, visits[next][1])) : 0;
+            // Between tasks it keeps browsing gently.
+            const idle = 3 * Math.sin(clock * 2.1);
+            lens.setAttribute('transform', `translate(${lerp(ax, bx, t) + idle} ${lerp(ay, by, t) + 2 * Math.cos(clock * 1.7)})`);
+            show(lens, seg(s, 12.9, 13.2));
+        };
+    };
+
+    // Read: a document is opened and scanned, and the telling sentence is marked.
+    const read = (g, rect) => {
+        const [x, y, w, h] = rect, node = station(g, rect, 'Read', [[15.2, 18], [20.6, 21.6]]);
+        const top = y + 32, ch = h - 42, left = x + 12, pw = w - 24;
+        box(node, left + 5, top - 4, pw - 5, ch, 'rm-doc', 5);
+        box(node, left, top, pw - 5, ch, 'rm-doc is-open', 5);
+        const source = text(node, left + 9, top + 17, '', 'rm-text-acc rm-small');
+        const gap = (ch - 26) / 4, hot = [1, 2, 1];
+        const lines = range(4, (i) => ln(node, left + 9, top + 30 + gap * i, left + pw * [0.86, 0.8, 0.88, 0.6][i], top + 30 + gap * i, 'rm-doc-text'));
+        const mark = el('rect', { x: left + 5, width: 0, height: 19, rx: 3, class: 'rm-mark' }, node);
+        const quote = text(node, left + 10, 0, '', 'rm-text rm-small');
+        const scan = ln(node, left + 3, 0, left + pw - 8, 0, 'rm-acc rm-thick');
+        const pages = [[15.2, '10-K filing', 'cash at a record'], [16.6, 'news article', 'one-off deal'], [20.6, 'earnings call', 'bills delayed']];
+        return (s, clock) => {
+            node.beat(s, clock);
+            let k = -1;
+            pages.forEach(([from], i) => { if (s >= from) k = i; });
+            const open = k >= 0, from = open ? pages[k][0] : 0, row = open ? hot[k] : 0, ry = top + 30 + gap * row;
+            source.textContent = open ? pages[k][1] : '';
+            lines.forEach((line, i) => show(line, open && !(i === row && s > from + 0.6) ? seg(s, from + 0.06 * i, from + 0.15 + 0.06 * i) : 0));
+            const found = seg(s, from + 0.6, from + 0.95), reading = open && s < from + 1.3;
+            set(mark, { y: ry - 10, width: open ? (pw - 16) * found : 0 });
+            quote.setAttribute('y', ry + 4);
+            quote.textContent = open ? `\u201c${pages[k][2]}\u201d` : '';
+            show(quote, open ? found : 0);
+            const sweep = reading ? seg(s, from, from + 1.2) : 0.5 + 0.5 * Math.sin(clock * 1.3);
+            const sy = top + 22 + (ch - 28) * sweep;
+            set(scan, { y1: sy, y2: sy });
+            show(scan, open ? (reading ? 0.9 : 0.25) : 0);
+        };
+    };
+
+    // Connect: what was read joins what the market and investor models say.
+    const connect = (g, rect) => {
+        const [x, y, w, h] = rect, node = station(g, rect, 'Connect', [[13.6, 14.8], [16.2, 18], [21.4, 22]]);
+        const pw = 56, spot = ([a, b]) => [x + 12 + pw / 2 + (w - 24 - pw) * a, y + 46 + (h - 62) * b];
+        const facts = [['market', [0, 0], 13.8, 1], ['investor', [1, 0], 14.1, 1], ['cash', [0, 1], 16.3], ['deal', [1, 1], 17.7], ['bills', [0.5, 0.5], 21.5]];
+        const links = [[0, 1, 14.4], [0, 2, 16.6], [2, 3, 17.9], [1, 3, 18], [4, 2, 21.8], [4, 3, 21.9], [4, 0, 22]]
+            .map(([a, b, time]) => ({ time, wire: stroke(node, `M${spot(facts[a][1])} L${spot(facts[b][1])}`, a === 4 ? 'rm-acc rm-thick' : 'rm-acc') }));
+        const pills = facts.map(([name, place, time, model]) => {
+            const [cx, cy] = spot(place), pill = el('g', {}, node);
+            box(pill, cx - pw / 2, cy - 11, pw, 22, model ? 'rm-fact is-model' : 'rm-fact', 11);
+            text(pill, cx, cy + 4, name, model ? 'rm-text rm-small' : 'rm-text-inv rm-small', 'middle');
+            return { pill, time, cx, cy };
+        });
+        return (s, clock) => {
+            node.beat(s, clock);
+            links.forEach(({ wire, time }) => draw(wire, seg(s, time, time + 0.4)));
+            pills.forEach(({ pill, time, cx, cy }) => {
+                const pop = seg(s, time, time + 0.3), size = pop < 1 ? 0.6 + 0.55 * pop : lerp(1.15, 1, seg(s, time + 0.3, time + 0.5));
+                pill.setAttribute('transform', `translate(${cx} ${cy}) scale(${size}) translate(${-cx} ${-cy})`);
+                show(pill, pop);
+            });
+        };
+    };
+
+    // Argue: agents take opposite sides; a gap sends them back to search before deciding.
+    const argue = (g, rect) => {
+        const [x, y, w, h] = rect, node = station(g, rect, 'Argue and decide', [[18, 19.4], [21.9, 23.5], [REVISE - 0.5, REVISE + 1.4]]);
+        const flat = h < 110, first = y + (flat ? 40 : 50), gap = flat ? 17 : 24;
+        const said = range(2, (i) => {
+            const cy = first + i * gap;
+            return { tag: text(node, x + 12, cy, i ? 'bear' : 'bull', i ? 'rm-text rm-small' : 'rm-text-acc rm-small'), line: text(node, x + 44, cy, '', 'rm-text rm-small') };
+        });
+        const lines = [[18.1, 0, 'cash is at a record'], [18.7, 1, 'but where from?'], [21.9, 1, 'bills were delayed'], [22.3, 0, 'I still like stocks']];
+        const ph = flat ? 22 : 30, py = y + h - ph - (flat ? 7 : 9);
+        const plate = box(node, x + 10, py, w - 20, ph, 'rm-tile', 7);
+        const verdict = text(node, x + w / 2, py + ph / 2 + 5, '', 'rm-text rm-small', 'middle');
         return (s, clock, k) => {
-            const list = calls(CASES[k]);
-            let now = -1;
-            list.forEach(([from], i) => { if (s >= from) now = i; });
-            const busy = now >= 0 && s < list[now][0] + 1.2;
-            plate.setAttribute('class', busy ? 'rm-agent is-busy' : 'rm-agent');
-            label.setAttribute('class', busy ? 'rm-text-inv rm-big' : 'rm-text-acc rm-big');
-            line.setAttribute('class', busy ? 'rm-text-inv rm-mono rm-call' : 'rm-text rm-mono rm-call');
-            thinking.forEach((item, i) => { item.setAttribute('class', busy ? 'rm-fill-inv' : 'rm-fill-acc'); show(item, s < 11.5 ? 0 : 0.25 + (busy ? 0.75 : 0.35) * Math.max(0, Math.sin(clock * 6 - i))); });
-            if (now < 0) { line.textContent = ''; return; }
-            const [from, words] = list[now], n = Math.round(words.length * seg(s, from, from + 0.75));
-            line.textContent = words.slice(0, n) + (n < words.length ? '\u258c' : '');
+            node.beat(s, clock);
+            said.forEach(({ tag, line }, side) => {
+                let now = null;
+                lines.forEach((item) => { if (item[1] === side && s >= item[0]) now = item; });
+                show(tag, now ? 1 : 0);
+                line.textContent = now ? now[2].slice(0, Math.round(now[2].length * seg(s, now[0], now[0] + 0.5))) : '';
+            });
+            const revised = s >= REVISE - 0.3, gapFound = s >= 19.2 && s < 21.7, decided = s >= 22.7;
+            verdict.textContent = revised ? `revised: ${CASES[k].checked[0]}% stocks` : decided ? `decision: ${BIASED[0]}% stocks` : gapFound ? 'not enough yet' : '';
+            verdict.setAttribute('class', decided ? 'rm-text-inv rm-small' : 'rm-text rm-small');
+            plate.setAttribute('class', decided ? 'rm-fill-acc' : 'rm-tile');
         };
     };
 
@@ -502,13 +641,11 @@ const ResearchOverview = (() => {
 
         text(ai, ...L.aiTitle, '\u2726 AI: LLMs and agents', 'rm-text-acc rm-layer-title');
         const lane = L.lane.map((d) => link(ai, d));
+        const again = link(ai, L.again);
+        const missing = L.againLabel ? text(ai, ...L.againLabel, 'something is missing: look again', 'rm-text-acc rm-small', 'middle') : null;
         const exchange = L.exchange.map((d) => link(ai, d));
         const verdict = link(ai, L.verdict);
-        const agents = [
-            agent(ai, L.agents[0], 'Analyst agent', (c) => [[12, 'market_model() \u2192 volatility rising'], [13.2, `investor_model() \u2192 age ${c.age}, risk ${c.risk}`]]),
-            agent(ai, L.agents[1], 'Planner agent', (c) => [[14.6, `optimizer(risk=${c.risk})`], [15.7, 'recommender(investor, market)']]),
-            agent(ai, L.agents[2], 'Portfolio agent', (c) => [[17, `decide \u2192 ${BIASED[0]}% stocks`], [REVISE - 0.4, `revise \u2192 ${c.checked[0]}% stocks`]])
-        ];
+        const agents = [plan(ai, L.plan), search(ai, L.search), read(ai, L.read), connect(ai, L.connect), argue(ai, L.argue)];
 
         text(outer, ...L.outerTitle, 'Understanding and evaluating AI in finance', 'rm-text rm-layer-title');
         text(outer, ...L.headings[0], 'Understand its bias', 'rm-text rm-big');
@@ -533,7 +670,7 @@ const ResearchOverview = (() => {
             show(models, alpha);
             show(methods, lerp(0.3, 1, seg(s, 5, 5.6)) * alpha);
             show(ai, lerp(0.3, 1, seg(s, 11.5, 12)) * alpha);
-            show(outer, lerp(0.3, 1, seg(s, 19, 19.5)) * alpha);
+            show(outer, lerp(0.3, 1, seg(s, 23.5, 24)) * alpha);
             const reached = [phase >= 3, phase >= 2, true], focus = [phase >= 3, phase === 2, phase < 2];
             layers.forEach((layer, i) => {
                 if (!layer) return;
@@ -549,11 +686,13 @@ const ResearchOverview = (() => {
             results.forEach((run) => run(s, clock, 8.9));
             if (learn) learn(s, clock, 10.4);
             agents.forEach((run) => run(s, clock, k));
-            exchange.forEach((run, i) => run(s, clock, i < 2 ? 12 : 14.6));
-            lane.forEach((run, i) => run(s, clock, i ? 16.6 : 14.2));
-            verdict(s, clock, 17.2);
-            probe(s, clock, 19.1); between(s, clock, 24.3); back(s, clock, 28.9);
-            tests.forEach((run) => run(s));
+            exchange.forEach((run, i) => run(s, clock, i < 2 ? 13.2 : 18));
+            lane.forEach((run, i) => run(s, clock, [13, 15, 16, 17.8][i]));
+            again(s, clock, 19.2);
+            if (missing) show(missing, seg(s, 19.2, 19.6));
+            verdict(s, clock, 22.4);
+            probe(s, clock, 23.6); between(s, clock, 28.8); back(s, clock, 33.4);
+            tests.forEach((run) => run(s - LATER));
         };
     };
 
