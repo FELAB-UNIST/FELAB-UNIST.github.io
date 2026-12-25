@@ -1254,6 +1254,8 @@ const ResearchMotion = (() => {
     }) : null;
 
     return {
+        // Drawing helpers shared with research-overview.js.
+        kit: { el, clamp, seg, ease, lerp, show, set, text, ln, box, dot, stroke, draw, poly, walk },
         mountAll(root) {
             if (!observer && 'IntersectionObserver' in window) {
                 observer = new IntersectionObserver((entries) => entries.forEach((entry) => {

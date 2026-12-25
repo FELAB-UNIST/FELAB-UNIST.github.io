@@ -208,6 +208,7 @@ const ResearchManager = {
             </section>
         `).join('');
         if (typeof ResearchMotion !== 'undefined') ResearchMotion.mountAll(root);
+        if (typeof ResearchOverview !== 'undefined') ResearchOverview.mount(document.getElementById('research-overview'));
     },
 
     renderReviews() {

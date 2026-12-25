@@ -365,3 +365,23 @@
     .research-motion-caption { min-height: 6em; }
 }
 @media (max-width: 900px) { .research-motion-row[data-count] { grid-template-columns: 1fr; } .research-motion svg { width: 80%; } .research-motion-caption { min-height: 0; } }
+
+/* The big picture: one full-width animation that ties the four areas together. */
+.research-overview.research-motion { margin-top: 2.75rem; }
+.research-overview.research-motion svg { width: 100%; margin: 0; padding: .5rem; }
+.research-overview[data-layout="tall"] svg { max-width: 520px; margin: 0 auto; padding: .25rem; }
+.research-overview .research-motion-steps { margin: 0; padding-right: 2.5rem; }
+.research-overview .research-motion-step { font-size: .75rem; }
+/* Captions are stacked in one grid cell, so the longest one sets the height. */
+.research-overview-captions { display: grid; }
+.research-overview .research-motion-caption { grid-area: 1 / 1; min-height: 0; font-size: .875rem; line-height: 1.6; visibility: hidden; opacity: 0; transition: opacity .3s; }
+.research-overview .research-motion-caption.is-shown { visibility: visible; opacity: 1; }
+.research-motion .rm-panel { fill: rgba(255,255,255,.72); stroke: #A9BFE4; stroke-width: 1.25; transition: stroke .3s, fill .3s; }
+.research-motion .rm-panel.is-active { fill: #fff; stroke: var(--rm-acc); stroke-width: 2.25; }
+.research-motion .rm-tile { fill: #F4F8FF; stroke: #B7C9E8; stroke-width: 1; }
+.research-motion .rm-rule { stroke: #CBD9F0; stroke-width: 1; }
+.research-motion .rm-frame { fill: rgba(37,99,235,.07); stroke: #5B86E8; stroke-width: 2; stroke-dasharray: 6 6; transition: fill .3s; }
+.research-motion .rm-frame.is-active { fill: rgba(37,99,235,.16); stroke: var(--rm-acc); stroke-width: 3; stroke-dasharray: none; }
+.research-motion .rm-fill-soft { fill: #8FA6CC; stroke: none; }
+.research-motion .rm-text-alt { fill: #B45309; }
+.research-motion .rm-text-inv { fill: #fff; }
