@@ -20,26 +20,26 @@ const ResearchOverview = (() => {
     const LATER = 4.5;
 
     const LAYOUTS = {
-        // Wide screens: bias and evaluation stand in a column to the right of the core
-        // and the AI process, so the whole picture fits on one screen.
-        pano: {
-            view: [1362, 740],
-            outer: [12, 12, 1338, 716], ai: [40, 62, 1006, 650], core: [56, 78, 974, 366],
-            outerTitle: [36, 46], coreTitle: [70, 106], aiTitle: [70, 478],
-            market: [70, 120, 340, 148], investors: [70, 278, 340, 138],
-            optimize: [468, 120, 276, 134], recommend: [468, 264, 276, 152],
-            decision: [802, 120, 214, 296],
-            toMethods: ['M410 194 H439 V340', 'M410 347 H439 V187', 'M439 187 H468', 'M439 340 H468'],
-            toDecision: ['M744 187 H773 V268 H802', 'M744 340 H773 V268 H802'],
-            learn: 'M909 416 V429 H240 V416', learnLabel: [606, 424],
-            plan: [70, 494, 150, 166], search: [234, 494, 200, 166], read: [448, 494, 190, 166], connect: [652, 494, 164, 166], argue: [830, 494, 186, 166],
-            lane: ['M220 577 H234', 'M434 577 H448', 'M638 577 H652', 'M816 577 H830'],
-            again: 'M880 660 V679 H334 V660', againLabel: [607, 697],
-            exchange: ['M350 444 V494', 'M390 444 V494', 'M714 494 V444', 'M754 444 V494'],
-            verdict: 'M974 494 V416',
-            headings: [[1076, 84], [1076, 412]],
-            panels: [[1074, 94, 262, 140], [1074, 244, 262, 140], [1074, 422, 262, 140], [1074, 572, 262, 140]],
-            probe: 'M1046 164 H1074', between: 'M1300 384 V422', back: 'M1074 642 H1060 V577 H1016'
+        // Wide screens: a low strip. The core is one row, the AI process a second row, and
+        // bias and evaluation stand at the right, each showing its two scenes in turn.
+        flat: {
+            view: [1462, 436],
+            outer: [10, 8, 1442, 420], ai: [30, 40, 1136, 379], core: [42, 48, 1112, 196],
+            outerTitle: [30, 30], coreTitle: [54, 72], aiTitle: [54, 265],
+            market: [54, 84, 224, 124], investors: [286, 84, 234, 124],
+            optimize: [548, 84, 188, 124], recommend: [744, 84, 194, 124],
+            decision: [966, 84, 176, 124],
+            toMethods: ['M166 208 V217 H642 V208', 'M403 208 V217 H841 V208'],
+            toDecision: ['M642 84 V74 H1054 V84', 'M841 84 V74 H1054 V84'],
+            learn: 'M1030 208 V231 H90 V208', learnLabel: [560, 226],
+            plan: [54, 274, 160, 114], search: [224, 274, 248, 114], read: [482, 274, 232, 114], connect: [724, 274, 190, 114], argue: [924, 274, 218, 114],
+            lane: ['M214 331 H224', 'M472 331 H482', 'M714 331 H724', 'M914 331 H924'],
+            again: 'M1000 388 V397 H348 V388', againLabel: [674, 413],
+            exchange: ['M330 244 V274', 'M360 244 V274', 'M800 274 V244', 'M830 244 V274'],
+            verdict: 'M1100 274 V208',
+            headings: [[1186, 58], [1186, 244]],
+            panels: [[1184, 68, 252, 156], [1184, 68, 252, 156], [1184, 254, 252, 160], [1184, 254, 252, 160]], turns: true,
+            probe: 'M1166 146 H1184', between: 'M1400 224 V254', back: 'M1184 331 H1142'
         },
         // Tablets and small windows: bias and evaluation run along the bottom.
         wide: {
@@ -159,12 +159,12 @@ const ResearchOverview = (() => {
             ln(item, 0, -14, 0, -4, 'rm-dim');
             return item;
         });
-        const nx = x + w * 0.66, nw = w * 0.31, ny = y + 16, nh = (h - 34) * 0.52;
+        const nx = x + w * 0.66, nw = w * 0.31, low = h < 126, ny = y + 16, nh = (h - 34) * (low ? 0.4 : 0.52);
         const spots = [[0.1, 0.3], [0.42, 0.08], [0.8, 0.2], [0.55, 0.55], [0.18, 0.88], [0.92, 0.82]].map(([a, b]) => [nx + nw * a, ny + nh * b]);
         const pairs = [[0, 1], [1, 2], [0, 3], [1, 3], [2, 3], [3, 4], [3, 5], [2, 5], [0, 4]];
         const edges = pairs.map(([a, b]) => ln(node, ...spots[a], ...spots[b], 'rm-acc'));
         const nodes = spots.map(([cx, cy]) => dot(node, cx, cy, 5));
-        const ty = ny + nh + 14, cw = nw / 7, ch = Math.min(13, (y + h - 12 - ty) / 3);
+        const ty = ny + nh + (low ? 11 : 14), cw = nw / 7, ch = Math.min(13, (y + h - (low ? 25 : 12) - ty) / 3);
         const cells = range(21, (i) => el('rect', { x: nx + (i % 7) * cw, y: ty + Math.floor(i / 7) * ch, width: cw - 2, height: ch - 2, rx: 1.5, class: 'rm-fill-acc' }, node));
         const SPAN = 5, STEP = 2.2;
         return {
@@ -201,10 +201,10 @@ const ResearchOverview = (() => {
 
     // Investors: a crowd that keeps trading separates into groups; one person is
     // picked out, and that person's goals, risk and horizon move with age.
-    const investors = (g, rect) => {
+    const investors = (g, rect, flat) => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Investors', 'behavior \u00b7 life stage \u00b7 goals');
-        const cx = x + w * 0.23, cy = y + (h + 6) / 2, rx = w * 0.21, ry = (h - 66) / 2;
+        const cx = x + w * (flat ? 0.2 : 0.23), cy = y + (h + 6) / 2, rx = w * (flat ? 0.18 : 0.21), ry = (h - 66) / 2;
         const centers = [[-0.62, 0.35], [0.05, -0.45], [0.7, 0.3]];
         const crowd = range(36, (i) => {
             const a = i * 2.4, r = Math.sqrt((i + 0.5) / 36);
@@ -214,14 +214,14 @@ const ResearchOverview = (() => {
                 ring: el('circle', { r: 7, class: 'rm-acc' }, node), node: dot(node, 0, 0, 3.4, 'rm-fill-soft')
             };
         });
-        const px = x + w * 0.51, base = cy + 2;
-        const pick = stroke(node, `M${x + w * 0.44} ${cy} H${px - 14}`, 'rm-acc');
+        const px = x + w * (flat ? 0.475 : 0.51), base = cy + 2;
+        const pick = stroke(node, `M${x + w * (flat ? 0.39 : 0.44)} ${cy} H${px - 14}`, 'rm-acc');
         const who = person(node, px + 4, base - 5, 1.25);
-        const age = text(node, px + 4, base + 25, '', 'rm-text rm-note', 'middle');
-        const bx = x + w * 0.8, len = w * 0.16;
+        const age = text(node, px + 4, base + 25, '', flat ? 'rm-text rm-small' : 'rm-text rm-note', 'middle');
+        const bx = x + w * (flat ? 0.86 : 0.8), len = w * (flat ? 0.1 : 0.16);
         const bars = ['goal', 'risk', 'horizon'].map((name, i) => {
             const by = cy - 20 + i * 20;
-            text(node, bx - 10, by + 5, name, 'rm-text rm-note', 'end');
+            text(node, bx - (flat ? 8 : 10), by + 5, name, flat ? 'rm-text rm-small' : 'rm-text rm-note', 'end');
             ln(node, bx, by, bx + len, by, 'rm-track');
             return ln(node, bx, by, bx, by, 'rm-value is-on');
         });
@@ -268,7 +268,7 @@ const ResearchOverview = (() => {
         const cloud = [[0.34, 0.76], [0.45, 0.64], [0.55, 0.82], [0.5, 0.5], [0.66, 0.6], [0.76, 0.76], [0.64, 0.42], [0.84, 0.5], [0.9, 0.68]]
             .map(([a, b]) => dot(node, left + gw * a, top + gh * b, 3, 'rm-fill-soft'));
         const limit = ln(node, 0, top + 4, 0, top + gh, 'rm-dim rm-dash');
-        const label = text(node, 0, top + gh - 7, 'investor\u2019s risk', 'rm-text rm-small');
+        const label = text(node, 0, top + gh - 7, w < 200 ? 'risk level' : 'investor\u2019s risk', 'rm-text rm-small');
         const frontier = stroke(node, '', 'rm-acc');
         const best = dot(node, 0, 0, 6.5, 'rm-fill-acc');
         return {
@@ -296,8 +296,8 @@ const ResearchOverview = (() => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Recommender system');
         const top = y + 49, gap = (h - 57) / 4, bar = gap - 4;
-        const px = x + 50, pw = w - 62, half = (pw - 40) / 2, x2 = px + 14 + half;
-        person(node, x + 25, top + gap * 2, 1.1);
+        const slim = w < 200, px = x + (slim ? 12 : 50), pw = w - (slim ? 24 : 62), half = (pw - 40) / 2, x2 = px + 14 + half;
+        if (!slim) person(node, x + 25, top + gap * 2, 1.1);
         text(node, px + 6, y + 42, 'preference', 'rm-text-acc rm-small');
         const second = text(node, x2, y + 42, '+ performance', 'rm-text rm-small');
         const items = LIKES.map((like, i) => {
@@ -331,14 +331,15 @@ const ResearchOverview = (() => {
 
     // Decision: three routes to a portfolio. The agents' one is tilted at first and
     // is revised after its bias has been understood and evaluated.
-    const decision = (g, rect, tall) => {
+    const decision = (g, rect, mode) => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Decision');
-        const cw = tall ? 42 : 48, top = y + (tall ? 12 : 38), ch = h - (tall ? 38 : 70);
-        const centers = tall ? [x + 124, x + 194, x + 264] : [x + 42, x + w / 2, x + w - 42];
+        const tall = mode === 'tall', flat = mode === 'flat';
+        const cw = flat ? 36 : tall ? 42 : 48, top = y + (flat ? 31 : tall ? 12 : 38), ch = h - (flat ? 53 : tall ? 38 : 70);
+        const centers = tall ? [x + 124, x + 194, x + 264] : flat ? [x + 32, x + w / 2, x + w - 32] : [x + 42, x + w / 2, x + w - 42];
         const columns = centers.map((cx, c) => {
             box(node, cx - cw / 2, top, cw, ch, 'rm-tile', 5);
-            text(node, cx, top + ch + (tall ? 17 : 20), ['optimizer', 'rec sys', 'AI agents'][c], 'rm-text rm-note', 'middle');
+            text(node, cx, top + ch + (flat ? 16 : tall ? 17 : 20), ['optimizer', 'rec sys', 'AI agents'][c], flat ? 'rm-text rm-small' : 'rm-text rm-note', 'middle');
             const parts = range(4, (i) => el('rect', { x: cx - cw / 2 + 3, width: cw - 6, height: 0, rx: 2, class: `rm-w${i}` }, node));
             return { parts, mark: stroke(node, `M${cx - 9} ${top + ch - 14} l6 7 l12 -14`, 'rm-tick') };
         });
@@ -498,7 +499,7 @@ const ResearchOverview = (() => {
     // Argue: agents take opposite sides; a gap sends them back to search before deciding.
     const argue = (g, rect) => {
         const [x, y, w, h] = rect, node = station(g, rect, 'Argue and decide', [[18, 19.4], [21.9, 23.5], [REVISE - 0.5, REVISE + 1.4]]);
-        const flat = h < 110, first = y + (flat ? 40 : 50), gap = flat ? 17 : 24;
+        const flat = h < 120, first = y + (flat ? 40 : 50), gap = flat ? 17 : 24;
         const said = range(2, (i) => {
             const cy = first + i * gap;
             return { tag: text(node, x + 12, cy, i ? 'bear' : 'bull', i ? 'rm-text rm-small' : 'rm-text-acc rm-small'), line: text(node, x + 44, cy, '', 'rm-text rm-small') };
@@ -594,7 +595,7 @@ const ResearchOverview = (() => {
     const scores = (g, rect) => {
         const [x, y, w, h] = rect, node = panel(g, rect, 'Beyond accuracy');
         const names = ['accuracy', 'bias', 'retrieval', 'evidence'], left = x + 28, cw = (w - 38) / 4, top = y + 50, ch = (h - 60) / 3;
-        names.forEach((name, i) => text(node, left + cw * (i + 0.5) - 1, y + 43, name, 'rm-text rm-small', 'middle'));
+        names.forEach((name, i) => text(node, left + cw * (i + 0.5) - 1, y + 43, name, w < 258 ? 'rm-text rm-tiny' : 'rm-text rm-small', 'middle'));
         const table = [[0.92, 0.85, 0.35, 0.8], [0.9, 0.25, 0.75, 0.7], [0.91, 0.7, 0.8, 0.3]];
         const cells = table.flatMap((row, r) => {
             text(node, x + 14, top + ch * (r + 0.5) + 4, 'ABC'[r], 'rm-text rm-small');
@@ -645,7 +646,7 @@ const ResearchOverview = (() => {
     };
 
     const buildScene = (svg, mode) => {
-        const L = LAYOUTS[mode], tall = mode === 'tall';
+        const L = LAYOUTS[mode];
         svg.innerHTML = '';
         const layers = ['outer', 'ai', 'core'].map((name, i) => (L[name] ? box(svg, ...L[name], `rm-layer rm-layer-${name}`, [26, 20, 12][i]) : null));
         const outer = el('g', {}, svg), ai = el('g', {}, svg), methods = el('g', {}, svg), models = el('g', {}, svg);
@@ -657,8 +658,8 @@ const ResearchOverview = (() => {
             text(methods, L.learnLabel[0], L.learnLabel[1] + 10, 'decision-focused learning', 'rm-text rm-note', 'middle');
         }
         const parts = {
-            market: market(models, L.market), investors: investors(models, L.investors),
-            optimize: optimize(methods, L.optimize), recommend: recommend(methods, L.recommend), decision: decision(methods, L.decision, tall)
+            market: market(models, L.market), investors: investors(models, L.investors, mode === 'flat'),
+            optimize: optimize(methods, L.optimize), recommend: recommend(methods, L.recommend), decision: decision(methods, L.decision, mode)
         };
 
         text(models, ...L.coreTitle, 'Market, investors and decisions', 'rm-text-acc rm-layer-title');
@@ -674,7 +675,10 @@ const ResearchOverview = (() => {
         text(outer, ...L.headings[0], 'Understand its bias', 'rm-text rm-big');
         text(outer, ...L.headings[1], 'Evaluate it properly', 'rm-text rm-big');
         const probe = link(outer, L.probe, 'rm-alt', 'rm-fill-alt'), between = link(outer, L.between, 'rm-alt', 'rm-fill-alt'), back = link(outer, L.back);
-        const tests = [leaning, summary, scores, steps].map((make, i) => make(outer, L.panels[i]));
+        const scenes = range(4, () => el('g', {}, outer));
+        const tests = [leaning, summary, scores, steps].map((make, i) => make(scenes[i], L.panels[i]));
+        // Where two scenes share a place, the second starts late enough for the first to be read.
+        const TURNS = [[22.6, 0.9], [27.5, 0.8]];
 
         const aim = (s) => {
             if (!L.camera) { svg.setAttribute('viewBox', `0 0 ${L.view.join(' ')}`); return; }
@@ -715,7 +719,12 @@ const ResearchOverview = (() => {
             if (missing) show(missing, seg(s, 19.2, 19.6));
             verdict(s, clock, 22.4);
             probe(s, clock, 23.6); between(s, clock, 28.8); back(s, clock, 33.4);
-            tests.forEach((run) => run(s - LATER));
+            const t = s - LATER;
+            tests.forEach((run, i) => {
+                const [swap, wait] = TURNS[i >> 1], second = i % 2;
+                run(L.turns && second ? t - wait : t);
+                if (L.turns) show(scenes[i], second ? seg(t, swap, swap + 0.25) : 1 - seg(t, swap - 0.25, swap));
+            });
         };
     };
 
@@ -757,7 +766,7 @@ const ResearchOverview = (() => {
         };
         const fit = () => {
             if (!figure.clientWidth) return;
-            const mode = figure.clientWidth < 600 ? 'tall' : figure.clientWidth < 1100 ? 'wide' : 'pano';
+            const mode = figure.clientWidth < 600 ? 'tall' : figure.clientWidth < 900 ? 'wide' : 'flat';
             if (mode === state.mode) return;
             state.mode = mode;
             figure.dataset.layout = mode;
