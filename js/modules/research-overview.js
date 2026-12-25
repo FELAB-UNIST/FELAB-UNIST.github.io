@@ -1,4 +1,4 @@
-// The big picture on the Research page, drawn as three nested layers:
+// The big picture on the Home and Research pages, drawn as three nested layers:
 //   core   market and investor models are the input of optimization and
 //          recommender systems, which make the decision;
 //   AI     agents wrap that core; below it runs their own research process: plan, search,
@@ -20,6 +20,28 @@ const ResearchOverview = (() => {
     const LATER = 4.5;
 
     const LAYOUTS = {
+        // Wide screens: bias and evaluation stand in a column to the right of the core
+        // and the AI process, so the whole picture fits on one screen.
+        pano: {
+            view: [1362, 740],
+            outer: [12, 12, 1338, 716], ai: [40, 62, 1006, 650], core: [56, 78, 974, 366],
+            outerTitle: [36, 46], coreTitle: [70, 106], aiTitle: [70, 478],
+            market: [70, 120, 340, 148], investors: [70, 278, 340, 138],
+            optimize: [468, 120, 276, 134], recommend: [468, 264, 276, 152],
+            decision: [802, 120, 214, 296],
+            toMethods: ['M410 194 H439 V340', 'M410 347 H439 V187', 'M439 187 H468', 'M439 340 H468'],
+            toDecision: ['M744 187 H773 V268 H802', 'M744 340 H773 V268 H802'],
+            learn: 'M909 416 V429 H240 V416', learnLabel: [606, 424],
+            plan: [70, 494, 150, 166], search: [234, 494, 200, 166], read: [448, 494, 190, 166], connect: [652, 494, 164, 166], argue: [830, 494, 186, 166],
+            lane: ['M220 577 H234', 'M434 577 H448', 'M638 577 H652', 'M816 577 H830'],
+            again: 'M880 660 V679 H334 V660', againLabel: [607, 697],
+            exchange: ['M350 444 V494', 'M390 444 V494', 'M714 494 V444', 'M754 444 V494'],
+            verdict: 'M974 494 V416',
+            headings: [[1076, 84], [1076, 412]],
+            panels: [[1074, 94, 262, 140], [1074, 244, 262, 140], [1074, 422, 262, 140], [1074, 572, 262, 140]],
+            probe: 'M1046 164 H1074', between: 'M1300 384 V422', back: 'M1074 642 H1060 V577 H1016'
+        },
+        // Tablets and small windows: bias and evaluation run along the bottom.
         wide: {
             view: [1240, 876],
             outer: [12, 12, 1216, 852], ai: [44, 62, 1152, 600], core: [72, 78, 1096, 340],
@@ -349,7 +371,7 @@ const ResearchOverview = (() => {
         const node = el('g', {}, g);
         const plate = box(node, x, y, w, h, 'rm-agent', 10);
         const name = text(node, x + 12, y + 22, title, 'rm-text-acc rm-big');
-        const spark = text(node, x + w - 12, y + 22, '\u2726', 'rm-text-acc rm-big', 'end');
+        const spark = text(node, x + w - 6, y + 22, '\u2726', 'rm-text-acc rm-big', 'end');
         node.beat = (s, clock) => {
             const on = busy.some(([from, to]) => s >= from && s < to);
             plate.setAttribute('class', on ? 'rm-agent is-busy' : 'rm-agent');
@@ -389,7 +411,7 @@ const ResearchOverview = (() => {
             const lines = el('path', { d: `M${cx - 3} ${cy - 3.5} h6 M${cx - 3} ${cy} h6 M${cx - 3} ${cy + 3.5} h4`, class: 'rm-doc-lines' }, node);
             return { page, lines };
         });
-        text(node, x + 12, y + h - 9, w > 200 ? 'filings \u00b7 news \u00b7 calls \u00b7 data' : 'filings \u00b7 news \u00b7 calls', 'rm-text rm-small');
+        text(node, x + 12, y + h - 9, w >= 200 ? 'filings \u00b7 news \u00b7 calls \u00b7 data' : 'filings \u00b7 news \u00b7 calls', 'rm-text rm-small');
         const at = (c, r0) => r0 * cols + Math.min(cols - 1, Math.round(c * (cols - 1)));
         // [document, time of the visit, worth keeping?]
         const visits = [[at(0.1, 0), 13.3], [at(0.35, 1), 13.6, true], [at(0.2, 2), 13.9], [at(0.6, 2), 14.2], [at(0.8, 0), 14.5, true], [at(0.55, 1), 14.9], [at(0.9, 2), 19.9], [at(0.7, 1), 20.3, true]];
@@ -735,7 +757,7 @@ const ResearchOverview = (() => {
         };
         const fit = () => {
             if (!figure.clientWidth) return;
-            const mode = figure.clientWidth < 600 ? 'tall' : 'wide';
+            const mode = figure.clientWidth < 600 ? 'tall' : figure.clientWidth < 1100 ? 'wide' : 'pano';
             if (mode === state.mode) return;
             state.mode = mode;
             figure.dataset.layout = mode;

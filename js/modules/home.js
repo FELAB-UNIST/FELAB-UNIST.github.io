@@ -1,4 +1,4 @@
-// Home page: research areas at a glance and the recent-news list.
+// Home page: the research overview animation and the recent-news list.
 const HomeManager = {
     newsCount: 7,
 
@@ -13,26 +13,8 @@ const HomeManager = {
         this.renderNews();
     },
 
-    async renderResearch() {
-        const root = document.getElementById('home-research');
-        if (!root) return;
-        try {
-            const response = await fetch('./data/research-config.json');
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const config = await response.json();
-            if (!root.isConnected) return;
-            root.innerHTML = (config.themes || []).map((theme) => `
-                <figure class="research-motion home-research-card"
-                        data-theme="${this.escape(theme.id)}" data-sub="all"
-                        data-label="${this.escape(theme.index)}" data-title="${this.escape(theme.title)}"
-                        data-statement="${this.escape(theme.statement)}"
-                        data-subs="${this.escape(JSON.stringify(theme.subthemes.map((sub) => sub.title)))}"></figure>
-            `).join('');
-            if (typeof ResearchMotion !== 'undefined') ResearchMotion.mountAll(root);
-        } catch (error) {
-            console.error('Failed to load research areas:', error);
-            root.innerHTML = '<p class="home-empty">Unable to load research areas at this time.</p>';
-        }
+    renderResearch() {
+        if (typeof ResearchOverview !== 'undefined') ResearchOverview.mount(document.getElementById('home-research'));
     },
 
     async renderNews() {
