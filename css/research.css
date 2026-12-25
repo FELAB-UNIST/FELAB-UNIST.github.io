@@ -368,8 +368,7 @@
 
 /* The big picture: one full-width animation that ties the four areas together. */
 .research-overview.research-motion { margin-top: 2.75rem; }
-.research-overview.research-motion svg { width: 100%; margin: 0; padding: .5rem; }
-.research-overview[data-layout="tall"] svg { max-width: 520px; margin: 0 auto; padding: .25rem; }
+.research-overview.research-motion svg { width: 100%; margin: 0; }
 .research-overview .research-motion-steps { margin: 0; padding-right: 2.5rem; }
 .research-overview .research-motion-step { font-size: .75rem; }
 /* Captions are stacked in one grid cell, so the longest one sets the height. */
@@ -385,3 +384,12 @@
 .research-motion .rm-fill-soft { fill: #8FA6CC; stroke: none; }
 .research-motion .rm-text-alt { fill: #B45309; }
 .research-motion .rm-text-inv { fill: #fff; }
+.research-motion .rm-station { cursor: pointer; transition: opacity .5s; }
+.research-motion .rm-station.is-dimmed { opacity: .4; }
+.research-motion .rm-map-title { font-size: 24px; font-weight: 700; }
+.research-motion .rm-map-verb { font-size: 20px; font-weight: 700; }
+.research-motion .rm-map-label { font-size: 15px; font-weight: 600; }
+.research-motion .rm-map-small { font-size: 12.5px; font-weight: 600; }
+.research-motion .rm-map-link { fill: none; stroke: #8FB0EE; stroke-width: 3; }
+.research-motion .rm-map-lane { stroke: #A9BFE4; stroke-width: 2; }
+.research-motion .rm-map-chip { fill: #DCE8FC; stroke: var(--rm-acc); stroke-width: 1.25; }
