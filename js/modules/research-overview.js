@@ -85,13 +85,17 @@ const ResearchOverview = (() => {
         const path = el('path', { d, class: 'rm-dim' }, g);
         const lit = stroke(g, d, cls);
         const length = path.getTotalLength();
+        // Measuring a path is slow, so its points are looked up once, not per frame.
+        const track = range(Math.ceil(length / 2) + 1, (i) => path.getPointAtLength(i * 2));
         const dots = range(Math.max(1, Math.round(length / 70)), () => dot(g, 0, 0, 3.6, fill));
         return (s, clock, from) => {
             draw(lit, seg(s, from, from + 0.7));
+            const on = seg(s, from + 0.5, from + 0.9);
             dots.forEach((node, i) => {
-                const at = path.getPointAtLength(((clock * 60 / length + i / dots.length) % 1) * length);
-                set(node, { cx: at.x, cy: at.y });
-                show(node, seg(s, from + 0.5, from + 0.9));
+                show(node, on);
+                if (!on) return;
+                const at = track[Math.floor(((clock * 60 / length + i / dots.length) % 1) * (track.length - 1))];
+                set(node, { cx: at.x.toFixed(1), cy: at.y.toFixed(1) });
             });
         };
     };
