@@ -1,7 +1,7 @@
 // The big picture on the Research page, drawn as three nested layers:
 //   core   market and investor models are the input of optimization and
 //          recommender systems, which make the decision;
-//   AI     agents wrap that core with a research process of their own: plan, search,
+//   AI     agents wrap that core; below it runs their own research process: plan, search,
 //          read, connect, argue, look again, decide;
 //   outer  the AI layer is itself wrapped by understanding its bias and evaluating it.
 // The layers light up from the inside out. Uses the helpers of research-motion.js.
@@ -21,45 +21,45 @@ const ResearchOverview = (() => {
 
     const LAYOUTS = {
         wide: {
-            view: [1240, 808],
-            outer: [12, 12, 1216, 784], ai: [44, 62, 1152, 532], core: [72, 276, 1096, 308],
-            outerTitle: [36, 46], aiTitle: [64, 92],
-            plan: [88, 106, 178, 146], search: [282, 106, 236, 146], read: [534, 106, 216, 146], connect: [766, 106, 176, 146], argue: [958, 106, 194, 146],
-            market: [88, 290, 388, 134], investors: [88, 434, 388, 126],
-            optimize: [548, 290, 300, 122], recommend: [548, 422, 300, 138],
-            decision: [920, 290, 232, 270],
-            toMethods: ['M476 357 H512 V491', 'M476 497 H512 V351', 'M512 351 H548', 'M512 491 H548'],
-            toDecision: ['M848 351 H884 V425 H920', 'M848 491 H884 V425 H920'],
-            learn: 'M1036 560 V573 H282 V560', learnLabel: [698, 568],
-            lane: ['M266 179 H282', 'M518 179 H534', 'M750 179 H766', 'M942 179 H958'],
-            again: 'M1010 106 V88 H400 V106', againLabel: [705, 82],
-            exchange: ['M300 290 V252', 'M340 290 V252', 'M790 252 V290', 'M826 290 V252'],
-            verdict: 'M1036 252 V290',
-            headings: [[62, 624], [650, 624]],
-            panels: [[60, 636, 280, 148], [352, 636, 260, 148], [648, 636, 262, 148], [922, 636, 258, 148]],
-            probe: 'M44 330 H28 V710 H60', between: 'M612 710 H648', back: 'M1180 710 H1212 V38 H1110 V106'
+            view: [1240, 876],
+            outer: [12, 12, 1216, 852], ai: [44, 62, 1152, 600], core: [72, 78, 1096, 340],
+            outerTitle: [36, 46], coreTitle: [88, 106], aiTitle: [88, 452],
+            market: [88, 120, 388, 134], investors: [88, 264, 388, 126],
+            optimize: [548, 120, 300, 122], recommend: [548, 252, 300, 138],
+            decision: [920, 120, 232, 270],
+            toMethods: ['M476 187 H512 V321', 'M476 327 H512 V181', 'M512 181 H548', 'M512 321 H548'],
+            toDecision: ['M848 181 H884 V255 H920', 'M848 321 H884 V255 H920'],
+            learn: 'M1036 390 V403 H282 V390', learnLabel: [698, 398],
+            plan: [88, 468, 178, 146], search: [282, 468, 236, 146], read: [534, 468, 216, 146], connect: [766, 468, 176, 146], argue: [958, 468, 194, 146],
+            lane: ['M266 541 H282', 'M518 541 H534', 'M750 541 H766', 'M942 541 H958'],
+            again: 'M1010 614 V633 H400 V614', againLabel: [705, 651],
+            exchange: ['M410 418 V468', 'M450 418 V468', 'M834 468 V418', 'M874 418 V468'],
+            verdict: 'M1090 468 V390',
+            headings: [[62, 692], [650, 692]],
+            panels: [[60, 704, 280, 148], [352, 704, 260, 148], [648, 704, 262, 148], [922, 704, 258, 148]],
+            probe: 'M44 541 H28 V778 H60', between: 'M612 778 H648', back: 'M1180 778 H1212 V541 H1152'
         },
         // Phones: one column, taller than the screen, followed by a camera.
         tall: {
-            view: [360, 1852],
-            outer: [4, 4, 352, 1844], ai: [16, 38, 328, 1142], core: null,
-            outerTitle: [18, 28], aiTitle: [28, 62],
-            plan: [28, 72, 144, 114], search: [180, 72, 152, 114], read: [28, 198, 144, 116], connect: [180, 198, 152, 116], argue: [28, 326, 304, 96],
-            market: [28, 440, 304, 132], investors: [28, 580, 304, 122],
-            optimize: [28, 726, 304, 122], recommend: [28, 856, 304, 136],
-            decision: [28, 1016, 304, 150],
-            toMethods: ['M28 506 H22 V787 H28', 'M28 641 H22 V924 H28'],
-            toDecision: ['M332 787 H338 V1091 H332', 'M332 924 H338 V1091 H332'],
+            view: [360, 1888],
+            outer: [3, 4, 354, 1880], ai: [12, 38, 336, 1178], core: [18, 48, 324, 768],
+            outerTitle: [18, 28], coreTitle: [28, 69], aiTitle: [28, 842],
+            market: [28, 80, 304, 132], investors: [28, 220, 304, 122],
+            optimize: [28, 366, 304, 122], recommend: [28, 496, 304, 136],
+            decision: [28, 656, 304, 150],
+            toMethods: ['M28 146 H23 V427 H28', 'M28 281 H23 V564 H28'],
+            toDecision: ['M332 427 H337 V731 H332', 'M332 564 H337 V731 H332'],
             learn: '', learnLabel: null,
-            lane: ['M172 129 H180', 'M256 186 V192 H100 V198', 'M172 256 H180', 'M256 314 V326'],
-            again: 'M332 360 H338 V129 H332', againLabel: null,
-            exchange: ['M170 440 V422', 'M190 440 V422'],
-            verdict: 'M332 400 H341 V1130 H332',
-            headings: [[22, 1206], [22, 1534]],
-            panels: [[20, 1216, 320, 140], [20, 1366, 320, 140], [20, 1544, 320, 140], [20, 1694, 320, 140]],
-            probe: 'M16 1100 H10 V1286 H20', between: 'M326 1506 V1544', back: 'M340 1764 H350 V380 H332',
+            plan: [28, 854, 144, 114], search: [180, 854, 152, 114], read: [28, 980, 144, 116], connect: [180, 980, 152, 116], argue: [28, 1108, 304, 96],
+            lane: ['M172 911 H180', 'M256 968 V974 H100 V980', 'M172 1038 H180', 'M256 1096 V1108'],
+            again: 'M332 1142 H338 V911 H332', againLabel: null,
+            exchange: ['M290 816 V854', 'M310 816 V854'],
+            verdict: 'M332 1182 H345 V780 H332',
+            headings: [[22, 1242], [22, 1570]],
+            panels: [[20, 1252, 320, 140], [20, 1402, 320, 140], [20, 1580, 320, 140], [20, 1730, 320, 140]],
+            probe: 'M12 1160 H8 V1322 H20', between: 'M326 1542 V1580', back: 'M340 1800 H352 V1160 H332',
             // [second, top of a 360x480 window]; null shows the whole picture.
-            camera: [[0, null], [0.7, 428], [5, 706], [11.5, 30], [22.6, 706], [23.5, 1168], [29, 1372], [33.9, 706], [36.4, null]]
+            camera: [[0, null], [0.7, 6], [5, 346], [11.5, 782], [22.6, 640], [23.5, 1204], [29, 1408], [33.9, 640], [36.4, null]]
         }
     };
 
@@ -639,6 +639,7 @@ const ResearchOverview = (() => {
             optimize: optimize(methods, L.optimize), recommend: recommend(methods, L.recommend), decision: decision(methods, L.decision, tall)
         };
 
+        text(models, ...L.coreTitle, 'Market, investors and decisions', 'rm-text-acc rm-layer-title');
         text(ai, ...L.aiTitle, '\u2726 AI: LLMs and agents', 'rm-text-acc rm-layer-title');
         const lane = L.lane.map((d) => link(ai, d));
         const again = link(ai, L.again);
@@ -702,7 +703,7 @@ const ResearchOverview = (() => {
         const reduced = document.documentElement.hasAttribute('data-reduce-motion')
             || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         figure.innerHTML = `
-            <svg role="img" aria-label="Three nested layers. At the core, models of the market and of investors feed portfolio optimization and recommender systems, which make a decision. Around it, LLMs and agents inform the models, use them as tools and make their own decisions. Around the AI, its bias is understood and it is evaluated beyond accuracy."></svg>
+            <svg role="img" aria-label="Three nested layers. At the core, models of the market and of investors feed portfolio optimization and recommender systems, which make a decision. Around it, LLMs and agents run a research process of their own: they plan, search, read, connect evidence with the models, argue and decide. Around the AI, its bias is understood and it is evaluated beyond accuracy."></svg>
             <figcaption>
                 <ol class="research-motion-steps">
                     ${PHASES.map((item, i) => `<li><button type="button" class="research-motion-step">${i + 1}. ${item.name}</button></li>`).join('')}

@@ -381,15 +381,16 @@
 .research-motion .rm-layer-outer { fill: #E9EFF9; stroke: #C3D2EA; }
 .research-motion .rm-layer-outer.is-reached { fill: #FFF3E2; stroke: #EDB673; }
 .research-motion .rm-layer-outer.is-focus { stroke: var(--rm-alt); stroke-width: 3; }
-.research-motion .rm-layer-ai { fill: #DFE9FA; stroke: #B9CCEC; }
-.research-motion .rm-layer-ai.is-reached { fill: #BFD4FB; stroke: #6E97EE; }
+.research-motion .rm-layer-ai { fill: #E6EEFB; stroke: #B9CCEC; }
+.research-motion .rm-layer-ai.is-reached { fill: #DCE7FD; stroke: #6E97EE; stroke-width: 2; }
 .research-motion .rm-layer-ai.is-focus { stroke: var(--rm-acc); stroke-width: 3; }
-.research-motion .rm-layer-core { fill: #F3F7FE; stroke: #B7C9E8; }
-.research-motion .rm-layer-core.is-focus { stroke: var(--rm-acc); stroke-width: 2.5; }
-.research-motion .rm-card { fill: #fff; stroke: #B7C9E8; stroke-width: 1.25; }
+/* The core keeps the weight of the AI layer around it: same title, line and tint. */
+.research-motion .rm-layer-core { fill: #C9DBFC; stroke: #6E97EE; stroke-width: 2; }
+.research-motion .rm-layer-core.is-focus { stroke: var(--rm-acc); stroke-width: 3; }
+.research-motion .rm-card { fill: #fff; stroke: #8FB0EE; stroke-width: 1.5; }
 .research-motion .rm-tile { fill: #F4F8FF; stroke: #B7C9E8; stroke-width: 1; }
 .research-motion .rm-map-chip { fill: #DCE8FC; stroke: var(--rm-acc); stroke-width: 1.25; }
-.research-motion .rm-plate { fill: #F3F7FE; stroke: none; }
+.research-motion .rm-plate { fill: #C9DBFC; stroke: none; }
 .research-motion .rm-news { fill: #fff; stroke: var(--rm-acc); stroke-width: 1.25; }
 .research-motion .rm-track { stroke: #D5E0F2; stroke-width: 5; stroke-linecap: round; }
 .research-motion .rm-value { stroke: #8FA6CC; stroke-width: 5; stroke-linecap: round; }
