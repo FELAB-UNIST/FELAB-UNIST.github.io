@@ -10,7 +10,7 @@ const ResearchOverview = (() => {
 
     const PHASES = [
         { at: 0, name: 'Model', caption: 'It starts with models of two moving things: the market, seen through prices, text, tables and graphs, and the investors, who differ and change with life.' },
-        { at: 5, name: 'Decide', caption: 'Both models feed one decision. The risk level picks the point on the efficient frontier; the recommender looks for what the investor likes and what also performs.' },
+        { at: 5, name: 'Decide', caption: 'Both models feed one decision. The risk level picks the point on the efficient frontier; the recommender balances what the investor likes against what performs.' },
         { at: 11.5, name: 'LLM strategy', caption: 'LLM agents build an investment strategy of their own. They search and read, debate, write the rules and backtest them, and look again when the result is weak.' },
         { at: 23.5, name: 'Understand bias', caption: 'But the AI has leanings. Given the same evidence, models tilt different ways, and a fluent summary can drop the context that would change the decision.' },
         { at: 29, name: 'Evaluate', caption: 'Knowing the bias tells us what to test: more than accuracy, and every step instead of the final answer. What fails goes back to the agents.' }
@@ -265,15 +265,18 @@ const ResearchOverview = (() => {
     };
 
     // Portfolio optimization: the efficient frontier stays put. The risk level slides
-    // along the axis, and the chosen portfolio moves on the frontier with it.
+    // along the axis; the chosen portfolio moves on the frontier and holds other assets.
     const optimize = (g, rect) => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Portfolio optimization');
         const left = x + 18, top = y + 34, gw = w - 36, gh = h - 64, base = top + gh;
         el('path', { d: `M${left} ${top} V${base} H${left + gw}`, class: 'rm-dim' }, node);
         const curve = (t) => [left + gw * (0.1 + 0.86 * t * t), top + gh * (0.9 - 0.8 * Math.sqrt(t) * (1.08 - 0.08 * t))];
-        const cloud = [[0.34, 0.72], [0.45, 0.6], [0.55, 0.82], [0.5, 0.46], [0.66, 0.58], [0.76, 0.76], [0.64, 0.38], [0.84, 0.46], [0.9, 0.68]]
-            .map(([a, b]) => dot(node, left + gw * a, top + gh * b, 3, 'rm-fill-soft'));
+        const cloud = [[0.17, 0.78], [0.25, 0.6], [0.34, 0.74], [0.45, 0.6], [0.55, 0.82], [0.5, 0.46], [0.66, 0.58], [0.76, 0.76], [0.64, 0.38], [0.84, 0.46], [0.9, 0.68]]
+            .map(([a, b]) => {
+                const cx = left + gw * a, cy = top + gh * b;
+                return { cx, soft: dot(node, cx, cy, 3, 'rm-fill-soft'), held: dot(node, cx, cy, 3, 'rm-fill-acc') };
+            });
         const limit = ln(node, 0, base, 0, base, 'rm-acc rm-dash');
         const frontier = stroke(node, poly(range(40, (i) => curve(i / 39))), 'rm-acc rm-thick');
         const handle = dot(node, 0, base, 4.5, 'rm-fill');
@@ -282,12 +285,19 @@ const ResearchOverview = (() => {
         return {
             node,
             run(s, clock, k) {
-                cloud.forEach((item, i) => show(item, 0.8 * seg(s, 5.2 + i * 0.06, 5.4 + i * 0.06)));
                 draw(frontier, ease(seg(s, 5.6, 6.4)));
                 // From high risk down to low, then to what this investor can take.
                 const goal = 0.4 + 0.45 * CASES[k].risk;
                 const level = lerp(lerp(0.97, 0.3, ease(seg(s, 6.7, 7.7))), goal, ease(seg(s, 7.8, 8.7))) + explore(s);
                 const [cx, cy] = curve(level), on = seg(s, 6.3, 6.6);
+                // The assets that suit the risk level are the ones held, so the
+                // highlighted set changes as the level moves.
+                cloud.forEach(({ cx: ax, soft, held }, i) => {
+                    const fit = Math.exp(-Math.pow((ax - cx) / (gw * 0.13), 2)) * on;
+                    show(soft, 0.8 * seg(s, 5.2 + i * 0.06, 5.4 + i * 0.06));
+                    show(held, seg(fit, 0.12, 0.7));
+                    held.setAttribute('r', (3 + 2.4 * fit).toFixed(2));
+                });
                 set(best, { cx, cy });
                 set(limit, { x1: cx, x2: cx, y1: cy });
                 set(handle, { cx });
@@ -297,37 +307,51 @@ const ResearchOverview = (() => {
         };
     };
 
-    // Recommender system: three products. The heart is how much this investor likes
-    // one, the line how it performs. The favourite leads until the lines are drawn.
+    // Recommender system: a scale with preference on one side and performance on the
+    // other. A fund the investor merely likes tips it one way, one that merely performs
+    // the other way; the one that is recommended balances the two.
     const recommend = (g, rect) => {
         const [x, y, w, h] = rect;
-        const node = card(g, rect, 'Recommender system', 'preference + performance');
-        const gap = 8, tw = Math.min(78, (w - 24 - 2 * gap) / 3), th = h - 62, top = y + 33;
-        const from = x + (w > 240 ? (w - 3 * tw - 2 * gap) / 2 : 12);
-        const heart = 'M0 7 C-10 0 -8 -8 -3.5 -7.5 C-1.5 -7.3 -0.4 -6 0 -4.6 C0.4 -6 1.5 -7.3 3.5 -7.5 C8 -8 10 0 0 7 Z';
-        const trend = (up, clock = 0) => [0, 0.2, 0.1, 0.42, 0.36, 0.7, 0.62, 1].map((v, i) => { const u = v * 0.86 + 0.07 + 0.07 * Math.sin(clock * 1.5 + i * 1.9); return [i / 7, up ? 1 - u : u]; });
-        const tiles = range(3, (i) => {
-            const tx = from + i * (tw + gap), hy = top + th * 0.3, ty = top + th * 0.58, high = th * 0.28;
-            const back = box(node, tx, top, tw, th, 'rm-tile', 6);
-            el('path', { d: heart, transform: `translate(${tx + tw / 2} ${hy}) scale(1.35)`, class: 'rm-heart' }, node);
-            const shape = (up, clock) => poly(trend(up, clock).map(([a, b]) => [tx + 9 + (tw - 18) * a, ty + high * b]));
-            const line = (up) => stroke(node, shape(up), up ? 'rm-acc rm-thick' : 'rm-fall');
-            return { back, shape, at: [tx + tw / 2, hy], full: el('path', { d: heart, class: 'rm-fill-acc' }, node), up: line(true), down: line(false), tick: stroke(node, `M${tx + tw - 13} ${top + 9} l3 4 l6 -8`, 'rm-acc rm-thick') };
+        const node = card(g, rect, 'Recommender system');
+        const cx = x + w / 2, py = y + 45, foot = y + h - 40, arm = Math.min(84, w * 0.27), rope = 30, half = Math.min(27, arm * 0.42);
+        ln(node, cx, py, cx, foot, 'rm-line rm-thick');
+        const beam = ln(node, 0, 0, 0, 0, 'rm-line rm-thick');
+        dot(node, cx, py, 4.5, 'rm-fill');
+        const plate = box(node, cx - 33, foot, 66, 19, 'rm-tile', 6), fund = text(node, cx, foot + 14, '', 'rm-text rm-small', 'middle');
+        const sides = [[-1, 'preference', 'rm-text-acc'], [1, 'performance', 'rm-text']].map(([sign, word, cls]) => {
+            text(node, cx + sign * Math.max(arm, 47), y + h - 10, word, `${cls} rm-small`, 'middle');
+            const pan = el('g', {}, node);
+            el('path', { d: `M0 0 L${-half} ${rope} M0 0 L${half} ${rope}`, class: 'rm-dim' }, pan);
+            el('path', { d: `M${-half - 2} ${rope} H${half + 2} Q${half - 4} ${rope + 7} 0 ${rope + 7} Q${-half + 4} ${rope + 7} ${-half - 2} ${rope} Z`, class: 'rm-map-chip' }, pan);
+            const load = el('g', {}, pan);
+            if (sign < 0) el('path', { d: 'M0 0 C-10 -7 -8 -15 -3.5 -14.5 C-1.5 -14.3 -0.4 -13 0 -11.6 C0.4 -13 1.5 -14.3 3.5 -14.5 C8 -15 10 -7 0 0 Z', class: 'rm-fill-acc' }, load);
+            else [[-8, 5], [-2.5, 9], [3, 14]].forEach(([bx, high]) => el('rect', { x: bx, y: -high, width: 4.5, height: high, rx: 1, class: 'rm-fill' }, load));
+            return { sign, pan, load };
         });
+        const tick = stroke(node, `M${cx + 18} ${foot + 9} l3 4 l6 -8`, 'rm-acc rm-thick');
+        // [second, preference, performance]
+        const tries = [[5.8, 1, 0.45], [7, 0.45, 1], [8.2, 0.9, 0.9]];
         return {
             node,
             run(s, clock, k) {
-                const drawn = ease(seg(s, 7.2, 8)), chosen = s >= 8.2;
-                tiles.forEach(({ back, shape, at, full, up, down, tick }, i) => {
-                    const place = (i - k + 3) % 3, good = place !== 0, picked = place === 1;
-                    const like = [1, 0.8, 0.35][place] * ease(seg(s, 5.8 + place * 0.2, 6.4 + place * 0.2));
-                    full.setAttribute('transform', `translate(${at[0]} ${at[1]}) scale(${1.35 * like * (1 + 0.09 * Math.pow(Math.max(0, Math.sin(clock * 2.2 - place * 0.9)), 6))})`);
-                    show(full, like > 0 ? 1 : 0);
-                    (good ? up : down).setAttribute('d', shape(good, clock));
-                    draw(up, good ? drawn : 0); draw(down, good ? 0 : drawn);
-                    back.setAttribute('class', (chosen ? picked : s >= 6.6 && place === 0) ? 'rm-map-chip' : 'rm-tile');
-                    draw(tick, picked ? seg(s, 8.3, 8.6) : 0);
+                let i = 0;
+                tries.forEach(([from], j) => { if (s >= from) i = j; });
+                const [from, ...to] = tries[i], before = i ? tries[i - 1].slice(1) : [0, 0], t = ease(seg(s, from, from + 0.6));
+                const chosen = seg(s, 8.9, 9.2), sway = Math.sin(clock * 1.15);
+                // Once balanced it keeps weighing: a little more of one, a little less of the other.
+                const weight = to.map((v, j) => lerp(before[j], v, t) * (1 + (j ? 0.09 : -0.09) * sway * chosen));
+                const swing = i === 2 ? 0.16 * Math.exp(-1.6 * (s - from)) * Math.sin((s - from) * 7) : 0;
+                const tilt = (weight[1] - weight[0]) * 0.34 + swing + 0.025 * sway * (1 - chosen);
+                const dx = arm * Math.cos(tilt), dy = arm * Math.sin(tilt);
+                set(beam, { x1: cx - dx, y1: py - dy, x2: cx + dx, y2: py + dy });
+                sides.forEach(({ sign, pan, load }, j) => {
+                    pan.setAttribute('transform', `translate(${(cx + sign * dx).toFixed(2)} ${(py + sign * dy).toFixed(2)})`);
+                    load.setAttribute('transform', `translate(0 ${rope}) scale(${(1.5 * weight[j]).toFixed(3)})`);
                 });
+                fund.textContent = s >= tries[0][0] ? `fund ${'ABC'[(i + k) % 3]}` : '';
+                fund.setAttribute('x', cx - 7 * chosen);
+                plate.setAttribute('class', chosen > 0.5 ? 'rm-map-chip' : 'rm-tile');
+                draw(tick, chosen);
             }
         };
     };

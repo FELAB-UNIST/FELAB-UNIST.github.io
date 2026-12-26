@@ -434,11 +434,9 @@
 .research-overview[data-layout="flat"] text.rm-big { font-size: 16px; }
 .research-overview[data-layout="flat"] text.rm-note { font-size: 13.5px; }
 .research-overview text.rm-tiny { font-size: 11.5px; font-weight: 600; }
-/* The one portfolio of the decision card, and the products of the recommender. */
+/* The one portfolio of the decision card. */
 .research-motion .rm-arc { fill: none; }
 .research-motion .rm-s0 { stroke: #1D4ED8; } .research-motion .rm-s1 { stroke: #6E97EE; }
 .research-motion .rm-s2 { stroke: #1E2B45; } .research-motion .rm-s3 { stroke: #A9BFE4; }
-.research-motion .rm-heart { fill: #fff; stroke: #8FB0EE; stroke-width: 1; }
-.research-motion .rm-fall { fill: none; stroke: #8FA6CC; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .research-motion .rm-none { fill: none; stroke: none; }
 .research-motion .rm-turn { fill: #E3ECFE; stroke: none; }
