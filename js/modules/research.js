@@ -182,10 +182,8 @@ const ResearchManager = {
         root.innerHTML = this.config.themes.map((theme) => `
             <section class="research-theme-section" id="research-${this.escape(theme.id)}">
                 <div class="research-theme-header">
-                    <div class="research-theme-number">${this.escape(theme.index)}</div>
                     <div>
-                        <p class="research-theme-label">Research area</p>
-                        <h2>${this.escape(theme.title)}</h2>
+                        <h2><span>${this.escape(theme.index)}</span>${this.escape(theme.title)}</h2>
                         <p class="research-theme-statement">${this.escape(theme.statement)}</p>
                     </div>
                     <p class="research-theme-description">${this.escape(theme.description)}</p>
