@@ -190,15 +190,10 @@ const ResearchManager = {
                     </div>
                     <p class="research-theme-description">${this.escape(theme.description)}</p>
                 </div>
-                <div class="research-motion-row" data-count="${theme.subthemes.length}">
-                    ${theme.subthemes.map((subtheme, index) => `<figure class="research-motion" data-theme="${this.escapeAttribute(theme.id)}" data-sub="${index}" data-label="${this.escapeAttribute(theme.index)}.${index + 1}" data-title="${this.escapeAttribute(subtheme.title)}"></figure>`).join('')}
-                </div>
                 <div class="research-subtheme-list">
                     ${theme.subthemes.map((subtheme, index) => `
                         <article class="research-subtheme-card">
-                            <div class="research-subtheme-number">${this.escape(theme.index)}.${index + 1}</div>
-                            <h3>${this.escape(subtheme.title)}</h3>
-                            <p>${this.escape(subtheme.description)}</p>
+                            <figure class="research-motion" data-theme="${this.escapeAttribute(theme.id)}" data-sub="${index}" data-label="${this.escapeAttribute(theme.index)}.${index + 1}" data-title="${this.escapeAttribute(subtheme.title)}"></figure>
                             ${this.paperList(subtheme.papers)}
                         </article>
                     `).join('')}

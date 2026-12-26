@@ -1,4 +1,4 @@
-// Motion graphics for the Research page: one card per subtheme, shown side by side
+// Motion graphics for the Research page: one card per subtheme, shown beside its papers
 // within each research area. Each card loops through two scenes. Pure SVG (480x300),
 // driven by a single requestAnimationFrame loop.
 const ResearchMotion = (() => {
@@ -1173,7 +1173,7 @@ const ResearchMotion = (() => {
             </figcaption>` : `
             <svg viewBox="0 0 480 300" role="img" aria-label="Animated illustration"><g class="research-motion-layer"></g></svg>
             <figcaption>
-                <p class="research-motion-title"><span></span><strong></strong></p>
+                <h3 class="research-motion-title"><span></span><strong></strong></h3>
                 <p class="research-motion-caption"></p>
                 <span class="research-motion-controls">
                     ${list.map((_, i) => `<button type="button" class="research-motion-dot" aria-label="Show scene ${i + 1}"></button>`).join('')}
@@ -1217,8 +1217,7 @@ const ResearchMotion = (() => {
     };
 
     // Captions differ in length from scene to scene. Reserve room for the
-    // longest one so a card keeps the same height through the whole loop:
-    // side-by-side cards share one height, stacked cards (phones) each keep their own.
+    // longest one so a card keeps the same height through the whole loop.
     const fitCaptions = () => {
         const live = panels.filter((panel) => panel.figure.isConnected);
         const heights = live.map((panel) => {
@@ -1232,8 +1231,7 @@ const ResearchMotion = (() => {
             panel.caption.textContent = shown;
             return tallest;
         });
-        const shared = window.matchMedia('(min-width: 901px)').matches ? Math.max(0, ...heights) : 0;
-        live.forEach((panel, i) => { panel.caption.style.minHeight = `${shared || heights[i]}px`; });
+        live.forEach((panel, i) => { panel.caption.style.minHeight = `${heights[i]}px`; });
     };
     let fitTimer = null;
     let fitBound = false;
