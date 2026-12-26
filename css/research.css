@@ -27,7 +27,8 @@
     padding: 4.5rem var(--research-gutter);
 }
 .research-eyebrow { margin: 0 0 1.25rem; color: var(--research-blue); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.research-hero h1 { margin: 0; text-wrap: balance; max-width: 900px; font-size: clamp(2.5rem, 4.2vw, 4.5rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; }
+.research-hero h1 > * { display: block; text-wrap: balance; }
+.research-hero h1 { margin: 0; max-width: 900px; font-size: clamp(2.5rem, 4.2vw, 4.5rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; }
 .research-hero h1 em { color: var(--research-blue); font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.03em; }
 .research-hero-intro { max-width: 620px; margin: 2rem 0 0; color: var(--research-soft); font-size: .9375rem; font-weight: 600; line-height: 1.75; }
 .research-hero-actions { display: flex; gap: .75rem; margin-top: 2.25rem; }
