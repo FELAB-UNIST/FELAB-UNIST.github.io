@@ -357,3 +357,14 @@
 .research-motion .rm-turn { fill: #E3ECFE; stroke: none; }
 .research-motion .rm-price { fill: none; stroke: #6E8FCB; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .research-motion .rm-price.is-picked { stroke: #fff; }
+
+/* Phones: the drawing uses its full height and the panel's full width, with
+   larger lettering, so the labels stay readable. */
+@media (max-width: 700px) {
+    .research-subtheme-card .research-motion:not(.research-overview) svg { width: calc(100% + 1rem); aspect-ratio: 1.6; margin: .75rem -.5rem; padding: 0; }
+    .research-subtheme-card .research-motion text { font-size: 14px; }
+    .research-subtheme-card .research-motion .rm-strong { font-size: 15px; }
+    .research-subtheme-card .research-motion .rm-tiny { font-size: 12.5px; }
+    .research-subtheme-card .research-motion .rm-mono { font-size: 12px; }
+    .research-paper-list li > div > span { letter-spacing: .02em; }
+}

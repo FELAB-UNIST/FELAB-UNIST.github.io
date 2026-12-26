@@ -134,7 +134,7 @@ const ResearchMotion = (() => {
                         box(g, 310, 28, 150, 180);
                         text(g, 322, 48, '\u2726 summary', 'rm-text-acc rm-tiny');
                         const outs = facts.map((_, i) => text(g, 322, rowY(i), '', 'rm-text rm-tiny rm-mono'));
-                        const checks = facts.map((_, i) => text(g, 448, rowY(i), '\u2713', 'rm-text rm-tiny', 'end'));
+                        const checks = facts.map((_, i) => text(g, 455, rowY(i), '\u2713', 'rm-text rm-tiny', 'end'));
                         // The context line that should sit under each fact: shown as missing.
                         const ghosts = context.map((name, i) => {
                             const node = el('g', { opacity: 0 }, g), y = rowY(i) + 16;
@@ -203,7 +203,7 @@ const ResearchMotion = (() => {
                     build(g) {
                         box(g, 20, 14, 440, 32);
                         text(g, 32, 35, 'MANDATE', 'rm-text-acc rm-tiny rm-bold');
-                        text(g, 96, 35, 'equity \u2264 60%  \u00b7  no tobacco  \u00b7  \u2264 10% per name  \u00b7  cite sources', 'rm-text rm-tiny');
+                        text(g, 100, 35, 'equity \u2264 60%  \u00b7  no tobacco  \u00b7  \u2264 10% a name  \u00b7  cite sources', 'rm-text rm-tiny');
                         const ys = [72, 111, 150, 189], root = [46, 130], end = [416, 130];
                         const curve = (a, b) => { const m = (a[0] + b[0]) / 2; return [a, [m, a[1]], [m, b[1]], b]; };
                         const edge = (a, b) => {
@@ -757,7 +757,7 @@ const ResearchMotion = (() => {
                         const other = [3, 7];
                         const focus = [
                             { id: 1, global: 0.72, local: 0.92, tag: 'neighbours agree', tx: 132, ty: 40 },
-                            { id: 4, global: 0.72, local: 0.45, tag: 'neighbours mixed', tx: 150, ty: 224 }
+                            { id: 4, global: 0.72, local: 0.45, tag: 'neighbours mixed', tx: 140, ty: 224 }
                         ];
                         const links = pairs.map(([a, b]) => ({
                             a, b,

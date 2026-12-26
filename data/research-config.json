@@ -12,7 +12,8 @@
           "description": "We examine the judgments LLMs produce, the investment biases they carry, and the ways apparently fluent transformations such as summarization can change the decision supported by the original evidence.",
           "papers": [
             { "title": "Your AI, Not Your View: The Bias of LLMs in Investment Analysis", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770375" },
-            { "title": "When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis", "venue": "EMNLP Industry Track", "year": 2026, "link": "https://arxiv.org/abs/2606.29251" }
+            { "title": "When Summaries Distort Decisions: Information Fidelity in LLM-Compressed Financial Analysis", "venue": "EMNLP Industry Track", "year": 2026, "link": "https://arxiv.org/abs/2606.29251" },
+            { "title": "Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron", "venue": "ICAIF Workshop", "year": 2026, "link": "https://arxiv.org/abs/2608.22852" }
           ]
         },
         {
@@ -22,7 +23,9 @@
             { "title": "Evaluating LLMs in Finance Requires Explicit Bias Consideration", "venue": "ICML Position Paper Track", "year": 2026, "link": "https://arxiv.org/abs/2602.14233" },
             { "title": "FinDER: Financial Dataset for Question Answering and Evaluating Retrieval-Augmented Generation", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770361" },
             { "title": "FinAgentBench: A Benchmark Dataset for Agentic Retrieval in Financial Question Answering", "venue": "ICAIF", "year": 2025, "link": "https://dl.acm.org/doi/10.1145/3768292.3770362" },
-            { "title": "MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing", "venue": "EMNLP Main Conference", "year": 2026, "link": "https://doi.org/10.18653/2026.emnlp-main.802" }
+            { "title": "MM-Compliance: A Multilingual Multimodal Dataset for Sustainability Compliance Auditing", "venue": "EMNLP", "year": 2026, "link": "https://doi.org/10.18653/2026.emnlp-main.802" },
+            { "title": "FinAutoRubric: Expert-Guided Automatic Rubric Generation for Evaluating Financial Research Agents", "venue": "AAAI Workshop", "year": 2027, "link": "https://arxiv.org/abs/2609.35744" },
+            { "title": "Mandate-Bench: Can an Agent Do a Buy-Side Analyst’s Work End to End? Grading the Reasoning Trace, Not the Answer", "venue": "AAAI Workshop", "year": 2027, "link": "" }
           ]
         },
         {
