@@ -440,3 +440,5 @@
 .research-motion .rm-s2 { stroke: #1E2B45; } .research-motion .rm-s3 { stroke: #A9BFE4; }
 .research-motion .rm-none { fill: none; stroke: none; }
 .research-motion .rm-turn { fill: #E3ECFE; stroke: none; }
+.research-motion .rm-price { fill: none; stroke: #6E8FCB; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.research-motion .rm-price.is-picked { stroke: #fff; }

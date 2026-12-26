@@ -10,7 +10,7 @@ const ResearchOverview = (() => {
 
     const PHASES = [
         { at: 0, name: 'Model', caption: 'It starts with models of two moving things: the market, seen through prices, text, tables and graphs, and the investors, who differ and change with life.' },
-        { at: 5, name: 'Decide', caption: 'Both models feed one decision. The risk level picks the point on the efficient frontier; the recommender balances what the investor likes against what performs.' },
+        { at: 5, name: 'Decide', caption: 'Both models feed one decision. The risk level picks the point on the efficient frontier; the recommender picks the stocks that balance what the investor likes with what performs.' },
         { at: 11.5, name: 'LLM strategy', caption: 'LLM agents build an investment strategy of their own. They search and read, debate, write the rules and backtest them, and look again when the result is weak.' },
         { at: 23.5, name: 'Understand bias', caption: 'But the AI has leanings. Given the same evidence, models tilt different ways, and a fluent summary can drop the context that would change the decision.' },
         { at: 29, name: 'Evaluate', caption: 'Knowing the bias tells us what to test: more than accuracy, and every step instead of the final answer. What fails goes back to the agents.' }
@@ -307,17 +307,16 @@ const ResearchOverview = (() => {
         };
     };
 
-    // Recommender system: a scale with preference on one side and performance on the
-    // other. A fund the investor merely likes tips it one way, one that merely performs
-    // the other way; the one that is recommended balances the two.
+    // Recommender system: candidate stocks go on a scale one by one, preference on one
+    // side and performance on the other. Those that balance the two are recommended.
     const recommend = (g, rect) => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Recommender system');
-        const cx = x + w / 2, py = y + 45, foot = y + h - 40, arm = Math.min(84, w * 0.27), rope = 30, half = Math.min(27, arm * 0.42);
+        const cx = x + w / 2, py = y + 45, foot = y + h - 50, arm = Math.min(84, w * 0.27), rope = 22, half = Math.min(27, arm * 0.42);
         ln(node, cx, py, cx, foot, 'rm-line rm-thick');
         const beam = ln(node, 0, 0, 0, 0, 'rm-line rm-thick');
         dot(node, cx, py, 4.5, 'rm-fill');
-        const plate = box(node, cx - 33, foot, 66, 19, 'rm-tile', 6), fund = text(node, cx, foot + 14, '', 'rm-text rm-small', 'middle');
+        ln(node, cx - 13, foot, cx + 13, foot, 'rm-line rm-thick');
         const sides = [[-1, 'preference', 'rm-text-acc'], [1, 'performance', 'rm-text']].map(([sign, word, cls]) => {
             text(node, cx + sign * Math.max(arm, 47), y + h - 10, word, `${cls} rm-small`, 'middle');
             const pan = el('g', {}, node);
@@ -328,30 +327,52 @@ const ResearchOverview = (() => {
             else [[-8, 5], [-2.5, 9], [3, 14]].forEach(([bx, high]) => el('rect', { x: bx, y: -high, width: 4.5, height: high, rx: 1, class: 'rm-fill' }, load));
             return { sign, pan, load };
         });
-        const tick = stroke(node, `M${cx + 18} ${foot + 9} l3 4 l6 -8`, 'rm-acc rm-thick');
-        // [second, preference, performance]
-        const tries = [[5.8, 1, 0.45], [7, 0.45, 1], [8.2, 0.9, 0.9]];
+        // [preference, performance] of each candidate; the balanced ones get picked.
+        const STOCKS = [[1, 0.4], [0.85, 0.9], [0.92, 0.86], [0.35, 1], [1, 0.5], [0.8, 0.86]], count = STOCKS.length;
+        const gap = 5, cw = Math.min(30, (w - 24 - gap * (count - 1)) / count), ch = 17, first = cx - (count * cw + (count - 1) * gap) / 2;
+        const shapes = [[0.6, 0.3, 0.7, 0.5, 0.9], [0.9, 0.6, 0.7, 0.3, 0.1], [0.8, 0.9, 0.5, 0.5, 0.15], [0.7, 0.4, 0.5, 0.1, 0.3], [0.2, 0.5, 0.3, 0.7, 0.6], [0.9, 0.5, 0.6, 0.4, 0.1]];
+        const chips = shapes.map((_, i) => {
+            const chip = el('g', {}, node), px = first + i * (cw + gap);
+            const back = box(chip, px, foot + 4, cw, ch, 'rm-tile', 4);
+            const lines = shapes.map((shape) => poly(shape.map((v, j) => [px + 4 + (cw - 8) * j / 4, foot + 8 + (ch - 8) * v])));
+            return { chip, back, lines, line: el('path', { class: 'rm-price' }, chip) };
+        });
+        const START = 5.7, EACH = 0.56, AFTER = START + EACH * count + 0.3, STAY = 2.4;
         return {
             node,
             run(s, clock, k) {
-                let i = 0;
-                tries.forEach(([from], j) => { if (s >= from) i = j; });
-                const [from, ...to] = tries[i], before = i ? tries[i - 1].slice(1) : [0, 0], t = ease(seg(s, from, from + 0.6));
-                const chosen = seg(s, 8.9, 9.2), sway = Math.sin(clock * 1.15);
-                // Once balanced it keeps weighing: a little more of one, a little less of the other.
-                const weight = to.map((v, j) => lerp(before[j], v, t) * (1 + (j ? 0.09 : -0.09) * sway * chosen));
-                const swing = i === 2 ? 0.16 * Math.exp(-1.6 * (s - from)) * Math.sin((s - from) * 7) : 0;
-                const tilt = (weight[1] - weight[0]) * 0.34 + swing + 0.025 * sway * (1 - chosen);
+                const stock = (i) => STOCKS[(i + k) % count], good = (i) => Math.abs(stock(i)[0] - stock(i)[1]) < 0.1;
+                const picks = range(count, (i) => i).filter(good);
+                // First every candidate, then the recommended ones again, more slowly.
+                let now = -1, before = -1, from = START;
+                if (s >= AFTER) {
+                    const turn = Math.floor((s - AFTER) / STAY);
+                    now = picks[turn % picks.length];
+                    before = turn ? picks[(turn - 1) % picks.length] : count - 1;
+                    from = AFTER + turn * STAY;
+                } else if (s >= START) {
+                    now = Math.min(count - 1, Math.floor((s - START) / EACH));
+                    before = now - 1;
+                    from = START + now * EACH;
+                }
+                const t = ease(seg(s, from, from + (s >= AFTER ? 0.7 : 0.3))), sway = Math.sin(clock * 1.15) * seg(s, AFTER, AFTER + 0.6);
+                const weight = [0, 1].map((j) => lerp(before < 0 ? 0 : stock(before)[j], now < 0 ? 0 : stock(now)[j], t) * (1 + (j ? 0.08 : -0.08) * sway));
+                const tilt = (weight[1] - weight[0]) * 0.25;
                 const dx = arm * Math.cos(tilt), dy = arm * Math.sin(tilt);
                 set(beam, { x1: cx - dx, y1: py - dy, x2: cx + dx, y2: py + dy });
                 sides.forEach(({ sign, pan, load }, j) => {
                     pan.setAttribute('transform', `translate(${(cx + sign * dx).toFixed(2)} ${(py + sign * dy).toFixed(2)})`);
-                    load.setAttribute('transform', `translate(0 ${rope}) scale(${(1.5 * weight[j]).toFixed(3)})`);
+                    load.setAttribute('transform', `translate(0 ${rope}) scale(${(1.25 * weight[j]).toFixed(3)})`);
                 });
-                fund.textContent = s >= tries[0][0] ? `fund ${'ABC'[(i + k) % 3]}` : '';
-                fund.setAttribute('x', cx - 7 * chosen);
-                plate.setAttribute('class', chosen > 0.5 ? 'rm-map-chip' : 'rm-tile');
-                draw(tick, chosen);
+                chips.forEach(({ chip, back, line, lines }, i) => {
+                    line.setAttribute('d', lines[(i + k) % count]);
+                    const weighed = seg(s, START + EACH * i + 0.38, START + EACH * i + 0.5), picked = good(i) && weighed > 0.5;
+                    const lift = i === now ? t : i === before ? 1 - t : 0;
+                    back.setAttribute('class', picked ? 'rm-fact' : i === now ? 'rm-map-chip' : 'rm-tile');
+                    line.setAttribute('class', picked ? 'rm-price is-picked' : 'rm-price');
+                    show(chip, good(i) ? 1 : 1 - 0.55 * weighed * (1 - (s < AFTER ? lift : 0)));
+                    chip.setAttribute('transform', `translate(0 ${(-2 * lift).toFixed(2)})`);
+                });
             }
         };
     };
