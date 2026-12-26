@@ -23,20 +23,24 @@
    flush against it so the section lands at the top of the window. */
 .research-page [id] { scroll-margin-top: 81px; }
 
-/* The message on top, the big-picture animation across the full width below it. */
 .research-hero {
+    /* Orbit nodes hang outside the ring; clip them here rather than on the page
+       wrapper, which would turn it into a scroll container and throw off anchor
+       scrolling. */
+    overflow: clip;
+    min-height: 620px;
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    align-items: end;
-    gap: 1.75rem 4rem;
-    padding: 2.5rem var(--research-gutter) 3rem;
+    grid-template-columns: 1fr .95fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 4.5rem var(--research-gutter);
 }
-.research-hero .research-overview.research-motion { grid-column: 1 / -1; min-width: 0; margin-top: 0; }
+.research-hero-copy { max-width: 760px; }
 .research-eyebrow { margin: 0 0 1.25rem; color: var(--research-blue); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.research-hero h1 { margin: 0; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 700; }
+.research-hero h1 { margin: 0; max-width: 900px; font-size: clamp(2.5rem, 4.2vw, 4.5rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; }
 .research-hero h1 em { color: var(--research-blue); font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.03em; }
-.research-hero-intro { max-width: 620px; margin: 0; color: var(--research-soft); font-size: .9375rem; font-weight: 600; line-height: 1.75; }
-.research-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.research-hero-intro { max-width: 620px; margin: 2rem 0 0; color: var(--research-soft); font-size: .9375rem; font-weight: 600; line-height: 1.75; }
+.research-hero-actions { display: flex; gap: .75rem; margin-top: 2.25rem; }
 .research-button { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; padding: .8rem 1.25rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; transition: transform .2s, background .2s; }
 .research-button:hover { transform: translateY(-2px); }
 .research-button span { transition: transform .2s; }
@@ -45,6 +49,65 @@
 .research-button.primary:hover { background: #1C2740; }
 .research-button.secondary { border: 1px solid var(--research-line); background: rgba(255,255,255,.7); }
 .research-button.secondary:hover { border-color: var(--research-blue); color: var(--research-blue); }
+
+.research-orbit { --orbit-inset: 9%; position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; justify-self: end; border: 1px solid #CFD9E7; border-radius: 50%; }
+.research-orbit::before, .research-orbit::after { content: ""; position: absolute; inset: 15%; border: 1px solid #DEE5EF; border-radius: 50%; }
+.research-orbit::after { inset: 32%; }
+.research-orbit-core { position: absolute; z-index: 2; inset: 35%; display: grid; place-content: center; text-align: center; border-radius: 50%; color: white; background: var(--research-navy); box-shadow: 0 24px 55px rgba(11,18,32,.22); }
+.research-orbit-core strong { display: block; font-size: clamp(1.05rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; }
+.research-orbit-core { animation: research-core-breathe 4s ease-in-out infinite; }
+@keyframes research-core-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.research-orbit-core span { margin-top: .3rem; color: #A9BBD4; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Each node hangs off a spoke that spans the ring; rotating the spoke walks the
+   node along the circle, and the node counter-rotates to stay upright.
+   Every rotation below is a literal value rather than a var() so the browser
+   always has two concrete transforms to interpolate between. */
+.research-spoke { position: absolute; z-index: 3; inset: var(--orbit-inset); pointer-events: none; will-change: transform; backface-visibility: hidden; transition: transform 1s cubic-bezier(.22, .61, .36, 1); }
+.research-orbit-slot { position: absolute; left: 100%; top: 50%; transform: translate(-50%, -50%); }
+.research-orbit-node { position: relative; display: flex; align-items: center; gap: .6rem; max-width: 205px; padding: .8rem 1.05rem; border: 1px solid var(--research-line); border-radius: .625rem; background: rgba(255,255,255,.96); box-shadow: 0 8px 22px rgba(11,18,32,.08); font-size: .9375rem; line-height: 1.35; font-weight: 600; pointer-events: auto; will-change: transform, opacity; backface-visibility: hidden; transition: transform 1s cubic-bezier(.22, .61, .36, 1), opacity 1s ease, border-color .3s, box-shadow .3s; }
+.research-orbit-node span { color: var(--research-blue); font-size: .8125rem; font-weight: 700; }
+
+/* Resting positions: four points 90 degrees apart. */
+.spoke-1 { transform: rotate(225deg); }
+.spoke-1 .research-orbit-node { transform: rotate(-225deg); }
+.spoke-2 { transform: rotate(315deg); }
+.spoke-2 .research-orbit-node { transform: rotate(-315deg); }
+.spoke-3 { transform: rotate(45deg); }
+.spoke-3 .research-orbit-node { transform: rotate(-45deg); }
+.spoke-4 { transform: rotate(135deg); }
+.spoke-4 .research-orbit-node { transform: rotate(-135deg); }
+
+/* Hovering a node holds it in place and sweeps the other three a quarter-turn
+   around the ring, away from the one being read. */
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-1 .research-orbit-node { transform: rotate(-225deg) scale(1.06); border-color: var(--research-blue); box-shadow: 0 14px 34px rgba(37,99,235,.2); }
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-2 { transform: rotate(360deg); }
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-2 .research-orbit-node { transform: rotate(-360deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-3 { transform: rotate(90deg); }
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-3 .research-orbit-node { transform: rotate(-90deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-4 { transform: rotate(180deg); }
+.research-orbit:has(.node-1:is(:hover, :focus-visible)) .spoke-4 .research-orbit-node { transform: rotate(-180deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-2 .research-orbit-node { transform: rotate(-315deg) scale(1.06); border-color: var(--research-blue); box-shadow: 0 14px 34px rgba(37,99,235,.2); }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-1 { transform: rotate(180deg); }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-1 .research-orbit-node { transform: rotate(-180deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-3 { transform: rotate(0deg); }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-3 .research-orbit-node { transform: rotate(0deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-4 { transform: rotate(90deg); }
+.research-orbit:has(.node-2:is(:hover, :focus-visible)) .spoke-4 .research-orbit-node { transform: rotate(-90deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-3 .research-orbit-node { transform: rotate(-45deg) scale(1.06); border-color: var(--research-blue); box-shadow: 0 14px 34px rgba(37,99,235,.2); }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-1 { transform: rotate(180deg); }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-1 .research-orbit-node { transform: rotate(-180deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-2 { transform: rotate(270deg); }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-2 .research-orbit-node { transform: rotate(-270deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-4 { transform: rotate(90deg); }
+.research-orbit:has(.node-3:is(:hover, :focus-visible)) .spoke-4 .research-orbit-node { transform: rotate(-90deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-4 .research-orbit-node { transform: rotate(-135deg) scale(1.06); border-color: var(--research-blue); box-shadow: 0 14px 34px rgba(37,99,235,.2); }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-1 { transform: rotate(270deg); }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-1 .research-orbit-node { transform: rotate(-270deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-2 { transform: rotate(360deg); }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-2 .research-orbit-node { transform: rotate(-360deg) scale(.9); opacity: .5; pointer-events: none; }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-3 { transform: rotate(90deg); }
+.research-orbit:has(.node-4:is(:hover, :focus-visible)) .spoke-3 .research-orbit-node { transform: rotate(-90deg) scale(.9); opacity: .5; pointer-events: none; }
 
 .research-theme-index { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 var(--research-gutter); background: var(--research-blue); color: white; }
 .research-theme-index a { min-height: 100px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; padding: 1.2rem 1.35rem; border-right: 1px solid rgba(255,255,255,.2); transition: background .2s; }
@@ -195,8 +258,8 @@
 @keyframes research-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1020px) {
-    .research-hero { grid-template-columns: 1fr; gap: 1.75rem; }
-    .research-hero .research-overview.research-motion { margin-top: .75rem; }
+    .research-hero { grid-template-columns: 1fr; padding-top: 4rem; }
+    .research-orbit { max-width: 500px; justify-self: center; --orbit-inset: 8%; }
     .research-theme-index { grid-template-columns: repeat(2,1fr); }
     .research-theme-index a:nth-child(3), .research-theme-index a:nth-child(4) { border-top: 1px solid rgba(255,255,255,.2); }
     .research-theme-index a:nth-child(3) { border-left: 1px solid rgba(255,255,255,.2); }
@@ -220,9 +283,12 @@
 
 @media (max-width: 700px) {
     .research-page [id] { scroll-margin-top: 81px; }
-    .research-hero { padding: 3rem 1.2rem 3.5rem; }
-    .research-hero h1 { font-size: clamp(1.75rem, 8.9vw, 3rem); }
+    .research-hero { min-height: auto; padding: 3.5rem 1.2rem 4rem; gap: 3rem; }
+    .research-hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
     .research-hero-actions { align-items: stretch; flex-direction: column; }
+    .research-orbit { width: 86%; --orbit-inset: 13%; }
+    .research-orbit-node { max-width: 118px; padding: .45rem .6rem; gap: .35rem; font-size: .75rem; }
+    .research-orbit-node span { font-size: .6875rem; }
     .research-theme-index { grid-template-columns: 1fr; padding: 0 1rem; }
     .research-theme-index a, .research-theme-index a:first-child, .research-theme-index a:nth-child(3), .research-theme-index a:nth-child(4) { min-height: 68px; border: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
     .research-section { padding: 4rem 1.2rem; }

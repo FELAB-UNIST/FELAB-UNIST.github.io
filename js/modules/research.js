@@ -36,8 +36,6 @@ const ResearchManager = {
         if (!page) return;
 
         this.setupSectionLinks(page);
-        // The opening animation needs no data, so it does not wait for the requests.
-        if (typeof ResearchOverview !== 'undefined') ResearchOverview.mount(document.getElementById('research-overview'));
 
         try {
             const [configResponse, publicationResponse] = await Promise.all([
@@ -91,7 +89,9 @@ const ResearchManager = {
         const target = document.querySelector(hash);
         if (target) {
             // Scroll the document explicitly. scrollIntoView() also scrolls every
-            // scrollable ancestor, which throws the position off on repeat clicks.
+            // scrollable ancestor, and .research-page is one of them because it
+            // clips the orbit with overflow: hidden, which throws the position off
+            // on repeat clicks.
             const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
             const top = target.getBoundingClientRect().top + window.scrollY - offset;
             this.animateScroll(Math.max(0, Math.round(top)));

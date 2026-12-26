@@ -106,23 +106,20 @@ const ResearchOverview = (() => {
     };
     const range = (n, make) => Array.from({ length: n }, (_, i) => make(i));
 
-    // A link that lights up at `from` and then keeps carrying dots.
+    // A link that lights up at `from`: one dot runs along it once and rests at the
+    // far end, which leaves the direction readable without any lasting movement.
     const link = (g, d, cls = 'rm-acc', fill = 'rm-fill-acc') => {
         const path = el('path', { d, class: 'rm-dim' }, g);
         const lit = stroke(g, d, cls);
         const length = path.getTotalLength();
         // Measuring a path is slow, so its points are looked up once, not per frame.
         const track = range(Math.ceil(length / 2) + 1, (i) => path.getPointAtLength(i * 2));
-        const dots = range(Math.max(1, Math.round(length / 70)), () => dot(g, 0, 0, 3.6, fill));
-        return (s, clock, from) => {
-            draw(lit, seg(s, from, from + 0.7));
-            const on = seg(s, from + 0.5, from + 0.9);
-            dots.forEach((node, i) => {
-                show(node, on);
-                if (!on) return;
-                const at = track[Math.floor(((clock * 60 / length + i / dots.length) % 1) * (track.length - 1))];
-                set(node, { cx: at.x.toFixed(1), cy: at.y.toFixed(1) });
-            });
+        const node = dot(g, 0, 0, 3.6, fill), time = Math.min(1.8, Math.max(0.7, length / 260));
+        return (s, from) => {
+            const k = ease(seg(s, from, from + time)), at = track[Math.round(k * (track.length - 1))];
+            draw(lit, k);
+            show(node, seg(s, from, from + 0.15));
+            set(node, { cx: at.x.toFixed(1), cy: at.y.toFixed(1) });
         };
     };
 
@@ -199,19 +196,19 @@ const ResearchOverview = (() => {
         };
     };
 
-    // Investors: a crowd that keeps trading separates into groups; one person is
+    // Investors: a small crowd separates into groups and settles; one person is
     // picked out, and that person's goals, risk and horizon move with age.
     const investors = (g, rect, flat) => {
         const [x, y, w, h] = rect;
         const node = card(g, rect, 'Investors', 'behavior \u00b7 life stage \u00b7 goals');
         const cx = x + w * (flat ? 0.2 : 0.23), cy = y + (h + 6) / 2, rx = w * (flat ? 0.18 : 0.21), ry = (h - 66) / 2;
         const centers = [[-0.62, 0.35], [0.05, -0.45], [0.7, 0.3]];
-        const crowd = range(36, (i) => {
-            const a = i * 2.4, r = Math.sqrt((i + 0.5) / 36);
+        const crowd = range(18, (i) => {
+            const a = i * 2.4, r = Math.sqrt((i + 0.5) / 18);
             const group = i % 3, b = i * 1.7, q = 0.3 * Math.sqrt(((i * 7) % 12 + 0.5) / 12);
             return {
                 group, free: [Math.cos(a) * r, Math.sin(a) * r], home: [centers[group][0] + Math.cos(b) * q, centers[group][1] + Math.sin(b) * q * 1.7],
-                ring: el('circle', { r: 7, class: 'rm-acc' }, node), node: dot(node, 0, 0, 3.4, 'rm-fill-soft')
+                node: dot(node, 0, 0, 3.8, 'rm-fill-soft')
             };
         });
         const px = x + w * (flat ? 0.475 : 0.51), base = cy + 2;
@@ -230,17 +227,10 @@ const ResearchOverview = (() => {
             run(s, clock, k) {
                 const sort = ease(seg(s, 0.9, 2.6)), chosen = seg(s, 2.6, 3);
                 crowd.forEach((one, i) => {
-                    const wob = [0.1 * Math.sin(clock * 1.7 + i * 1.3), 0.14 * Math.cos(clock * 1.4 + i * 2.1)];
-                    const spin = clock * 0.35, [fx, fy] = one.free;
-                    const roam = [fx * Math.cos(spin) - fy * Math.sin(spin), fx * Math.sin(spin) + fy * Math.cos(spin)];
-                    const at = [0, 1].map((j) => lerp(roam[j], one.home[j], sort) + wob[j] * lerp(1.6, 0.8, sort));
+                    const at = [0, 1].map((j) => lerp(one.free[j], one.home[j], sort));
                     const px0 = cx + rx * at[0], py0 = cy + ry * at[1];
                     const mine = one.group === k && chosen > 0.5;
                     set(one.node, { cx: px0, cy: py0, class: mine ? 'rm-fill-acc' : one.group === 1 ? 'rm-fill' : 'rm-fill-soft' });
-                    // A trade: a ring that opens around the investor.
-                    const beat = (clock * 0.5 + i * 0.37) % 2.4;
-                    set(one.ring, { cx: px0, cy: py0, r: 4 + 7 * beat });
-                    show(one.ring, beat < 1 ? 0.7 * (1 - beat) : 0);
                 });
                 const { age: years, goal } = CASES[k];
                 const grow = ease(seg(s, 3, 4.6));
@@ -709,16 +699,16 @@ const ResearchOverview = (() => {
                 const [from, to] = ACTS[key];
                 parts[key].node.glow((s >= from && s < to) || (key === 'decision' && s >= REVISE - 0.4 && s < REVISE + 1.6));
             }
-            inputs.forEach((run) => run(s, clock, 5.1));
-            results.forEach((run) => run(s, clock, 8.9));
-            if (learn) learn(s, clock, 10.4);
+            inputs.forEach((run) => run(s, 5.1));
+            results.forEach((run) => run(s, 8.9));
+            if (learn) learn(s, 10.4);
             agents.forEach((run) => run(s, clock, k));
-            exchange.forEach((run, i) => run(s, clock, i < 2 ? 13.2 : 18));
-            lane.forEach((run, i) => run(s, clock, [13, 15, 16, 17.8][i]));
-            again(s, clock, 19.2);
+            exchange.forEach((run, i) => run(s, i < 2 ? 13.2 : 18));
+            lane.forEach((run, i) => run(s, [13, 15, 16, 17.8][i]));
+            again(s, 19.2);
             if (missing) show(missing, seg(s, 19.2, 19.6));
-            verdict(s, clock, 22.4);
-            probe(s, clock, 23.6); between(s, clock, 28.8); back(s, clock, 33.4);
+            verdict(s, 22.4);
+            probe(s, 23.6); between(s, 28.8); back(s, 33.4);
             const t = s - LATER;
             tests.forEach((run, i) => {
                 const [swap, wait] = TURNS[i >> 1], second = i % 2;
