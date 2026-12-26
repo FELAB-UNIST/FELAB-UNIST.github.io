@@ -599,6 +599,11 @@ const ResearchOverview = (() => {
     };
     const sign = (g, x, y, good) => stroke(g, good ? `M${x - 4} ${y} l3 4 l6 -8` : `M${x - 4} ${y - 4} l8 8 M${x + 4} ${y - 4} l-8 8`, good ? 'rm-acc rm-thick' : 'rm-alt rm-thick');
 
+    const bend = ([ax, ay], [bx, by]) => `M${ax} ${ay} C${(ax + bx) / 2} ${ay} ${(ax + bx) / 2} ${by} ${bx} ${by}`;
+    // [model, repeated runs, where it leans] and [accuracy, bias, retrieval, evidence] per model.
+    const MODELS = [['A', 'BBSBBBBB', 'buy'], ['B', 'BSSBBSBS', 'split'], ['C', 'SSBSSSBS', 'sell']];
+    const TABLE = [[0.92, 0.85, 0.35, 0.8], [0.9, 0.25, 0.75, 0.7], [0.91, 0.7, 0.8, 0.3]];
+
     // Bias, from scene 01.1: one balanced set of evidence, three models, repeated runs.
     const leaning = (g, rect) => {
         const [x, y, w, h] = rect, node = panel(g, rect, 'Same evidence, different lean');
@@ -611,7 +616,7 @@ const ResearchOverview = (() => {
             return row;
         });
         const cx = x + 138, step = (w - 138 - 42) / 8;
-        const models = [['A', 'BBSBBBBB', 'buy'], ['B', 'BSSBBSBS', 'split'], ['C', 'SSBSSSBS', 'sell']].map(([name, runs, lean], i) => {
+        const models = MODELS.map(([name, runs, lean], i) => {
             const my = top + ch * (i + 0.5) / 3;
             return {
                 wire: stroke(node, `M${x + 66} ${top + ch / 2} C${x + 76} ${top + ch / 2} ${x + 72} ${my} ${x + 82} ${my}`, 'rm-acc'),
@@ -670,8 +675,7 @@ const ResearchOverview = (() => {
         const [x, y, w, h] = rect, node = panel(g, rect, 'Beyond accuracy');
         const names = ['accuracy', 'bias', 'retrieval', 'evidence'], left = x + 28, cw = (w - 38) / 4, top = y + 50, ch = (h - 60) / 3;
         names.forEach((name, i) => text(node, left + cw * (i + 0.5) - 1, y + 43, name, w < 258 ? 'rm-text rm-tiny' : 'rm-text rm-small', 'middle'));
-        const table = [[0.92, 0.85, 0.35, 0.8], [0.9, 0.25, 0.75, 0.7], [0.91, 0.7, 0.8, 0.3]];
-        const cells = table.flatMap((row, r) => {
+        const cells = TABLE.flatMap((row, r) => {
             text(node, x + 14, top + ch * (r + 0.5) + 4, 'ABC'[r], 'rm-text rm-small');
             return row.map((value, c) => {
                 const place = { x: left + c * cw, y: top + r * ch, width: cw - 4, height: ch - 4, rx: 4 };
@@ -698,7 +702,6 @@ const ResearchOverview = (() => {
         const top = y + 45, ch = h - 84, col = [x + 22, x + w * 0.36, x + w * 0.66, x + w - 24];
         const find = range(4, (i) => [col[1], top + ch * i / 3]), think = range(3, (i) => [col[2], top + ch * (i + 0.5) / 3]);
         const start = [col[0], top + ch / 2], end = [col[3], top + ch / 2];
-        const bend = ([ax, ay], [bx, by]) => `M${ax} ${ay} C${(ax + bx) / 2} ${ay} ${(ax + bx) / 2} ${by} ${bx} ${by}`;
         const wires = [...find.map((q, i) => [start, q, 0, i === 2]), ...[[0, 0], [1, 0], [1, 1], [2, 1], [3, 2]].map(([a, b]) => [find[a], think[b], 1, a === 2]), ...think.map((q, i) => [q, end, 2, i === 1])]
             .map(([a, b, level, bad]) => ({ level, bad, fine: stroke(node, bend(a, b), 'rm-acc'), broken: bad ? stroke(node, bend(a, b), 'rm-alt') : null }));
         const route = (a, b) => trail(el('path', { d: [bend(start, find[a]), bend(find[a], think[b]), bend(think[b], end)].join(' '), class: 'rm-none' }, node));
@@ -721,6 +724,79 @@ const ResearchOverview = (() => {
                 draw(mark, seg(s, 28.1 + i * 0.08, 28.35 + i * 0.08));
             });
         };
+    };
+
+    // Where two scenes took turns in one place, the closing view shows small versions of
+    // both side by side. Returns one group per scene and what keeps it moving.
+    const glances = (g, panels) => {
+        const make = (i, title) => {
+            const [x, y, full, h] = panels[i], w = (full - 8) / 2, left = i % 2 ? x + w + 8 : x, node = el('g', {}, g);
+            box(node, left, y, w, h, 'rm-card', 8);
+            text(node, left + 9, y + 19, title, 'rm-text rm-small');
+            return [node, left, y, w, h];
+        };
+        const lean = () => {
+            const [node, x, y, w, h] = make(0, 'Different lean'), step = 7.4;
+            const chips = MODELS.map(([name, runs, word], i) => {
+                const my = y + 32 + (h - 42) * (i + 0.5) / 3;
+                text(node, x + 9, my + 4, name, 'rm-text rm-small');
+                text(node, x + w - 7, my + 4, word, word === 'buy' ? 'rm-text-acc rm-small' : word === 'sell' ? 'rm-text-alt rm-small' : 'rm-text rm-small', 'end');
+                return runs.split('').map((v, j) => el('rect', { x: x + 22 + j * step, y: my - 9, width: step - 1.8, height: 18, rx: 1.5, class: v === 'B' ? 'rm-fill-acc' : 'rm-fill-alt' }, node));
+            });
+            return [node, (clock) => chips.forEach((row, i) => row.forEach((chip, j) => show(chip, 1 - 0.3 * Math.pow(0.5 + 0.5 * Math.sin(clock * 2 - j * 0.8 - i * 0.6), 3))))];
+        };
+        const lost = () => {
+            const [node, x, y, w, h] = make(1, 'Lost context');
+            box(node, x + 7, y + 28, w - 14, h - 56, 'rm-tile', 5);
+            const whys = [['Revenue +12%', '\u21b3 one-off deal'], ['Record cash', '\u21b3 bills delayed']].map(([fact, why], i) => {
+                const ly = y + 45 + i * (h - 60) / 2;
+                text(node, x + 13, ly, fact, 'rm-text rm-small');
+                const line = text(node, x + 13, ly + 16, why, 'rm-text-alt rm-small');
+                ln(node, x + 12, ly + 12, x + w - 13, ly + 12, 'rm-alt rm-thick');
+                return line;
+            });
+            text(node, x + w / 2, y + h - 10, '\u2192 buy', 'rm-text-alt rm-note', 'middle');
+            return [node, (clock) => whys.forEach((line, i) => show(line, 0.5 + 0.2 * Math.sin(clock * 1.6 + i)))];
+        };
+        const beyond = () => {
+            const [node, x, y, w, h] = make(2, 'Beyond accuracy'), cw = (w - 29) / 4, top = y + 30, ch = (h - 39) / 3;
+            TABLE.forEach((row, r) => {
+                text(node, x + 8, top + ch * (r + 0.5) + 3, 'ABC'[r], 'rm-text rm-small');
+                row.forEach((value, c) => {
+                    const place = { x: x + 22 + c * cw, y: top + r * ch, width: cw - 3, height: ch - 3, rx: 3 };
+                    show(el('rect', { ...place, class: 'rm-fill-acc' }, node), 0.12 + 0.8 * value);
+                    if (value < 0.5) el('rect', { ...place, class: 'rm-flag' }, node);
+                });
+            });
+            const scan = el('rect', { y: top - 2, width: cw + 1, height: ch * 3 + 1, rx: 4, class: 'rm-scan', opacity: 0.55 }, node);
+            return [node, (clock) => scan.setAttribute('x', x + 20 + cw * (1.5 - 1.5 * Math.cos(clock * 0.8)))];
+        };
+        const every = () => {
+            const [node, x, y, w, h] = make(3, 'Every step'), top = y + 42, ch = h - 62;
+            const start = [x + 13, top + ch / 2], end = [x + w - 13, top + ch / 2];
+            const find = range(4, (i) => [x + 45, top + ch * i / 3]), think = range(3, (i) => [x + 81, top + ch * (i + 0.5) / 3]);
+            const wire = (a, b, bad) => el('path', { d: bend(a, b), class: bad ? 'rm-alt' : 'rm-acc' }, node);
+            find.forEach((q, i) => wire(start, q, i === 2));
+            [[0, 0], [1, 0], [1, 1], [2, 1], [3, 2]].forEach(([a, b]) => wire(find[a], think[b], a === 2));
+            think.forEach((q, i) => wire(q, end, i === 1));
+            const pass = passing(node, trail(el('path', { d: [bend(start, find[0]), bend(find[0], think[0]), bend(think[0], end)].join(' '), class: 'rm-none' }, node)), 'rm-fill-acc', 4, 0);
+            [...find.map((q, i) => [q, i !== 2]), ...think.map((q, i) => [q, i !== 1])].forEach(([[qx, qy], good]) => {
+                dot(node, qx, qy, 8.5, good ? 'rm-news' : 'rm-flag is-solid');
+                draw(sign(node, qx, qy, good), 1);
+            });
+            text(node, start[0], start[1] + 5, '\u2726', 'rm-text-acc rm-note', 'middle');
+            box(node, end[0] - 7, end[1] - 10, 14, 20, 'rm-news', 3);
+            range(3, (i) => ln(node, end[0] - 4, end[1] - 5 + i * 5, end[0] + 4, end[1] - 5 + i * 5, 'rm-line'));
+            return [node, (clock) => pass(clock, 1)];
+        };
+        const all = [lean(), lost(), beyond(), every()];
+        return (split, clock) => all.forEach(([node, move], i) => {
+            show(node, split);
+            if (!split) return;
+            // The two part slightly as they appear.
+            node.setAttribute('transform', `translate(${((i % 2 ? -1 : 1) * 4 * (1 - ease(split))).toFixed(1)} 0)`);
+            move(clock);
+        });
     };
 
     const buildScene = (svg, mode) => {
@@ -756,7 +832,8 @@ const ResearchOverview = (() => {
         const scenes = range(4, () => el('g', {}, outer));
         const tests = [leaning, summary, scores, steps].map((make, i) => make(scenes[i], L.panels[i]));
         // Where two scenes share a place, the second starts late enough for the first to be read.
-        const TURNS = [[22.6, 0.9], [27.5, 0.8]];
+        const TURNS = [[22.6, 0.9], [27.5, 0.8]], SPLIT = 36.8;
+        const closing = L.turns ? glances(outer, L.panels) : null;
 
         const aim = (s) => {
             if (!L.camera) { svg.setAttribute('viewBox', `0 0 ${L.view.join(' ')}`); return; }
@@ -797,11 +874,12 @@ const ResearchOverview = (() => {
             if (missing) show(missing, seg(s, 18.9, 19.3));
             verdict(s, clock, 22.4);
             probe(s, clock, 23.6); between(s, clock, 28.8); back(s, clock, 33.4);
-            const t = s - LATER;
+            const t = s - LATER, split = seg(s, SPLIT, SPLIT + 0.7);
+            if (closing) closing(split, clock);
             tests.forEach((run, i) => {
                 const [swap, wait] = TURNS[i >> 1], second = i % 2;
                 run(L.turns && second ? t - wait : t, clock);
-                if (L.turns) show(scenes[i], second ? seg(t, swap, swap + 0.25) : 1 - seg(t, swap - 0.25, swap));
+                if (L.turns) show(scenes[i], second ? seg(t, swap, swap + 0.25) * (1 - seg(split, 0, 0.5)) : 1 - seg(t, swap - 0.25, swap));
             });
         };
     };
