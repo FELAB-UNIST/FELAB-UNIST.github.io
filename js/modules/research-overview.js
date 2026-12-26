@@ -791,10 +791,11 @@ const ResearchOverview = (() => {
         };
         const all = [lean(), lost(), beyond(), every()];
         return (split, clock) => all.forEach(([node, move], i) => {
-            show(node, split);
-            if (!split) return;
+            const open = split[i >> 1];
+            show(node, open);
+            if (!open) return;
             // The two part slightly as they appear.
-            node.setAttribute('transform', `translate(${((i % 2 ? -1 : 1) * 4 * (1 - ease(split))).toFixed(1)} 0)`);
+            node.setAttribute('transform', `translate(${((i % 2 ? -1 : 1) * 4 * (1 - ease(open))).toFixed(1)} 0)`);
             move(clock);
         });
     };
@@ -832,7 +833,7 @@ const ResearchOverview = (() => {
         const scenes = range(4, () => el('g', {}, outer));
         const tests = [leaning, summary, scores, steps].map((make, i) => make(scenes[i], L.panels[i]));
         // Where two scenes share a place, the second starts late enough for the first to be read.
-        const TURNS = [[22.6, 0.9], [27.5, 0.8]], SPLIT = 36.8;
+        const TURNS = [[22.6, 0.9], [27.5, 0.8]], SPLIT = [29, 36.8];
         const closing = L.turns ? glances(outer, L.panels) : null;
 
         const aim = (s) => {
@@ -874,12 +875,14 @@ const ResearchOverview = (() => {
             if (missing) show(missing, seg(s, 18.9, 19.3));
             verdict(s, clock, 22.4);
             probe(s, clock, 23.6); between(s, clock, 28.8); back(s, clock, 33.4);
-            const t = s - LATER, split = seg(s, SPLIT, SPLIT + 0.7);
+            const t = s - LATER;
+            // The bias scenes part as the evaluation begins, the evaluation scenes at the end.
+            const split = SPLIT.map((at) => seg(s, at, at + 0.7));
             if (closing) closing(split, clock);
             tests.forEach((run, i) => {
                 const [swap, wait] = TURNS[i >> 1], second = i % 2;
                 run(L.turns && second ? t - wait : t, clock);
-                if (L.turns) show(scenes[i], second ? seg(t, swap, swap + 0.25) * (1 - seg(split, 0, 0.5)) : 1 - seg(t, swap - 0.25, swap));
+                if (L.turns) show(scenes[i], second ? seg(t, swap, swap + 0.25) * (1 - seg(split[i >> 1], 0, 0.5)) : 1 - seg(t, swap - 0.25, swap));
             });
         };
     };
