@@ -89,9 +89,7 @@ const ResearchManager = {
         const target = document.querySelector(hash);
         if (target) {
             // Scroll the document explicitly. scrollIntoView() also scrolls every
-            // scrollable ancestor, and .research-page is one of them because it
-            // clips the orbit with overflow: hidden, which throws the position off
-            // on repeat clicks.
+            // scrollable ancestor, which can throw the position off on repeat clicks.
             const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
             const top = target.getBoundingClientRect().top + window.scrollY - offset;
             this.animateScroll(Math.max(0, Math.round(top)));

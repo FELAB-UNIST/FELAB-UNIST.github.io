@@ -80,8 +80,10 @@ const ResearchOverview = (() => {
             headings: [[22, 1242], [22, 1570]],
             panels: [[20, 1252, 320, 140], [20, 1402, 320, 140], [20, 1580, 320, 140], [20, 1730, 320, 140]],
             probe: 'M12 1134 H8 V1322 H20', between: 'M326 1542 V1580', back: 'M340 1800 H352 V1134 H332',
-            // [second, top of a 360x480 window]; null shows the whole picture.
-            camera: [[0, null], [0.7, 4], [5, 320], [11.5, 756], [22.6, 614], [23.5, 1194], [29, 1408], [33.9, 614], [36.4, null]]
+            // [second, top of a 360x480 window].
+            camera: [[0, 4], [5, 320], [11.5, 756], [22.6, 614], [23.5, 1194], [29, 1408], [33.9, 614]],
+            // From here on the whole column gives way to a one-screen map of the layers.
+            map: 36.6
         }
     };
 
@@ -800,9 +802,86 @@ const ResearchOverview = (() => {
         });
     };
 
-    const buildScene = (svg, mode) => {
+    // Phones end on this 360x480 map: the same three layers, each part reduced to its name
+    // and one small moving picture, so that the whole fits one screen and stays readable.
+    const overall = (g) => {
+        box(g, 5, 5, 350, 470, 'rm-layer rm-layer-outer is-reached', 20);
+        box(g, 14, 106, 332, 360, 'rm-layer rm-layer-ai is-reached', 16);
+        box(g, 22, 206, 316, 252, 'rm-layer rm-layer-core', 11);
+        text(g, 18, 29, 'Understanding and evaluating AI in finance', 'rm-text rm-layer-title');
+        text(g, 24, 129, '\u2726 LLM-based investment strategy', 'rm-text-acc rm-layer-title');
+        text(g, 32, 229, 'Market, investors and decisions', 'rm-text-acc rm-layer-title');
+        const part = (x, y, w, h, title) => { box(g, x, y, w, h, 'rm-card', 8); text(g, x + 9, y + 17, title, 'rm-text rm-small'); };
+        const wires = [
+            ['M105 298 V312'], ['M255 298 V312'], ['M105 370 V384'], ['M255 370 V384'],
+            ['M120 206 V174'], ['M240 174 V206'], ['M180 106 V90', 'rm-alt', 'rm-fill-alt'],
+            ['M316 174 V189 H50 V174']
+        ].map(([d, cls, fill], i) => link(g, d, i * 0.35, cls, fill));
+
+        // Outer layer: models that lean, and a score sheet with its weak spots.
+        part(16, 40, 160, 50, 'Understand its bias');
+        const lean = ['BBSBBBBBSB', 'SSBSSSBSSB'].map((row, j) => row.split('').map((v, i) => box(g, 25 + i * 14.4, 62 + j * 11, 12, 8, v === 'B' ? 'rm-fill-acc' : 'rm-fill-alt', 1.5)));
+        part(184, 40, 160, 50, 'Evaluate it properly');
+        const cells = range(16, (i) => box(g, 193 + (i % 8) * 18, 62 + (i >> 3) * 11, 15.5, 8, 'rm-fill-acc', 1.5));
+        [3, 14].forEach((i) => box(g, 193 + (i % 8) * 18, 62 + (i >> 3) * 11, 15.5, 8, 'rm-flag is-solid', 1.5));
+
+        const stations = ['Search', 'Read', 'Debate', 'Strategy', 'Backtest'].map((name, i) => {
+            const outline = box(g, 21 + i * 64, 140, 62, 34, 'rm-agent', 7);
+            text(g, 52 + i * 64, 161, name, 'rm-text rm-small', 'middle');
+            return outline;
+        });
+
+        part(32, 240, 146, 58, 'Market');
+        const line = el('path', { class: 'rm-line' }, g);
+        part(182, 240, 146, 58, 'Investors');
+        const people = range(12, (i) => dot(g, 0, 0, 3.4, ['rm-fill-acc', 'rm-fill', 'rm-fill-soft'][i % 3]));
+        part(32, 312, 146, 58, 'Portfolio optimization');
+        el('path', { d: 'M42 364 C46 344 70 341 168 337', class: 'rm-acc' }, g);
+        const chosen = dot(g, 0, 0, 4.5, 'rm-fill-acc');
+        part(182, 312, 146, 58, 'Recommender system');
+        el('path', { d: 'M255 341 V364 M245 364 H265', class: 'rm-line' }, g);
+        const beam = el('g', {}, g);
+        ln(beam, 212, 341, 298, 341, 'rm-line');
+        box(beam, 203, 343, 18, 13, 'rm-fill-acc', 3); box(beam, 289, 343, 18, 13, 'rm-fill', 3);
+        part(32, 384, 296, 66, 'Decision');
+        const shares = ['stocks', 'bonds', 'gold', 'cash'].map((name, i) => {
+            const bar = box(g, 41, 408, 0, 14, `rm-w${i}`, 2);
+            box(g, 41 + i * 72, 431, 8, 8, `rm-w${i}`, 2);
+            text(g, 53 + i * 72, 439, name, 'rm-text rm-tiny');
+            return bar;
+        });
+
+        return (s, clock, k, from) => {
+            const wave = (every, shift = 0) => Math.sin(clock * 2 * Math.PI / every + shift);
+            wires.forEach((run, i) => run(s, clock, from + 0.4 + i * 0.12));
+            lean.forEach((row, j) => row.forEach((node, i) => show(node, 0.78 + 0.22 * wave(5, i * 0.6 + j))));
+            cells.forEach((node, i) => show(node, 0.7 + 0.25 * wave(6, i * 1.7)));
+            stations.forEach((node, i) => node.classList.toggle('is-busy', Math.floor(clock / 1.6) % 5 === i));
+            line.setAttribute('d', poly(range(43, (i) => {
+                const u = i * 0.17 + clock * 0.35;
+                return [42 + i * 3, 277 - 7 * Math.sin(u * 0.9) - 4 * Math.sin(u * 2.3) - 2.5 * Math.sin(u * 7.1)];
+            })));
+            people.forEach((node, i) => set(node, {
+                cx: (205 + (i % 3) * 48 + 13 * Math.cos(i * 2.4) + 3 * wave(7, i)).toFixed(1),
+                cy: (277 + 9 * Math.sin(i * 2.4) + 2.5 * wave(9, i * 2)).toFixed(1)
+            }));
+            const risk = clamp(CASES[k].risk + 0.1 * wave(8)), q = 1 - risk;
+            const curve = (a, b, c, d) => q * q * q * a + 3 * q * q * risk * b + 3 * q * risk * risk * c + risk * risk * risk * d;
+            set(chosen, { cx: curve(42, 46, 70, 168).toFixed(1), cy: curve(364, 344, 341, 337).toFixed(1) });
+            beam.setAttribute('transform', `rotate(${(4 * wave(7)).toFixed(2)} 255 341)`);
+            const drift = 3 * wave(8);
+            let x = 41;
+            CASES[k].checked.map((v, i) => v + [drift, -drift, 0, 0][i]).forEach((v, i) => {
+                set(shares[i], { x: x.toFixed(1), width: (v * 2.78 - 2).toFixed(1) });
+                x += v * 2.78;
+            });
+        };
+    };
+
+    const buildScene = (root, mode) => {
         const L = LAYOUTS[mode];
-        svg.innerHTML = '';
+        root.innerHTML = '';
+        const svg = el('g', {}, root);
         const layers = ['outer', 'ai', 'core'].map((name, i) => (L[name] ? box(svg, ...L[name], `rm-layer rm-layer-${name}`, [26, 20, 12][i]) : null));
         const outer = el('g', {}, svg), ai = el('g', {}, svg), methods = el('g', {}, svg), models = el('g', {}, svg);
 
@@ -836,18 +915,24 @@ const ResearchOverview = (() => {
         const TURNS = [[22.6, 0.9], [27.5, 0.8]], SPLIT = [29, 36.8];
         const closing = L.turns ? glances(outer, L.panels) : null;
 
+        const mapGroup = L.map ? el('g', {}, root) : null, map = mapGroup ? overall(mapGroup) : null;
+
         const aim = (s) => {
-            if (!L.camera) { svg.setAttribute('viewBox', `0 0 ${L.view.join(' ')}`); return; }
-            const [vw, vh] = L.view, high = vw * 4 / 3, wide = vh * 0.75;
-            const frame = (top) => (top === null ? [(vw - wide) / 2, 0, wide, vh] : [0, top, vw, high]);
+            if (!L.camera) { root.setAttribute('viewBox', `0 0 ${L.view.join(' ')}`); return; }
+            const wide = L.view[0], high = wide * 4 / 3;
             let i = 0;
             L.camera.forEach(([from], j) => { if (s >= from) i = j; });
-            const to = frame(L.camera[i][1]), before = i ? frame(L.camera[i - 1][1]) : to, t = ease(seg(s, L.camera[i][0], L.camera[i][0] + 0.9));
-            svg.setAttribute('viewBox', to.map((v, j) => lerp(before[j], v, t).toFixed(1)).join(' '));
+            const to = L.camera[i][1], before = i ? L.camera[i - 1][1] : to, t = ease(seg(s, L.camera[i][0], L.camera[i][0] + 0.9));
+            root.setAttribute('viewBox', `0 ${s >= L.map ? 0 : lerp(before, to, t).toFixed(1)} ${wide} ${high}`);
         };
 
         return (s, clock, k, phase, alpha) => {
             aim(s);
+            if (map) {
+                show(svg, s < L.map ? 1 - seg(s, L.map - 0.4, L.map) : 0);
+                show(mapGroup, seg(s, L.map, L.map + 0.5) * alpha);
+                if (s >= L.map) { map(s, clock, k, L.map); return; }
+            }
             // A layer that has not been reached yet stays visible, but faint, so the
             // nested structure can be read at any moment.
             show(models, alpha);
@@ -925,7 +1010,7 @@ const ResearchOverview = (() => {
         };
         const fit = () => {
             if (!figure.clientWidth) return;
-            const mode = figure.clientWidth < 600 ? 'tall' : figure.clientWidth < 900 ? 'wide' : 'flat';
+            const mode = figure.clientWidth < 700 ? 'tall' : figure.clientWidth < 900 ? 'wide' : 'flat';
             if (mode === state.mode) return;
             state.mode = mode;
             figure.dataset.layout = mode;
@@ -945,7 +1030,9 @@ const ResearchOverview = (() => {
         });
         steps.forEach((step, i) => step.addEventListener('click', () => {
             // While paused, show the finished phase instead of its empty start.
-            state.s = state.paused ? (PHASES[i + 1] ? PHASES[i + 1].at - 0.05 : REST) : PHASES[i].at;
+            // On phones the last phase ends on the map, so stop at the tests themselves.
+            const end = PHASES[i + 1] ? PHASES[i + 1].at - 0.05 : LAYOUTS[state.mode].map ? 33.8 : REST;
+            state.s = state.paused ? end : PHASES[i].at;
             render();
         }));
         const tick = (now) => {

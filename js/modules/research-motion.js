@@ -178,8 +178,8 @@ const ResearchMotion = (() => {
                                 const value = c === 0 ? 0.78 + r() * 0.18 : 0.1 + r() * 0.8;
                                 cells.push({
                                     value, c, order: c * 4 + row,
-                                    rect: box(g, 118 + c * 68, 60 + row * 40, 62, 30, 'rm-fill', 4),
-                                    mark: box(g, 118 + c * 68, 60 + row * 40, 62, 30, 'rm-acc', 4)
+                                    rect: box(g, 118 + c * 68, 60 + row * 40, 62, 30, 'rm-fill-acc', 4),
+                                    mark: box(g, 118 + c * 68, 60 + row * 40, 62, 30, 'rm-flag', 4)
                                 });
                             }
                         }
@@ -355,7 +355,7 @@ const ResearchMotion = (() => {
                     caption: 'What matters in the end is which stock gets bought. A forecast that is closer on the numbers can still pick the wrong one.',
                     build(g) {
                         text(g, 240, 22, 'task: buy the stock that will rise more', 'rm-text rm-tiny', 'middle');
-                        text(g, 240, 64, 'grey bars: what really happens  \u00b7  lines: the forecast', 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.85);
+                        text(g, 240, 64, 'bars: what really happens  \u00b7  lines: the forecast', 'rm-text rm-tiny', 'middle').setAttribute('opacity', 0.85);
                         const truth = [8, 6], base = 206, k = 9;
                         const panels = [
                             { x0: 30, title: 'forecast A', pred: [5, 7], err: '2.0%', start: 0.16, good: false },
